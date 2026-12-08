@@ -1,0 +1,1414 @@
+{
+  "_meta": {
+    "generated": "2026-12-08",
+    "scope": "China payroll parameters for 北京/上海/深圳/杭州 plus national IIT",
+    "conventions": "rates as decimals; amounts in CNY per month unless named annual; every number has a source; quote_verified_on_page=false means the number is from an official page but the exact quote came via search snippet or summary; see cn_2026_notes.md"
+  },
+  "cities": {
+    "beijing": {
+      "city": "北京",
+      "social_insurance_year": "2026-07 至 2027-06",
+      "social_insurance_base": {
+        "all_types_same_base": true,
+        "upper": {
+          "value": 36348,
+          "source": {
+            "title": "关于2026年度各项社会保险缴费工资基数上下限的通告（京人社发〔2026〕7号）",
+            "agency": "北京市人力资源和社会保障局、北京市医疗保障局、国家税务总局北京市税务局",
+            "published": "2026-08-21",
+            "effective": "2026-07 起执行（2026社保年度，2026-07 至 2027-06）",
+            "url": "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202608/t20260821_4831461.html",
+            "quote": "月缴费基数上限确定为36348元，月缴费基数下限为7270元",
+            "quote_verified_on_page": true
+          }
+        },
+        "lower": {
+          "value": 7270,
+          "source": {
+            "title": "关于2026年度各项社会保险缴费工资基数上下限的通告（京人社发〔2026〕7号）",
+            "agency": "北京市人力资源和社会保障局、北京市医疗保障局、国家税务总局北京市税务局",
+            "published": "2026-08-21",
+            "effective": "2026-07 起执行（2026社保年度，2026-07 至 2027-06）",
+            "url": "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202608/t20260821_4831461.html",
+            "quote": "月缴费基数上限确定为36348元，月缴费基数下限为7270元",
+            "quote_verified_on_page": true
+          }
+        },
+        "applies_to": "养老、失业、工伤、职工医保（含生育）统一",
+        "prior_year": {
+          "upper": 35811,
+          "lower": 7162,
+          "period": "2025-07 至 2026-06",
+          "source": {
+            "title": "养老、失业、工伤保险缴费基数上下限及缴费比例（首都之窗 服务）",
+            "agency": "北京市人民政府门户网站",
+            "published": "无页面日期",
+            "effective": "2026.07-2027.06 行",
+            "url": "https://www.beijing.gov.cn/fwcj/jiage/jiuyefuwu1/65c1eba811a82834a8639641.html",
+            "quote": "2026.07-2027.06 36348 7270",
+            "quote_verified_on_page": true,
+            "note": "表格展平后列名不可靠，仅用于佐证 2026 年度基数与 16%/8%/0.5%/0.5% 并列出现；不作为费率的唯一依据"
+          }
+        }
+      },
+      "employee_rates": {
+        "pension": {
+          "value": 0.08,
+          "source": {
+            "title": "关于2026年度各项社会保险缴费工资基数上下限的通告（京人社发〔2026〕7号）",
+            "agency": "北京市人力资源和社会保障局、北京市医疗保障局、国家税务总局北京市税务局",
+            "published": "2026-08-21",
+            "effective": "2026-07 起执行（2026社保年度，2026-07 至 2027-06）",
+            "url": "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202608/t20260821_4831461.html",
+            "quote": "月缴费基数上限确定为36348元，月缴费基数下限为7270元",
+            "quote_verified_on_page": true
+          },
+          "check": "通告示例 上限按 20% 计 7269.6 元为个人身份参保全额；职工个人 8% 见 BJ_RATE_TABLE 与全国统筹"
+        },
+        "medical": {
+          "value": 0.02,
+          "source": {
+            "title": "北京市基本医疗保险规定（北京市人民政府令第158号，2019年修改后文本）",
+            "agency": "北京市人民政府",
+            "published": "2019-05-22（首都之窗收录）",
+            "effective": "现行",
+            "url": "https://www.beijing.gov.cn/zhengce/gfxwj/sj/201905/t20190522_56528.html",
+            "quote": "职工按本人上一年月平均工资的2%缴纳基本医疗保险费",
+            "quote_verified_on_page": true
+          }
+        },
+        "medical_fixed_monthly_yuan": {
+          "value": 3,
+          "source": {
+            "title": "北京市基本医疗保险规定 第三十八条",
+            "agency": "北京市人民政府",
+            "published": "2019-05-22（首都之窗收录）",
+            "effective": "现行",
+            "url": "https://www.beijing.gov.cn/zhengce/gfxwj/sj/201905/t20190522_56528.html",
+            "quote": "职工和退休人员个人按每月3元缴纳",
+            "quote_verified_on_page": true
+          },
+          "note": "大额医疗费用互助资金，每月固定 3 元，不随基数"
+        },
+        "unemployment": {
+          "value": 0.005,
+          "source": {
+            "title": "北京市人力资源和社会保障局 北京市财政局 国家税务总局北京市税务局关于统一城乡劳动者失业保险政策的通知（京人社就发〔2021〕8号）",
+            "agency": "北京市人社局、北京市财政局、国家税务总局北京市税务局",
+            "published": "2021-04-23",
+            "effective": "2021-05-01 起",
+            "url": "https://www.beijing.gov.cn/zhengce/gfxwj/202104/t20210423_2366990.html",
+            "quote": "单位和个人的缴费比例由8∶2调整为5∶5",
+            "quote_verified_on_page": false,
+            "note": "引文来自搜索摘要，未逐字打开原文核对。最近一份费率延续通告 京人社发〔2024〕15号 执行至 2025-12-31，https://rsj.beijing.gov.cn/xxgk/2024zcwj/202412/t20241227_3974925.html"
+          },
+          "supporting": {
+            "title": "关于2026年度各项社会保险缴费工资基数上下限的通告（京人社发〔2026〕7号）",
+            "agency": "北京市人力资源和社会保障局、北京市医疗保障局、国家税务总局北京市税务局",
+            "published": "2026-08-21",
+            "effective": "2026-07 起",
+            "url": "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202608/t20260821_4831461.html",
+            "quote": "参保个人月缴纳职工基本养老保险费7269.6元，月缴纳失业保险费363.48元",
+            "quote_verified_on_page": true,
+            "note": "363.48 = 36348 × 1%，说明 2026-07 起北京失业保险总费率仍为 1%（个人身份参保者单位+个人部分合计）。专门延续到 2026 的费率通告未找到。"
+          },
+          "confidence": "medium: 2026 年度延续通告未找到，执行中的数字间接佐证总费率 1%"
+        }
+      },
+      "employer_rates_info_only": {
+        "pension": {
+          "value": 0.16,
+          "source": {
+            "title": "养老、失业、工伤保险缴费基数上下限及缴费比例（首都之窗 服务）",
+            "agency": "北京市人民政府门户网站",
+            "published": "无页面日期",
+            "effective": "2026.07-2027.06 行",
+            "url": "https://www.beijing.gov.cn/fwcj/jiage/jiuyefuwu1/65c1eba811a82834a8639641.html",
+            "quote": "2026.07-2027.06 36348 7270",
+            "quote_verified_on_page": true,
+            "note": "表格展平后列名不可靠，仅用于佐证 2026 年度基数与 16%/8%/0.5%/0.5% 并列出现；不作为费率的唯一依据"
+          }
+        },
+        "medical_incl_maternity_and_large_mutual": {
+          "value": 0.098,
+          "source": {
+            "title": "北京市医疗保障局 北京市财政局关于调整本市城镇职工基本医疗保险缴费比例的通知（京医保发〔2021〕1号）",
+            "agency": "北京市医疗保障局、北京市财政局",
+            "published": "2021-01-13",
+            "effective": "2021-01 起，现行",
+            "url": "https://www.beijing.gov.cn/zhengce/gfxwj/202101/t20210115_2220135.html",
+            "quote": "单位缴费比例由10.8%调整为9.8%",
+            "quote_verified_on_page": false,
+            "note": "9.8% 含生育保险及大额互助 1%；引文为搜索摘要转述，未逐字核对。医保局解读：https://ybj.beijing.gov.cn/zwgk/2024zcjd/202406/t20240617_3717056.html"
+          }
+        },
+        "unemployment": {
+          "value": 0.005,
+          "source": {
+            "title": "北京市人力资源和社会保障局 北京市财政局 国家税务总局北京市税务局关于统一城乡劳动者失业保险政策的通知（京人社就发〔2021〕8号）",
+            "agency": "北京市人社局、北京市财政局、国家税务总局北京市税务局",
+            "published": "2021-04-23",
+            "effective": "2021-05-01 起",
+            "url": "https://www.beijing.gov.cn/zhengce/gfxwj/202104/t20210423_2366990.html",
+            "quote": "单位和个人的缴费比例由8∶2调整为5∶5",
+            "quote_verified_on_page": false,
+            "note": "引文来自搜索摘要，未逐字打开原文核对。最近一份费率延续通告 京人社发〔2024〕15号 执行至 2025-12-31，https://rsj.beijing.gov.cn/xxgk/2024zcwj/202412/t20241227_3974925.html"
+          }
+        },
+        "work_injury": "按行业 0.2%-1.9% 浮动，未核对"
+      },
+      "housing_fund": {
+        "year": "2026-07-01 至 2027-06-30",
+        "base_upper": {
+          "value": 36348,
+          "source": {
+            "title": "关于2026住房公积金年度缴存有关问题的通知（京房公积金管委会办〔2026〕6号）政策解读",
+            "agency": "北京住房公积金管理中心",
+            "published": "2026-08-24",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://gjj.beijing.gov.cn/web/zwgk61/2024zcjd/744103386/index.html",
+            "quote": "月缴存基数上限为36348元",
+            "quote_verified_on_page": true
+          }
+        },
+        "base_lower": {
+          "value": 2540,
+          "source": {
+            "title": "关于2026住房公积金年度缴存有关问题的通知（京房公积金管委会办〔2026〕6号）政策解读",
+            "agency": "北京住房公积金管理中心",
+            "published": "2026-08-24",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://gjj.beijing.gov.cn/web/zwgk61/2024zcjd/744103386/index.html",
+            "quote": "月缴存基数下限为2540元，与2025年度保持一致",
+            "quote_verified_on_page": true
+          }
+        },
+        "rate_min": {
+          "value": 0.05,
+          "source": {
+            "title": "关于2026住房公积金年度缴存有关问题的通知（京房公积金管委会办〔2026〕6号）政策解读",
+            "agency": "北京住房公积金管理中心",
+            "published": "2026-08-24",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://gjj.beijing.gov.cn/web/zwgk61/2024zcjd/744103386/index.html",
+            "quote": "继续执行5%至12%的缴存比例政策",
+            "quote_verified_on_page": true
+          }
+        },
+        "rate_max": {
+          "value": 0.12,
+          "source": {
+            "title": "关于2026住房公积金年度缴存有关问题的通知（京房公积金管委会办〔2026〕6号）政策解读",
+            "agency": "北京住房公积金管理中心",
+            "published": "2026-08-24",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://gjj.beijing.gov.cn/web/zwgk61/2024zcjd/744103386/index.html",
+            "quote": "继续执行5%至12%的缴存比例政策",
+            "quote_verified_on_page": true
+          }
+        },
+        "employee_equals_employer": true,
+        "typical_rate": "12%（大型企业常见，非官方口径）",
+        "doc_number_source": {
+          "title": "关于做好2026住房公积金年度月缴存额调整工作的通知（国机房资〔2026〕12号）",
+          "agency": "中央国家机关住房资金管理中心",
+          "published": "2026-09-01",
+          "effective": "2026住房公积金年度",
+          "url": "https://www.zzz.gov.cn/html/zt/dnjs/jcesx/19331.html",
+          "quote": "（京房公积金管委会办〔2026〕6号）",
+          "quote_verified_on_page": true,
+          "note": "用于确认北京市通知文号"
+        }
+      }
+    },
+    "shanghai": {
+      "city": "上海",
+      "social_insurance_year": "2026-07-01 至 2027-06-30",
+      "social_insurance_base": {
+        "all_types_same_base": true,
+        "upper": {
+          "value": 37731,
+          "source": {
+            "title": "本市调整2026年度社保缴费基数上下限",
+            "agency": "上海市人力资源和社会保障局",
+            "published": "2026-08-18",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://rsj.sh.gov.cn/tgsgg_17341/20260818/t0035_1443203.html",
+            "quote": "上限调整为37731元/月，下限调整为7546元/月",
+            "quote_verified_on_page": true,
+            "note": "执行期 2026-07-01 至 2027-06-30 的表述来自二手转述；官方页写明 2026年7月1日起"
+          }
+        },
+        "lower": {
+          "value": 7546,
+          "source": {
+            "title": "本市调整2026年度社保缴费基数上下限",
+            "agency": "上海市人力资源和社会保障局",
+            "published": "2026-08-18",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://rsj.sh.gov.cn/tgsgg_17341/20260818/t0035_1443203.html",
+            "quote": "上限调整为37731元/月，下限调整为7546元/月",
+            "quote_verified_on_page": true,
+            "note": "执行期 2026-07-01 至 2027-06-30 的表述来自二手转述；官方页写明 2026年7月1日起"
+          }
+        },
+        "avg_wage_2025_monthly": {
+          "value": 12577,
+          "source": {
+            "title": "本市调整2026年度社保缴费基数上下限",
+            "agency": "上海市人力资源和社会保障局",
+            "published": "2026-08-18",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://rsj.sh.gov.cn/tgsgg_17341/20260818/t0035_1443203.html",
+            "quote": "本市2025年度全口径城镇单位就业人员平均工资为12577元/月",
+            "quote_verified_on_page": true,
+            "note": "执行期 2026-07-01 至 2027-06-30 的表述来自二手转述；官方页写明 2026年7月1日起"
+          }
+        },
+        "prior_year": {
+          "upper": 37302,
+          "lower": 7460,
+          "period": "2025-07 至 2026-06",
+          "source_note": "二手转述，未核对官方页"
+        }
+      },
+      "employee_rates": {
+        "pension": {
+          "value": 0.08,
+          "source": {
+            "title": "职工个人缴纳社会保险费的比例是多少？",
+            "agency": "上海市人力资源和社会保障局",
+            "published": "2020-08-28",
+            "effective": "现行 FAQ",
+            "url": "https://rsj.sh.gov.cn/tdjjf_17554/20200828/t0035_1393484.html",
+            "quote": "养老保险费为8%、医疗保险费为2%、失业保险费为0.5%",
+            "quote_verified_on_page": false,
+            "note": "引文来自搜索摘要的官方页面片段，未逐字打开"
+          }
+        },
+        "medical": {
+          "value": 0.02,
+          "source": {
+            "title": "关于继续阶段性降低本市职工基本医疗保险费费率的通知（沪医保规〔2026〕2号）",
+            "agency": "上海市医疗保障局",
+            "published": "2026-03-10",
+            "effective": "2026-03-01 至 2027-02-28",
+            "url": "https://ybj.sh.gov.cn/gfxwj/20260313/921e047144694b61b6df8ca0c5ef2cfc.html",
+            "quote": "个人缴费比例为2%",
+            "quote_verified_on_page": true,
+            "note": "单位 9% = 基本医疗含生育 8.5% + 地方附加 0.5%。引文由页面抓取确认数字，逐字顺序以原文为准"
+          }
+        },
+        "medical_fixed_monthly_yuan": 0,
+        "unemployment": {
+          "value": 0.005,
+          "source": {
+            "title": "关于本市失业保险和工伤保险费率有关事项的通知（沪人社规〔2024〕25号）",
+            "agency": "上海市人社局、上海市财政局、国家税务总局上海市税务局",
+            "published": "2024-12-30",
+            "effective": "费率条款写明 2025-01-01 至 2025-12-31；文件有效期至 2029-12-31",
+            "url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1429759",
+            "quote": "单位缴费比例0.5%，个人缴费比例0.5%",
+            "quote_verified_on_page": false,
+            "note": "2026 年度的延续条款未找到；沪人社规〔2026〕2号 只涉及工伤费率"
+          },
+          "confidence": "medium: 2026 年延续文件未找到，各方 2026 年资料仍按 0.5%"
+        }
+      },
+      "employer_rates_info_only": {
+        "pension": {
+          "value": 0.16,
+          "source": {
+            "title": "单位缴纳社会保险费的比例是多少？",
+            "agency": "上海市人力资源和社会保障局",
+            "published": "2025-01-20",
+            "effective": "现行 FAQ",
+            "url": "https://rsj.sh.gov.cn/tdjjf_17554/20250120/t0035_1430072.html",
+            "quote": "养老保险费16%；医疗保险费9%（含生育保险）；失业保险费0.5%",
+            "quote_verified_on_page": false
+          }
+        },
+        "medical_incl_maternity": {
+          "value": 0.09,
+          "source": {
+            "title": "关于继续阶段性降低本市职工基本医疗保险费费率的通知（沪医保规〔2026〕2号）",
+            "agency": "上海市医疗保障局",
+            "published": "2026-03-10",
+            "effective": "2026-03-01 至 2027-02-28",
+            "url": "https://ybj.sh.gov.cn/gfxwj/20260313/921e047144694b61b6df8ca0c5ef2cfc.html",
+            "quote": "个人缴费比例为2%",
+            "quote_verified_on_page": true,
+            "note": "单位 9% = 基本医疗含生育 8.5% + 地方附加 0.5%。引文由页面抓取确认数字，逐字顺序以原文为准"
+          },
+          "split": "8.5% 基本医疗含生育 + 0.5% 地方附加"
+        },
+        "unemployment": {
+          "value": 0.005,
+          "source": {
+            "title": "关于本市失业保险和工伤保险费率有关事项的通知（沪人社规〔2024〕25号）",
+            "agency": "上海市人社局、上海市财政局、国家税务总局上海市税务局",
+            "published": "2024-12-30",
+            "effective": "费率条款写明 2025-01-01 至 2025-12-31；文件有效期至 2029-12-31",
+            "url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1429759",
+            "quote": "单位缴费比例0.5%，个人缴费比例0.5%",
+            "quote_verified_on_page": false,
+            "note": "2026 年度的延续条款未找到；沪人社规〔2026〕2号 只涉及工伤费率"
+          }
+        },
+        "work_injury": "一类行业基准 0.2%，沪人社规〔2026〕2号，2026-01-01 至 2030-12-31"
+      },
+      "housing_fund": {
+        "year": "2026-07-01 至 2027-06-30",
+        "base_upper": {
+          "value": 37731,
+          "source": {
+            "title": "关于2026年度上海市调整住房公积金缴存基数、比例以及月缴存额上下限的通知（沪公积金管委会〔2026〕3号）",
+            "agency": "上海市住房公积金管理委员会",
+            "published": "2026-08-18（上海市政府网 2026-08-21 刊登）",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435",
+            "quote": "缴存基数最高不超过37731元，最低不低于2740元",
+            "quote_verified_on_page": true
+          }
+        },
+        "base_lower": {
+          "value": 2740,
+          "source": {
+            "title": "关于2026年度上海市调整住房公积金缴存基数、比例以及月缴存额上下限的通知（沪公积金管委会〔2026〕3号）",
+            "agency": "上海市住房公积金管理委员会",
+            "published": "2026-08-18（上海市政府网 2026-08-21 刊登）",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435",
+            "quote": "缴存基数最高不超过37731元，最低不低于2740元",
+            "quote_verified_on_page": true
+          }
+        },
+        "rate_min": {
+          "value": 0.05,
+          "source": {
+            "title": "关于2026年度上海市调整住房公积金缴存基数、比例以及月缴存额上下限的通知（沪公积金管委会〔2026〕3号）",
+            "agency": "上海市住房公积金管理委员会",
+            "published": "2026-08-18（上海市政府网 2026-08-21 刊登）",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435",
+            "quote": "单位和职工住房公积金缴存比例为各5%～7%（取整数值）",
+            "quote_verified_on_page": true
+          }
+        },
+        "rate_max": {
+          "value": 0.07,
+          "source": {
+            "title": "关于2026年度上海市调整住房公积金缴存基数、比例以及月缴存额上下限的通知（沪公积金管委会〔2026〕3号）",
+            "agency": "上海市住房公积金管理委员会",
+            "published": "2026-08-18（上海市政府网 2026-08-21 刊登）",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435",
+            "quote": "单位和职工住房公积金缴存比例为各5%～7%（取整数值）",
+            "quote_verified_on_page": true
+          }
+        },
+        "typical_rate": "7%（常见，非官方口径）",
+        "supplementary": {
+          "rate_min": {
+            "value": 0.01,
+            "source": {
+              "title": "关于2026年度上海市调整住房公积金缴存基数、比例以及月缴存额上下限的通知（沪公积金管委会〔2026〕3号）",
+              "agency": "上海市住房公积金管理委员会",
+              "published": "2026-08-18（上海市政府网 2026-08-21 刊登）",
+              "effective": "2026-07-01 至 2027-06-30",
+              "url": "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435",
+              "quote": "补充住房公积金缴存比例为各1%～5%（取整数值）",
+              "quote_verified_on_page": true
+            }
+          },
+          "rate_max": {
+            "value": 0.05,
+            "source": {
+              "title": "关于2026年度上海市调整住房公积金缴存基数、比例以及月缴存额上下限的通知（沪公积金管委会〔2026〕3号）",
+              "agency": "上海市住房公积金管理委员会",
+              "published": "2026-08-18（上海市政府网 2026-08-21 刊登）",
+              "effective": "2026-07-01 至 2027-06-30",
+              "url": "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435",
+              "quote": "补充住房公积金缴存比例为各1%～5%（取整数值）",
+              "quote_verified_on_page": true
+            }
+          },
+          "base": "与住房公积金同一基数，上限 37731",
+          "voluntary": true,
+          "monthly_cap_each_side_at_5pct": {
+            "value": 1887,
+            "source": {
+              "title": "关于2026年度上海市调整住房公积金缴存基数、比例以及月缴存额上下限的通知（沪公积金管委会〔2026〕3号）",
+              "agency": "上海市住房公积金管理委员会",
+              "published": "2026-08-18（上海市政府网 2026-08-21 刊登）",
+              "effective": "2026-07-01 至 2027-06-30",
+              "url": "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435",
+              "quote": "补充住房公积金月缴存额上限为3774元",
+              "quote_verified_on_page": true,
+              "quote_verified": false
+            },
+            "note": "官方给出的是单位+个人合计 3774；每方 1887"
+          }
+        },
+        "monthly_cap_total_at_7pct": {
+          "value": 5282,
+          "source": {
+            "title": "关于2026年度上海市调整住房公积金缴存基数、比例以及月缴存额上下限的通知（沪公积金管委会〔2026〕3号）",
+            "agency": "上海市住房公积金管理委员会",
+            "published": "2026-08-18（上海市政府网 2026-08-21 刊登）",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435",
+            "quote": "住房公积金月缴存额上限为5282元",
+            "quote_verified_on_page": true,
+            "quote_verified": false
+          },
+          "note": "单位+个人合计，每方 2641"
+        }
+      }
+    },
+    "shenzhen": {
+      "city": "深圳",
+      "quirk": "四个险种基数口径不同：养老按广东全省口径（社保年度 7 月切换），医保按深圳本市口径（自然年 1 月切换），失业按深圳在岗平均工资与最低工资（未核实）。",
+      "pension": {
+        "base_2026_07_onward": {
+          "upper": {
+            "value": 27603,
+            "source": {
+              "title": "广东省人力资源和社会保障厅 广东省财政厅 国家税务总局广东省税务局关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知（粤人社发〔2026〕24号）",
+              "agency": "广东省人社厅、广东省财政厅、国家税务总局广东省税务局",
+              "published": "2026-09-17（省税务局网站 2026-10-08 转载）",
+              "effective": "企业职工：2026-01-01 起下限 5510；2026-07-01 起 5521-27603",
+              "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml",
+              "quote": "上限调整为27603元，缴费基数下限调整为5521元",
+              "quote_verified_on_page": true
+            }
+          },
+          "lower": {
+            "value": 5521,
+            "source": {
+              "title": "广东省人力资源和社会保障厅 广东省财政厅 国家税务总局广东省税务局关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知（粤人社发〔2026〕24号）",
+              "agency": "广东省人社厅、广东省财政厅、国家税务总局广东省税务局",
+              "published": "2026-09-17（省税务局网站 2026-10-08 转载）",
+              "effective": "企业职工：2026-01-01 起下限 5510；2026-07-01 起 5521-27603",
+              "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml",
+              "quote": "上限调整为27603元，缴费基数下限调整为5521元",
+              "quote_verified_on_page": true
+            }
+          }
+        },
+        "base_2026_01_to_06": {
+          "lower": {
+            "value": 5510,
+            "source": {
+              "title": "广东省人力资源和社会保障厅 广东省财政厅 国家税务总局广东省税务局关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知（粤人社发〔2026〕24号）",
+              "agency": "广东省人社厅、广东省财政厅、国家税务总局广东省税务局",
+              "published": "2026-09-17（省税务局网站 2026-10-08 转载）",
+              "effective": "企业职工：2026-01-01 起下限 5510；2026-07-01 起 5521-27603",
+              "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml",
+              "quote": "全省企业职工基本养老保险缴费基数下限统一为5510元",
+              "quote_verified_on_page": true
+            }
+          },
+          "upper": {
+            "value": 27549,
+            "source": null,
+            "verified": false,
+            "note": "通知未写上半年上限；27549 为 2025-07 起旧上限（9183×3），来源为二手转述，需以粤人社 2025 年通知核对"
+          }
+        },
+        "employee_rate": {
+          "value": 0.08,
+          "source": {
+            "title": "广东省人力资源和社会保障厅 广东省财政厅 国家税务总局广东省税务局关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知（粤人社发〔2026〕24号）",
+            "agency": "广东省人社厅、广东省财政厅、国家税务总局广东省税务局",
+            "published": "2026-09-17（省税务局网站 2026-10-08 转载）",
+            "effective": "企业职工：2026-01-01 起下限 5510；2026-07-01 起 5521-27603",
+            "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml",
+            "quote": "上限调整为27603元，缴费基数下限调整为5521元",
+            "quote_verified_on_page": true
+          },
+          "note": "费率不在该通知中；8% 为全国统一，未在深圳官方页逐字核对"
+        },
+        "employer_rate_info_only": "16% + 地方补充养老 1%（深户，二手资料，未核对）"
+      },
+      "medical": {
+        "base_2026_calendar_year": {
+          "upper": {
+            "value": 33633,
+            "source": {
+              "title": "温馨提示（2026年度职工医保缴费基数及费率）",
+              "agency": "深圳市医疗保障局",
+              "published": "2025-12-29",
+              "effective": "2026-01-01 至 2026-12-31",
+              "url": "https://hsa.sz.gov.cn/fzlm/znts/cnyc/content/post_12568243.html",
+              "quote": "缴费基数下限为6727元，上限为33633元",
+              "quote_verified_on_page": false,
+              "note": "数字由页面抓取确认；逐字措辞以原文为准"
+            }
+          },
+          "lower": {
+            "value": 6727,
+            "source": {
+              "title": "温馨提示（2026年度职工医保缴费基数及费率）",
+              "agency": "深圳市医疗保障局",
+              "published": "2025-12-29",
+              "effective": "2026-01-01 至 2026-12-31",
+              "url": "https://hsa.sz.gov.cn/fzlm/znts/cnyc/content/post_12568243.html",
+              "quote": "缴费基数下限为6727元，上限为33633元",
+              "quote_verified_on_page": false,
+              "note": "数字由页面抓取确认；逐字措辞以原文为准"
+            }
+          },
+          "period": "2026-01-01 至 2026-12-31"
+        },
+        "tier1": {
+          "employee": {
+            "value": 0.02,
+            "source": {
+              "title": "深圳市医疗保障办法（深圳市人民政府令第358号）第八条",
+              "agency": "深圳市人民政府",
+              "published": "2023-09-07",
+              "effective": "2023-10-01 起，现行",
+              "url": "https://hsa.sz.gov.cn/zwgk/zcfgjzcjd/zcfg/ylbx/content/post_10826882.html",
+              "quote": "其中用人单位缴交6%，个人缴交2%",
+              "quote_verified_on_page": true
+            }
+          },
+          "employer": {
+            "value": 0.06,
+            "source": {
+              "title": "温馨提示（2026年度职工医保缴费基数及费率）",
+              "agency": "深圳市医疗保障局",
+              "published": "2025-12-29",
+              "effective": "2026-01-01 至 2026-12-31",
+              "url": "https://hsa.sz.gov.cn/fzlm/znts/cnyc/content/post_12568243.html",
+              "quote": "一档单位缴费费率由5%恢复为6%",
+              "quote_verified_on_page": false,
+              "note": "数字由页面抓取确认；逐字措辞以原文为准",
+              "quote_verified": true
+            }
+          },
+          "who": "深户必须一档；非深户可选一档或二档"
+        },
+        "tier2": {
+          "employee": {
+            "value": 0.005,
+            "source": {
+              "title": "深圳市医疗保障办法（深圳市人民政府令第358号）第八条",
+              "agency": "深圳市人民政府",
+              "published": "2023-09-07",
+              "effective": "2023-10-01 起，现行",
+              "url": "https://hsa.sz.gov.cn/zwgk/zcfgjzcjd/zcfg/ylbx/content/post_10826882.html",
+              "quote": "其中用人单位缴交1.5%，个人缴交0.5%",
+              "quote_verified_on_page": true
+            }
+          },
+          "employer": {
+            "value": 0.015,
+            "source": {
+              "title": "深圳市医疗保障办法（深圳市人民政府令第358号）第八条",
+              "agency": "深圳市人民政府",
+              "published": "2023-09-07",
+              "effective": "2023-10-01 起，现行",
+              "url": "https://hsa.sz.gov.cn/zwgk/zcfgjzcjd/zcfg/ylbx/content/post_10826882.html",
+              "quote": "其中用人单位缴交1.5%，个人缴交0.5%",
+              "quote_verified_on_page": true
+            }
+          }
+        },
+        "maternity_employer_info_only": "0.5%（二手资料，未核对）",
+        "note_2027": "2027 年医保基数尚未在本次检索中出现官方公告；2027-01 起计算需更新"
+      },
+      "unemployment": {
+        "employee_rate": {
+          "value": 0.002,
+          "source": {
+            "title": "广东省人社厅 广东省财政厅 国家税务总局广东省税务局关于延续实施失业保险援企稳岗政策的通知（粤人社规〔2024〕16号）",
+            "agency": "广东省人社厅、财政厅、广东省税务局",
+            "published": "2024-08-20",
+            "effective": "至 2025-12-31",
+            "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2025-03/27/content_35c3b0d4c031493ab5ba813f454e2608.shtml",
+            "quote": "用人单位费率降至0.8%、个人费率降至0.2%",
+            "quote_verified_on_page": true,
+            "note": "2026 年延续文件未找到"
+          },
+          "confidence": "low-medium: 官方文件只到 2025-12-31，2026 年延续文件未找到"
+        },
+        "employer_rate_info_only": {
+          "value": 0.008,
+          "source": {
+            "title": "广东省人社厅 广东省财政厅 国家税务总局广东省税务局关于延续实施失业保险援企稳岗政策的通知（粤人社规〔2024〕16号）",
+            "agency": "广东省人社厅、财政厅、广东省税务局",
+            "published": "2024-08-20",
+            "effective": "至 2025-12-31",
+            "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2025-03/27/content_35c3b0d4c031493ab5ba813f454e2608.shtml",
+            "quote": "用人单位费率降至0.8%、个人费率降至0.2%",
+            "quote_verified_on_page": true,
+            "note": "2026 年延续文件未找到"
+          }
+        },
+        "base": {
+          "verified": false,
+          "rule_secondary": "本人工资，下限为深圳月最低工资，上限为深圳上年度在岗职工月平均工资 3 倍",
+          "2025-07_to_2026-06": {
+            "upper": 44265,
+            "lower": 2520,
+            "source_note": "二手（本地宝等）"
+          },
+          "2026-07_onward_derived": {
+            "upper": 48471,
+            "lower": "2520，2026-09-01 起 2700",
+            "source_note": "按同一规则推算，未找到官方公布"
+          }
+        }
+      },
+      "housing_fund": {
+        "year": "2026-07-01 至 2027-06-30",
+        "base_upper": {
+          "value": 48471,
+          "source": {
+            "title": "2026年7月1日至2027年6月30日，单位缴存职工的缴存基数调整有什么要求?",
+            "agency": "深圳市住房公积金管理中心（深圳市住房和建设局网站）",
+            "published": "2026-07-15",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://zjj.sz.gov.cn/csml/zfgjjtlzx/zmhd/cjwtjd_236/jcyw/content/post_12892783.html",
+            "quote": "2025年度全市在岗职工月平均工资的 3 倍",
+            "quote_verified_on_page": true
+          },
+          "derived": true,
+          "derivation": "193881 ÷ 12 = 16156.75，取整 16157 × 3 = 48471；官方页只给规则，统计局给年薪",
+          "supporting": {
+            "title": "2025年深圳市城镇单位就业人员年平均工资情况",
+            "agency": "深圳市统计局",
+            "published": "2026-07-24",
+            "effective": "统计数据",
+            "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tjsj/tjgb/content/post_12907800.html",
+            "quote": "城镇非私营单位在岗职工年平均工资为193881元",
+            "quote_verified_on_page": true
+          },
+          "caution": "若按未取整月薪乘 3 则为 48470.25；多家二手资料与上年 14755×3=44265 的口径均为先取整再乘 3"
+        },
+        "base_lower": {
+          "value": 2520,
+          "source": {
+            "title": "2026年7月1日至2027年6月30日，单位缴存职工的缴存基数调整有什么要求?",
+            "agency": "深圳市住房公积金管理中心（深圳市住房和建设局网站）",
+            "published": "2026-07-15",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://zjj.sz.gov.cn/csml/zfgjjtlzx/zmhd/cjwtjd_236/jcyw/content/post_12892783.html",
+            "quote": "下限为本市人力资源和社会保障局公布的 2025年月最低工资标准",
+            "quote_verified_on_page": true
+          },
+          "note": "2025 年深圳月最低工资 2520 为二手数字"
+        },
+        "base_lower_new_hires_from_2026_09_01": {
+          "value": 2700,
+          "source": {
+            "title": "2026年9月1日起，新入职单位的职工住房公积金缴存基数下限是否有变化？",
+            "agency": "深圳市住房公积金管理中心",
+            "published": "2026-09-11",
+            "effective": "2026-09-01 起",
+            "url": "https://zjj.sz.gov.cn/csml/zfgjjtlzx/zmhd/cjwtjd_236/jcyw/content/post_12977412.html",
+            "quote": "新参加工作及新调入的职工住房公积金缴存基数下限执行",
+            "quote_verified_on_page": true
+          }
+        },
+        "rate_min": {
+          "value": 0.05,
+          "source": {
+            "title": "深圳市住房公积金管理委员会关于印发《深圳市住房公积金缴存管理规定》的通知（深公积金规〔2022〕1号）第二十五条",
+            "agency": "深圳市住房公积金管理委员会",
+            "published": "2022-05-28",
+            "effective": "现行（2026-04-01 起新《深圳市住房公积金管理办法》深府规〔2026〕2号 第十八条只写国家上下限）",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfgjj/zcfg/gfxwj/content/post_9822157.html",
+            "quote": "缴存比例均不得低于5%，不得高于12%",
+            "quote_verified_on_page": true
+          }
+        },
+        "rate_max": {
+          "value": 0.12,
+          "source": {
+            "title": "深圳市住房公积金管理委员会关于印发《深圳市住房公积金缴存管理规定》的通知（深公积金规〔2022〕1号）第二十五条",
+            "agency": "深圳市住房公积金管理委员会",
+            "published": "2022-05-28",
+            "effective": "现行（2026-04-01 起新《深圳市住房公积金管理办法》深府规〔2026〕2号 第十八条只写国家上下限）",
+            "url": "https://zjj.sz.gov.cn/ztfw/zfgjj/zcfg/gfxwj/content/post_9822157.html",
+            "quote": "缴存比例均不得低于5%，不得高于12%",
+            "quote_verified_on_page": true
+          }
+        },
+        "employee_may_exceed_employer": true,
+        "typical_rate": "5% 至 12% 都常见，无统一典型值"
+      }
+    },
+    "hangzhou": {
+      "city": "杭州",
+      "quirk": "浙江社保按自然年度；2026 年度基数 2026-10-08 才公布，追溯适用 2026 年。杭州执行全省统一基数，五险同一上下限。",
+      "social_insurance_base": {
+        "all_types_same_base": true,
+        "upper": {
+          "value": 25611,
+          "source": {
+            "title": "《关于公布2026年度社会保险有关基数的通知》政策解读",
+            "agency": "浙江省人力资源和社会保障厅、国家税务总局浙江省税务局",
+            "published": "2026-10-08",
+            "effective": "2026年度",
+            "url": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+            "quote": "缴费基数上限按2025年度加权平均工资的300%确定，为25611元/月",
+            "quote_verified_on_page": true
+          }
+        },
+        "lower": {
+          "value": 5122,
+          "source": {
+            "title": "《关于公布2026年度社会保险有关基数的通知》政策解读",
+            "agency": "浙江省人力资源和社会保障厅、国家税务总局浙江省税务局",
+            "published": "2026-10-08",
+            "effective": "2026年度",
+            "url": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+            "quote": "缴费基数下限按2025年度加权平均工资的60%确定，为5122元/月",
+            "quote_verified_on_page": true
+          }
+        },
+        "weighted_avg_wage_2025": {
+          "value": 102446,
+          "source": {
+            "title": "浙江省人力资源和社会保障厅 浙江省财政厅 浙江省统计局 浙江省医疗保障局 国家税务总局浙江省税务局关于公布2026年社会保险有关基数的通知（浙人社发〔2026〕52号）",
+            "agency": "浙江省人社厅等五部门",
+            "published": "2026-10-08",
+            "effective": "2026年度，下限口径自 2026-01-01 起",
+            "url": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+            "quote": "加权平均工资为102446元",
+            "quote_verified_on_page": true
+          }
+        },
+        "period": "2026年度（自然年）",
+        "prior_year": {
+          "upper": 25299,
+          "lower": 4986,
+          "source_note": "由解读中 比上年提高312/136 元 反推"
+        }
+      },
+      "employee_rates": {
+        "pension": {
+          "value": 0.08,
+          "source": {
+            "title": "《关于公布2026年度社会保险有关基数的通知》政策解读",
+            "agency": "浙江省人力资源和社会保障厅、国家税务总局浙江省税务局",
+            "published": "2026-10-08",
+            "effective": "2026年度",
+            "url": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+            "quote": "个人缴费金额每月将增加136×8%=10.88元",
+            "quote_verified_on_page": true
+          }
+        },
+        "medical": {
+          "value": 0.02,
+          "source": {
+            "title": "杭州市人民政府关于印发杭州市基本医疗保障办法的通知（杭政函〔2025〕88号）",
+            "agency": "杭州市人民政府",
+            "published": "2025-10-15",
+            "effective": "现行",
+            "url": "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2025/10/15/20251015_ec3d3e35772bc2a066570411d334c03f.pdf",
+            "quote": "用人单位的缴费比例为9.5%",
+            "quote_verified_on_page": false,
+            "note": "引文为搜索摘要所示 PDF 内容，含生育 0.6%；职工个人 2%"
+          }
+        },
+        "medical_fixed_monthly_yuan": 0,
+        "unemployment": {
+          "value": 0.005,
+          "source": {
+            "title": "《关于延续实施失业保险援企稳岗政策的通知》政策解读（浙人社发〔2024〕40号）",
+            "agency": "浙江省人力资源和社会保障厅",
+            "published": "2024-08-09",
+            "effective": "至 2025-12-31",
+            "url": "https://rlsbt.zj.gov.cn/art/2024/8/9/art_1229101513_2527001.html",
+            "quote": "单位费率、个人费率仍分别按0.5%执行",
+            "quote_verified_on_page": true,
+            "note": "2026 年延续文件未找到"
+          },
+          "confidence": "medium: 2026 年延续文件未找到"
+        }
+      },
+      "employer_rates_info_only": {
+        "pension": {
+          "value": 0.16,
+          "source": {
+            "title": "《关于公布2026年度社会保险有关基数的通知》政策解读",
+            "agency": "浙江省人力资源和社会保障厅、国家税务总局浙江省税务局",
+            "published": "2026-10-08",
+            "effective": "2026年度",
+            "url": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+            "quote": "单位缴费金额每月将增加136×16%=21.76元",
+            "quote_verified_on_page": true
+          }
+        },
+        "medical_incl_maternity": {
+          "value": 0.095,
+          "source": {
+            "title": "杭州市人民政府关于印发杭州市基本医疗保障办法的通知（杭政函〔2025〕88号）",
+            "agency": "杭州市人民政府",
+            "published": "2025-10-15",
+            "effective": "现行",
+            "url": "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2025/10/15/20251015_ec3d3e35772bc2a066570411d334c03f.pdf",
+            "quote": "用人单位的缴费比例为9.5%",
+            "quote_verified_on_page": false,
+            "note": "引文为搜索摘要所示 PDF 内容，含生育 0.6%；职工个人 2%"
+          }
+        },
+        "unemployment": {
+          "value": 0.005,
+          "source": {
+            "title": "《关于延续实施失业保险援企稳岗政策的通知》政策解读（浙人社发〔2024〕40号）",
+            "agency": "浙江省人力资源和社会保障厅",
+            "published": "2024-08-09",
+            "effective": "至 2025-12-31",
+            "url": "https://rlsbt.zj.gov.cn/art/2024/8/9/art_1229101513_2527001.html",
+            "quote": "单位费率、个人费率仍分别按0.5%执行",
+            "quote_verified_on_page": true,
+            "note": "2026 年延续文件未找到"
+          }
+        }
+      },
+      "housing_fund": {
+        "year": "2026-07-01 至 2027-06-30",
+        "base_upper": {
+          "value": 42151,
+          "source": {
+            "title": "杭州市2026年度住房公积金调整工作问题解答（配套 杭公积金〔2026〕21号）",
+            "agency": "杭州住房公积金管理中心",
+            "published": "2026-07-28",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://gjj.hangzhou.gov.cn/col/col1229810545/art/2026/art_a66f73ccb67f4176ab91a1af60b05c1a.html",
+            "quote": "缴存基数上限为42151元",
+            "quote_verified_on_page": true,
+            "note": "正式通知 https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html 正文为 PDF，境外无法下载"
+          }
+        },
+        "base_lower": {
+          "value": 2660,
+          "source": {
+            "title": "杭州市2026年度住房公积金调整工作问题解答（配套 杭公积金〔2026〕21号）",
+            "agency": "杭州住房公积金管理中心",
+            "published": "2026-07-28",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://gjj.hangzhou.gov.cn/col/col1229810545/art/2026/art_a66f73ccb67f4176ab91a1af60b05c1a.html",
+            "quote": "其中杭州市区为2660元，桐庐县、淳安县、建德市为2430元",
+            "quote_verified_on_page": true,
+            "note": "正式通知 https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html 正文为 PDF，境外无法下载"
+          }
+        },
+        "rate_min": {
+          "value": 0.05,
+          "source": {
+            "title": "杭州市2026年度住房公积金调整工作问题解答（配套 杭公积金〔2026〕21号）",
+            "agency": "杭州住房公积金管理中心",
+            "published": "2026-07-28",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://gjj.hangzhou.gov.cn/col/col1229810545/art/2026/art_a66f73ccb67f4176ab91a1af60b05c1a.html",
+            "quote": "单位在5%至12%的区间内，自主确定住房公积金缴存比例",
+            "quote_verified_on_page": true,
+            "note": "正式通知 https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html 正文为 PDF，境外无法下载"
+          }
+        },
+        "rate_max": {
+          "value": 0.12,
+          "source": {
+            "title": "杭州市2026年度住房公积金调整工作问题解答（配套 杭公积金〔2026〕21号）",
+            "agency": "杭州住房公积金管理中心",
+            "published": "2026-07-28",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://gjj.hangzhou.gov.cn/col/col1229810545/art/2026/art_a66f73ccb67f4176ab91a1af60b05c1a.html",
+            "quote": "单位在5%至12%的区间内，自主确定住房公积金缴存比例",
+            "quote_verified_on_page": true,
+            "note": "正式通知 https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html 正文为 PDF，境外无法下载"
+          }
+        },
+        "employee_equals_employer": true,
+        "rounding": {
+          "value": "元以下四舍五入",
+          "source": {
+            "title": "杭州市2026年度住房公积金调整工作问题解答（配套 杭公积金〔2026〕21号）",
+            "agency": "杭州住房公积金管理中心",
+            "published": "2026-07-28",
+            "effective": "2026-07-01 至 2027-06-30",
+            "url": "https://gjj.hangzhou.gov.cn/col/col1229810545/art/2026/art_a66f73ccb67f4176ab91a1af60b05c1a.html",
+            "quote": "分别为缴存基数乘以缴存比例（元以下四舍五入）",
+            "quote_verified_on_page": true,
+            "note": "正式通知 https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html 正文为 PDF，境外无法下载"
+          }
+        },
+        "typical_rate": "12%（常见，非官方口径）"
+      }
+    }
+  },
+  "national_iit": {
+    "basic_deduction_annual": {
+      "value": 60000,
+      "source": {
+        "title": "个人所得税综合所得年度汇算公式（广东省税务局 2024 汇算课件）",
+        "agency": "国家税务总局广东省税务局",
+        "published": "2024-05-27",
+        "effective": "现行",
+        "url": "https://guangdong.chinatax.gov.cn/gdsw/zssw_nsrwkt_sphg_zbsp/2024-06/05/b0015f36b9724b929007e2e842041bcd/files/7de45e2c4d834018905c61fbc4cb38fb.pdf",
+        "quote": "（综合所得收入额-60000元-“三险一金”等专",
+        "quote_verified_on_page": true
+      }
+    },
+    "comprehensive_income_annual_table": {
+      "brackets": [
+        {
+          "upto": 36000,
+          "rate": 0.03,
+          "quick_deduction": 0
+        },
+        {
+          "upto": 144000,
+          "rate": 0.1,
+          "quick_deduction": 2520
+        },
+        {
+          "upto": 300000,
+          "rate": 0.2,
+          "quick_deduction": 16920
+        },
+        {
+          "upto": 420000,
+          "rate": 0.25,
+          "quick_deduction": 31920
+        },
+        {
+          "upto": 660000,
+          "rate": 0.3,
+          "quick_deduction": 52920
+        },
+        {
+          "upto": 960000,
+          "rate": 0.35,
+          "quick_deduction": 85920
+        },
+        {
+          "upto": null,
+          "rate": 0.45,
+          "quick_deduction": 181920
+        }
+      ],
+      "source": {
+        "title": "个人所得税预扣率表一（居民个人工资、薪金所得预扣预缴适用），国家税务总局公告2018年第61号附件",
+        "agency": "国家税务总局（上海市税务局网站附件）",
+        "published": "2018-12-21",
+        "effective": "2019-01-01 起，现行",
+        "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201812/P020181223327049284458.doc",
+        "quote": "超过960000元的部分 45 181920",
+        "quote_verified_on_page": true,
+        "note": "与《个人所得税法》税率表一（综合所得适用）级距一致；速算扣除数官方出处为此表。另见青岛税务局汇算附件 https://qingdao.chinatax.gov.cn/ssfg2019/zxwj/202402/W020240201599463758172.pdf"
+      }
+    },
+    "monthly_converted_table": {
+      "brackets": [
+        {
+          "upto": 3000,
+          "rate": 0.03,
+          "quick_deduction": 0
+        },
+        {
+          "upto": 12000,
+          "rate": 0.1,
+          "quick_deduction": 210
+        },
+        {
+          "upto": 25000,
+          "rate": 0.2,
+          "quick_deduction": 1410
+        },
+        {
+          "upto": 35000,
+          "rate": 0.25,
+          "quick_deduction": 2660
+        },
+        {
+          "upto": 55000,
+          "rate": 0.3,
+          "quick_deduction": 4410
+        },
+        {
+          "upto": 80000,
+          "rate": 0.35,
+          "quick_deduction": 7160
+        },
+        {
+          "upto": null,
+          "rate": 0.45,
+          "quick_deduction": 15160
+        }
+      ],
+      "source": {
+        "title": "按月换算后的综合所得税率表（财税〔2018〕164号、财政部 税务总局公告2023年第30号 附件）",
+        "agency": "财政部 税务总局（上海市税务局网站附件）",
+        "published": "2018-12-27 / 2023-08-18",
+        "effective": "现行至 2027-12-31（随 2023年第30号）",
+        "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201904/P020190402510261374337.doc",
+        "quote": "超过80000元的部分 45% 15160",
+        "quote_verified_on_page": true
+      },
+      "used_for": "全年一次性奖金单独计税：奖金 ÷ 12 查表，应纳税额 = 奖金 × 税率 − 速算扣除数（速算扣除数只减一次）"
+    },
+    "annual_bonus_separate": {
+      "formula": "应纳税额＝全年一次性奖金收入×适用税率－速算扣除数",
+      "lookup": "全年一次性奖金收入 ÷ 12 → 月度表",
+      "optional": "也可以选择并入当年综合所得",
+      "valid_until": "2027-12-31",
+      "once_per_year": "一个纳税年度内每人只能用一次（国税发〔2005〕9号，未在本次逐字核对）",
+      "source": {
+        "title": "财政部 税务总局关于延续实施全年一次性奖金个人所得税政策的公告（财政部 税务总局公告2023年第30号）",
+        "agency": "财政部 税务总局",
+        "published": "2023-08-18",
+        "effective": "至 2027-12-31",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6900595.htm",
+        "quote": "本公告执行至2027年12月31日。",
+        "quote_verified_on_page": true
+      }
+    },
+    "listed_equity_incentive_separate": {
+      "formula": "应纳税额＝股权激励收入×适用税率－速算扣除数",
+      "table": "综合所得年度税率表（全额，不除以 12）",
+      "multiple_in_year": "一个纳税年度内取得两次以上（含两次）的合并计算，再减去已缴",
+      "types": "股票期权、股票增值权、限制性股票、股权奖励",
+      "valid_until": "2027-12-31",
+      "source": {
+        "title": "财政部 税务总局关于延续实施上市公司股权激励有关个人所得税政策的公告（财政部 税务总局公告2023年第25号）",
+        "agency": "财政部 税务总局",
+        "published": "2023-08-18",
+        "effective": "至 2027-12-31",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202308/content_6900234.htm",
+        "quote": "全额单独适用综合所得税率表，计算纳税",
+        "quote_verified_on_page": true
+      },
+      "origin": {
+        "title": "财政部 税务总局关于个人所得税法修改后有关优惠政策衔接问题的通知（财税〔2018〕164号）",
+        "agency": "财政部 税务总局",
+        "published": "2018-12-27",
+        "effective": "2019-01-01 起；第一条、第二条期限经后续公告延至 2027-12-31",
+        "url": "https://12366.chinatax.gov.cn/bzds/081/081-5-15.html",
+        "quote": "二、关于上市公司股权激励的政策",
+        "quote_verified_on_page": true
+      },
+      "scope_exact_wording_2023_25": "居民个人取得股票期权、股票增值权、限制性股票、股权奖励等股权激励（以下简称股权激励），符合《财政部 国家税务总局关于个人股票期权所得征收个人所得税问题的通知》（财税〔2005〕35号）、《财政部 国家税务总局关于股票增值权所得和限制性股票所得征收个人所得税有关问题的通知》（财税〔2009〕5号）、《财政部 国家税务总局关于将国家自主创新示范区有关税收试点政策推广到全国范围实施的通知》（财税〔2015〕116号）第四条、《财政部 国家税务总局关于完善股权激励和技术入股有关所得税政策的通知》（财税〔2016〕101号）第四条第（一）项规定的相关条件的，不并入当年综合所得，全额单独适用综合所得税率表，计算纳税。",
+      "overseas_listed": {
+        "answer": "公告本身只写 上市公司，未区分境内外；其援引的 财税〔2009〕5号 明确 上市公司（含境内、外上市公司）",
+        "source": {
+          "title": "财政部 国家税务总局关于股票增值权所得和限制性股票所得征收个人所得税有关问题的通知（财税〔2009〕5号）",
+          "agency": "财政部 国家税务总局",
+          "published": "2009-01-07",
+          "effective": "现行",
+          "url": "https://www.chinatax.gov.cn/chinatax/n810341/n810765/n812166/200901/c1190082/content.html",
+          "quote": "上市公司（含境内、外上市公司，下同）",
+          "quote_verified_on_page": true
+        },
+        "caution": "未找到总局针对境外上市股票期权适用 164号 的专门答复；12366 地方答复认为非上市公司不适用"
+      },
+      "taxable_income_rules": {
+        "stock_option": "（行权日每股市场价 − 施权价）× 股数，财税〔2005〕35号",
+        "restricted_stock": "（登记日市价 + 本批解禁日市价）÷ 2 × 本批解禁股数 − 实际支付资金总额 × 本批解禁股数 ÷ 总股数，国税函〔2009〕461号（本次仅从广州税务局课件核对）"
+      }
+    },
+    "special_additional_deductions": {
+      "child_education_per_child_monthly": {
+        "value": 2000,
+        "source": {
+          "title": "国务院关于提高个人所得税有关专项附加扣除标准的通知（国发〔2023〕13号）",
+          "agency": "国务院",
+          "published": "2023-08-28",
+          "effective": "2023-01-01 起",
+          "url": "https://app.www.gov.cn/govdata/gov/202308/31/506746/article.html",
+          "quote": "由每个子女每月1000元提高到2000元",
+          "quote_verified_on_page": true
+        }
+      },
+      "infant_care_under3_per_child_monthly": {
+        "value": 2000,
+        "source": {
+          "title": "国务院关于提高个人所得税有关专项附加扣除标准的通知（国发〔2023〕13号）",
+          "agency": "国务院",
+          "published": "2023-08-28",
+          "effective": "2023-01-01 起",
+          "url": "https://app.www.gov.cn/govdata/gov/202308/31/506746/article.html",
+          "quote": "由每个婴幼儿每月1000元提高到2000元",
+          "quote_verified_on_page": true
+        }
+      },
+      "elderly_support_only_child_monthly": {
+        "value": 3000,
+        "source": {
+          "title": "国务院关于提高个人所得税有关专项附加扣除标准的通知（国发〔2023〕13号）",
+          "agency": "国务院",
+          "published": "2023-08-28",
+          "effective": "2023-01-01 起",
+          "url": "https://app.www.gov.cn/govdata/gov/202308/31/506746/article.html",
+          "quote": "独生子女按照每月3000元的标准定额扣除",
+          "quote_verified_on_page": true
+        }
+      },
+      "elderly_support_non_only_child_cap_monthly": {
+        "value": 1500,
+        "source": {
+          "title": "国务院关于提高个人所得税有关专项附加扣除标准的通知（国发〔2023〕13号）",
+          "agency": "国务院",
+          "published": "2023-08-28",
+          "effective": "2023-01-01 起",
+          "url": "https://app.www.gov.cn/govdata/gov/202308/31/506746/article.html",
+          "quote": "每人分摊的额度不能超过每月1500元",
+          "quote_verified_on_page": true
+        }
+      },
+      "housing_rent_monthly": {
+        "tier1_municipality_provincial_capital_planned_city": {
+          "value": 1500,
+          "source": {
+            "title": "国务院关于印发个人所得税专项附加扣除暂行办法的通知（国发〔2018〕41号）",
+            "agency": "国务院",
+            "published": "2018-12-22",
+            "effective": "2019-01-01 起",
+            "url": "https://www.gov.cn/zhengce/content/2018-12/22/content_5351181.htm",
+            "quote": "扣除标准为每月1500元",
+            "quote_verified_on_page": true
+          }
+        },
+        "tier2_urban_registered_pop_over_1m": {
+          "value": 1100,
+          "source": {
+            "title": "国务院关于印发个人所得税专项附加扣除暂行办法的通知（国发〔2018〕41号）",
+            "agency": "国务院",
+            "published": "2018-12-22",
+            "effective": "2019-01-01 起",
+            "url": "https://www.gov.cn/zhengce/content/2018-12/22/content_5351181.htm",
+            "quote": "市辖区户籍人口超过100万的城市，扣除标准为每月1100元",
+            "quote_verified_on_page": true
+          }
+        },
+        "tier3_other": {
+          "value": 800,
+          "source": {
+            "title": "国务院关于印发个人所得税专项附加扣除暂行办法的通知（国发〔2018〕41号）",
+            "agency": "国务院",
+            "published": "2018-12-22",
+            "effective": "2019-01-01 起",
+            "url": "https://www.gov.cn/zhengce/content/2018-12/22/content_5351181.htm",
+            "quote": "不超过100万的城市，扣除标准为每月800元",
+            "quote_verified_on_page": true
+          }
+        },
+        "four_cities": "北京、上海为直辖市，杭州为省会，深圳为计划单列市，均为 1500"
+      },
+      "first_home_mortgage_interest_monthly": {
+        "value": 1000,
+        "source": {
+          "title": "国务院关于印发个人所得税专项附加扣除暂行办法的通知（国发〔2018〕41号）",
+          "agency": "国务院",
+          "published": "2018-12-22",
+          "effective": "2019-01-01 起",
+          "url": "https://www.gov.cn/zhengce/content/2018-12/22/content_5351181.htm",
+          "quote": "按照每月1000元的标准定额扣除，扣除期限最长不超过240个月",
+          "quote_verified_on_page": true
+        }
+      },
+      "rent_and_mortgage_mutually_exclusive": true,
+      "continuing_education": {
+        "degree_monthly": {
+          "value": 400,
+          "source": {
+            "title": "国务院关于印发个人所得税专项附加扣除暂行办法的通知（国发〔2018〕41号）",
+            "agency": "国务院",
+            "published": "2018-12-22",
+            "effective": "2019-01-01 起",
+            "url": "https://www.gov.cn/zhengce/content/2018-12/22/content_5351181.htm",
+            "quote": "在学历（学位）教育期间按照每月400元定额扣除",
+            "quote_verified_on_page": true
+          }
+        },
+        "certificate_one_time_annual": {
+          "value": 3600,
+          "source": {
+            "title": "国务院关于印发个人所得税专项附加扣除暂行办法的通知（国发〔2018〕41号）",
+            "agency": "国务院",
+            "published": "2018-12-22",
+            "effective": "2019-01-01 起",
+            "url": "https://www.gov.cn/zhengce/content/2018-12/22/content_5351181.htm",
+            "quote": "在取得相关证书的当年，按照3600元定额扣除",
+            "quote_verified_on_page": true
+          }
+        }
+      },
+      "serious_illness": "超过 15000 元部分在 80000 元限额内据实扣除（年度汇算）",
+      "change_check": "截至 2026-12-08 未找到 2023 年之后提高标准的官方文件；网上 2026 年提高到 2500/3500 的说法来自不可靠站点"
+    }
+  },
+  "worked_examples": [
+    {
+      "id": "bonus_laoli",
+      "kind": "annual_bonus_compare",
+      "source": {
+        "title": "广深12366直播间 全年一次性奖金（2022-01-26）课件",
+        "agency": "国家税务总局广东省税务局",
+        "published": "2022-01-27",
+        "effective": "案例按当时政策，计算口径与现行一致",
+        "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_kcxz/2022-01/27/26f09effba1641e0bc1db0c7f47e7462/files/638d458e3add4eedbf8f6d9848582e4a.pdf",
+        "quote": "两种方式下，税额相差1680元",
+        "quote_verified_on_page": true
+      },
+      "input": {
+        "annual_salary": 200000,
+        "bonus": 24000,
+        "deductions_total": 44000
+      },
+      "expected": {
+        "separate_total": 7800,
+        "separate_bonus_tax": 720,
+        "separate_salary_tax": 7080,
+        "combined": 9480,
+        "better": "separate"
+      }
+    },
+    {
+      "id": "bonus_xiaozhang",
+      "kind": "annual_bonus_compare",
+      "source": {
+        "title": "广深12366直播间 全年一次性奖金（2022-01-26）课件",
+        "agency": "国家税务总局广东省税务局",
+        "published": "2022-01-27",
+        "effective": "同上",
+        "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_kcxz/2022-01/27/26f09effba1641e0bc1db0c7f47e7462/files/638d458e3add4eedbf8f6d9848582e4a.pdf",
+        "quote": "两种方式下，税额相差910元",
+        "quote_verified_on_page": true
+      },
+      "input": {
+        "annual_salary": 120000,
+        "bonus": 60000,
+        "deductions_total": 40000
+      },
+      "expected": {
+        "separate_total": 6390,
+        "separate_bonus_tax": 5790,
+        "separate_salary_tax": 600,
+        "combined": 5480,
+        "better": "combined"
+      }
+    },
+    {
+      "id": "equity_zhang_two_exercises",
+      "kind": "listed_equity_incentive",
+      "source": {
+        "title": "股权激励个人所得税政策讲解",
+        "agency": "国家税务总局广州市税务局",
+        "published": "2019-06-19",
+        "effective": "案例年份 2019，公式现行有效至 2027-12-31",
+        "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_kcxz/2019-06/19/a4fcd739883948158c4e839c58187f34/files/eee88c024aca486b96f1e7aed3d3feb0.pdf",
+        "quote": "本次应纳税额=268080-127080=141000",
+        "quote_verified_on_page": true
+      },
+      "input": {
+        "exercise1_income": 600000,
+        "exercise2_income": 400000
+      },
+      "expected": {
+        "exercise1_tax": 127080,
+        "cumulative_tax": 268080,
+        "exercise2_tax": 141000
+      }
+    },
+    {
+      "id": "equity_song_single",
+      "kind": "listed_equity_incentive",
+      "source": {
+        "title": "股权激励个人所得税政策讲解",
+        "agency": "国家税务总局广州市税务局",
+        "published": "2019-06-19",
+        "effective": "同上",
+        "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_kcxz/2019-06/19/a4fcd739883948158c4e839c58187f34/files/eee88c024aca486b96f1e7aed3d3feb0.pdf",
+        "quote": "= 180000 ×20%-16920=19080（元）",
+        "quote_verified_on_page": true
+      },
+      "input": {
+        "income": 180000
+      },
+      "expected": {
+        "tax": 19080
+      }
+    },
+    {
+      "id": "rsu_zhou_restricted",
+      "kind": "restricted_stock_taxable_income",
+      "source": {
+        "title": "股权激励个人所得税政策讲解",
+        "agency": "国家税务总局广州市税务局",
+        "published": "2019-06-19",
+        "effective": "同上",
+        "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_kcxz/2019-06/19/a4fcd739883948158c4e839c58187f34/files/eee88c024aca486b96f1e7aed3d3feb0.pdf",
+        "quote": "（4+7）/2×30000-1×50000×（30000/50000）=135000",
+        "quote_verified_on_page": true
+      },
+      "input": {
+        "register_price": 4,
+        "unlock_price": 7,
+        "unlock_shares": 30000,
+        "paid_total": 50000,
+        "total_shares": 50000
+      },
+      "expected": {
+        "taxable_income": 135000,
+        "tax_via_annual_table": 10980,
+        "tax_note": "135000×10%−2520，课件未给出税额，自算"
+      }
+    },
+    {
+      "id": "annual_recon_two_employers",
+      "kind": "annual_reconciliation",
+      "source": {
+        "title": "个人所得税综合所得年度汇算政策与系统操作解析 例6",
+        "agency": "国家税务总局中山市税务局",
+        "published": "2020-04-29",
+        "effective": "2019 年度案例，公式现行",
+        "url": "https://guangdong.chinatax.gov.cn/gdsw/zssw_nsrwkt_sphg_zbsp/2020-04/29/46014caf5b874a7e847f06bd220185a6/files/64bc11fd8ab943ebb0153b7dfba8c81d.pdf",
+        "quote": "年度汇算应补税额：14280-3480- 1080 =9720元",
+        "quote_verified_on_page": true
+      },
+      "input": {
+        "monthly_salary_A": 10000,
+        "monthly_salary_B": 8000,
+        "months": 12,
+        "other_deductions": 0
+      },
+      "expected": {
+        "annual_tax": 14280,
+        "prepaid_A": 3480,
+        "prepaid_B": 1080,
+        "due": 9720
+      }
+    },
+    {
+      "id": "annual_recon_missed_child_edu",
+      "kind": "annual_reconciliation",
+      "source": {
+        "title": "个人所得税综合所得年度汇算政策与系统操作解析 例2",
+        "agency": "国家税务总局中山市税务局",
+        "published": "2020-04-29",
+        "effective": "2019 年度案例，扣除额按题设 2000 元/月，题设而非现行标准",
+        "url": "https://guangdong.chinatax.gov.cn/gdsw/zssw_nsrwkt_sphg_zbsp/2020-04/29/46014caf5b874a7e847f06bd220185a6/files/64bc11fd8ab943ebb0153b7dfba8c81d.pdf",
+        "quote": "年度汇算应退税额：360-1080=-720元",
+        "quote_verified_on_page": true
+      },
+      "input": {
+        "monthly_salary": 10000,
+        "monthly_special_deduction": 2000,
+        "monthly_child_edu": 2000,
+        "months": 12
+      },
+      "expected": {
+        "prepaid": 1080,
+        "annual_tax": 360,
+        "refund": 720
+      }
+    }
+  ]
+}
