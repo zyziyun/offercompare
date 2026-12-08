@@ -40,7 +40,7 @@ npm run test:e2e
 - `npm run test:e2e` builds the site and runs the Playwright tests in desktop Chrome and on a Pixel 7 viewport.
 
 ## Data updates
-`.github/workflows/update-data.yml` runs every Tuesday. It refreshes the exchange rate from Federal Reserve H.10 with `scripts/update-fx.mjs`, runs the tests and commits a new rate. A red run means a tax table or contribution base has expired.
+`.github/workflows/update-data.yml` runs every Tuesday. It refreshes the exchange rate from Federal Reserve H.10 with `scripts/update-fx.mjs`, runs the engine tests and commits a new rate. A last step checks that tax tables and contribution bases are current; a red run means one has expired, but the rate still updates.
 
 ## Develop
 ```
