@@ -7,7 +7,7 @@ export default defineConfig({
   use: { baseURL: process.env.E2E_BASE_URL ?? `http://127.0.0.1:${PORT}` },
   webServer: process.env.E2E_BASE_URL
     ? undefined
-    : { command: `python3 -m http.server ${PORT} --bind 127.0.0.1 -d dist`, port: PORT, reuseExistingServer: false, stdout: 'ignore', stderr: 'ignore' },
+    : { command: `node scripts/serve.mjs ${PORT}`, port: PORT, reuseExistingServer: false, stdout: 'ignore', stderr: 'ignore' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
