@@ -1,7 +1,7 @@
 ---
-// The x-default entry. Vercel redirects "/" by cookie and Accept-Language before this page is served
-// (see vercel.json). This page is the fallback for other hosts and for crawlers: it links all four
-// languages and, in a browser, picks one the same way.
+// The x-default entry. On Cloudflare Pages this page picks the language in the browser: the saved
+// cookie, then navigator.languages, then English. Crawlers see links to all four languages.
+// vercel.json does the same with server redirects if the site is ever served from Vercel.
 import '../styles/global.css';
 import { SITE } from '../core/config';
 import { t, href, LANGS, TAG, LANG_COOKIE, FALLBACK } from '../core/i18n';

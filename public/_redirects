@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects. The bare domain is handled by src/pages/index.astro: cookie, then browser language, then English.
+/scenarios/* /zh/scenarios/:splat 301
+/sources/ /zh/sources/ 301
+/about/ /zh/about/ 301
+/privacy/ /zh/privacy/ 301

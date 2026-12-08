@@ -2,7 +2,7 @@
 
 Compare a US job offer with a China job offer on one screen. It shows what you save in a year after tax, social insurance, rent and spending, and the exchange rate at which the two offers break even.
 
-Live: https://huiguo-or-liumei.vercel.app in Chinese, English, French and Spanish, at `/zh/`, `/en/`, `/fr/` and `/es/`. The bare domain picks a language from a saved choice, then `Accept-Language`, then English.
+Live: https://huiguo-or-liumei.pages.dev in Chinese, English, French and Spanish, at `/zh/`, `/en/`, `/fr/` and `/es/`. The bare domain picks a language from a saved choice, then the browser language, then English. Hosted on Cloudflare Pages: `npm run deploy`.
 
 ## What it models
 - **US, tax year 2026:**
@@ -46,7 +46,7 @@ npm run test:e2e
 ```
 npm install
 npm run dev
-npm run build && vercel --prod
+npm run deploy
 npm run og
 ```
 

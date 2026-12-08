@@ -194,11 +194,11 @@ test('sources page lists official sources, the exceptions and a working repo lin
 
 test('SEO: canonical, hreflang for four locales plus x-default, OG image and JSON-LD', async ({ page }) => {
   await page.goto('/fr/about/');
-  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://huiguo-or-liumei.vercel.app/fr/about/');
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://huiguo-or-liumei.pages.dev/fr/about/');
   for (const [tag, l] of [['zh-CN', 'zh'], ['en', 'en'], ['fr', 'fr'], ['es', 'es']]) {
-    await expect(page.locator(`link[hreflang="${tag}"]`)).toHaveAttribute('href', `https://huiguo-or-liumei.vercel.app/${l}/about/`);
+    await expect(page.locator(`link[hreflang="${tag}"]`)).toHaveAttribute('href', `https://huiguo-or-liumei.pages.dev/${l}/about/`);
   }
-  await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', 'https://huiguo-or-liumei.vercel.app/en/about/');
+  await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', 'https://huiguo-or-liumei.pages.dev/en/about/');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-fr\.png$/);
   await page.goto('/es/');
   expect(await page.locator('script[type="application/ld+json"]').count()).toBeGreaterThan(0);

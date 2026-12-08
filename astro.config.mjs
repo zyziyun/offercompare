@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const SITE = 'https://huiguo-or-liumei.vercel.app';
+const SITE = 'https://huiguo-or-liumei.pages.dev';
 const LANGS = { zh: 'zh-CN', en: 'en', fr: 'fr', es: 'es' };
 
 // Every page exists under /zh/, /en/, /fr/ and /es/. "/" is the x-default language picker.
