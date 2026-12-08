@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
+    "@radix-ui/colors": "^3.0.0",
     "astro": "^7.4.14"
   },
   "devDependencies": {

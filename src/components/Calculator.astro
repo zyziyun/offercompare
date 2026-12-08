@@ -157,31 +157,44 @@ const v = scenario;
   </section>
 
   <section class="card results" aria-labelledby="res-h" aria-live="polite">
-    <h2 id="res-h" style="margin-top:0">{s.resultTitle}</h2>
-    <p class="note" style="margin:0 0 10px"><strong>{s.steadyTitle}.</strong> {s.steady}</p>
-    <div class="field">
+    <h2 id="res-h">{s.resultTitle}</h2>
+    <div class="hero">
+      <div class="box us-box"><div class="k">{s.us}</div><div class="v num" id="us-saved">-</div><div class="alt num" id="us-saved-alt"></div></div>
+      <div class="box cn-box"><div class="k">{s.cn}</div><div class="v num" id="cn-saved">-</div><div class="alt num" id="cn-saved-alt"></div></div>
+    </div>
+    <p class="hero-hint">{s.savedHint}</p>
+    <div class="verdict" id="verdict"></div>
+    <div class="be">
+      <div><div class="k">{s.breakeven}</div><div class="be-hint">{s.breakevenHint}</div></div>
+      <div class="v num" id="breakeven">-</div>
+    </div>
+    <div class="field fx">
       <label for="fx">{s.fx}</label>
       <input id="fx" name="fx" type="number" inputmode="decimal" min="1" max="20" step="0.01" value={v.fx} />
       <div class="hint" id="fx-hint"></div>
     </div>
-    <div class="hero">
-      <div class="box us-box"><div class="k">{s.us} · {s.savedTotal}</div><div class="v num" id="us-saved">-</div><div class="alt num" id="us-saved-alt"></div></div>
-      <div class="box cn-box"><div class="k">{s.cn} · {s.savedTotal}</div><div class="v num" id="cn-saved">-</div><div class="alt num" id="cn-saved-alt"></div></div>
-    </div>
-    <div class="verdict" id="verdict"></div>
-    <div class="be">
-      <div><div class="k">{s.breakeven}</div><div class="small muted">{s.breakevenHint}</div></div>
-      <div class="v num" id="breakeven">-</div>
-    </div>
-    <table class="bd" id="bd">
-      <caption class="small muted" style="text-align:left;caption-side:top;padding-bottom:4px">{s.breakdown}, {s.perYear}</caption>
-      <thead><tr><th scope="col"></th><th scope="col">{zh ? '美国 $' : 'US $'}</th><th scope="col">{zh ? '国内 ¥' : 'China ¥'}</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <ul class="rules" id="rules"></ul>
-    <div class="actions">
-      <button type="button" id="share">{s.share}</button>
-      <button type="button" id="reset">{s.reset}</button>
+    <details class="steady">
+      <summary><strong>{s.steadyTitle}</strong></summary>
+      <p>{s.steady}</p>
+    </details>
+  </section>
+
+  <section class="card breakdown" aria-labelledby="bd-h">
+    <h2 id="bd-h">{s.breakdown}, {s.perYear}</h2>
+    <div class="bd-grid">
+      <div class="tablewrap">
+        <table class="bd" id="bd">
+          <thead><tr><th scope="col"><span class="sr">{zh ? '项目' : 'Item'}</span></th><th scope="col">{zh ? '美国 $' : 'US $'}</th><th scope="col">{zh ? '国内 ¥' : 'China ¥'}</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div>
+        <ul class="rules" id="rules"></ul>
+        <div class="actions">
+          <button type="button" id="share">{s.share}</button>
+          <button type="button" id="reset">{s.reset}</button>
+        </div>
+      </div>
     </div>
   </section>
 </form>
@@ -197,7 +210,7 @@ const v = scenario;
 <script>
   import { compare, type Scenario } from '../lib/compare';
   import { CITIES } from '../data/cn';
-  import { FED } from '../data/us';
+  import { FED, METROS } from '../data/us';
   import { FX } from '../data/fx';
   import { encodeScenario, decodeScenario } from '../lib/share';
 
@@ -282,7 +295,7 @@ const v = scenario;
     fillHfOptions(sc.city, sc.hfRate, sc.hfSupp);
   }
 
-  function render() {
+  function render(syncHash = true) {
     const sc = read();
     const r = compare(sc);
     const us = r.us, cn = r.cn;
@@ -313,7 +326,7 @@ const v = scenario;
 
     const U = us.tax, C = cn.tax;
     const row = (label: string, u: number | null, c: number | null, cls = '') =>
-      `<tr class="${cls}"><td>${label}</td><td class="${u === null ? 'na' : ''}">${u === null ? '·' : fmt(u, '$')}</td><td class="${c === null ? 'na' : ''}">${c === null ? '·' : fmt(c, '¥')}</td></tr>`;
+      `<tr class="${cls}"><td>${label}</td><td class="${u === null ? 'na' : ''}">${u === null ? fmt(0, '$') : fmt(u, '$')}</td><td class="${c === null ? 'na' : ''}">${c === null ? fmt(0, '¥') : fmt(c, '¥')}</td></tr>`;
     const neg = (x: number) => (x ? -x : 0);
     const rows = [
       row(S.gross, U.gross, C.gross),
@@ -350,16 +363,33 @@ const v = scenario;
     rules.push(`${S.greenCard} <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit" rel="noopener">${S.irsFtc}</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion" rel="noopener">${S.irsFeie}</a>`);
     $('rules').innerHTML = rules.map((x) => `<li>${x}</li>`).join('');
 
-    history.replaceState(null, '', `#${encodeScenario(sc)}`);
+    if (syncHash) {
+      const h = `#${encodeScenario(sc)}`;
+      history.replaceState(null, '', h);
+      // Carry the scenario across the language switch.
+      document.querySelectorAll<HTMLAnchorElement>('a.lang').forEach((a) => (a.href = a.href.split('#')[0] + h));
+    }
     return { sc, r };
   }
 
   let timer: number | undefined;
+  // Rent follows the city default until the user types their own number.
+  let lastMetro = defaults.metro as string;
+  let lastCity = defaults.city as string;
   form.addEventListener('input', (e) => {
     const target = e.target as HTMLElement;
     if (target.id === 'city') {
-      const hf = CITIES[(target as HTMLSelectElement).value as keyof typeof CITIES].housingFund;
-      fillHfOptions((target as HTMLSelectElement).value, hf.defaultRate, 0);
+      const id = (target as HTMLSelectElement).value as keyof typeof CITIES;
+      fillHfOptions(id, CITIES[id].housingFund.defaultRate, 0);
+      const rent = $('cnRent') as HTMLInputElement;
+      if (Number(rent.value) === CITIES[lastCity as keyof typeof CITIES].rentExample) rent.value = String(CITIES[id].rentExample);
+      lastCity = id;
+    }
+    if (target.id === 'metro') {
+      const id = (target as HTMLSelectElement).value as keyof typeof METROS;
+      const rent = $('usRent') as HTMLInputElement;
+      if (Number(rent.value) === METROS[lastMetro as keyof typeof METROS].rent) rent.value = String(METROS[id].rent);
+      lastMetro = id;
     }
     render();
     clearTimeout(timer);
@@ -372,6 +402,7 @@ const v = scenario;
   $('share').addEventListener('click', async () => {
     const btn = $('share');
     try {
+      render(true);
       await navigator.clipboard.writeText(location.href);
       btn.textContent = S.copied;
     } catch {
@@ -382,11 +413,24 @@ const v = scenario;
   });
   $('reset').addEventListener('click', () => {
     write(defaults);
-    render();
+    lastMetro = defaults.metro;
+    lastCity = defaults.city;
+    render(false);
+    history.replaceState(null, '', location.pathname);
+    document.querySelectorAll<HTMLAnchorElement>('a.lang').forEach((a) => (a.href = a.href.split('#')[0]));
   });
   document.querySelectorAll('[data-coach]').forEach((a) => a.addEventListener('click', () => plausible('Coaching Click')));
 
   const fromHash = decodeScenario(location.hash.slice(1));
-  write(fromHash ? { ...defaults, ...fromHash } : defaults);
-  render();
+  if (fromHash) {
+    if (fromHash.metro && !(fromHash.metro in METROS)) delete fromHash.metro;
+    if (fromHash.city && !(fromHash.city in CITIES)) delete fromHash.city;
+    if (fromHash.filing && !['single', 'mfj'].includes(fromHash.filing)) delete fromHash.filing;
+    if (fromHash.socialBase && !['salary', 'min'].includes(fromHash.socialBase)) delete fromHash.socialBase;
+  }
+  const start = fromHash ? { ...defaults, ...fromHash } : defaults;
+  lastMetro = start.metro;
+  lastCity = start.city;
+  write(start);
+  render(Boolean(fromHash));
 </script>

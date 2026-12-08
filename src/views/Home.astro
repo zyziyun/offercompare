@@ -31,17 +31,19 @@ const jsonLd = {
     ? '税前数字没法直接比。这里把两边的税、社保、公积金、401(k) 和房租都算进去，最后看一年攒下的钱，以及两边打平时的汇率。'
     : 'Pre-tax numbers do not compare. This adds up tax, social insurance, housing fund, 401(k) and rent on both sides, then shows what you save in a year and the exchange rate at which the two offers break even.'}</p>
   <Calculator lang={lang} />
-  <section>
-    <h2>{s.notModeled}</h2>
-    <ul>{s.notModeledList.map((x) => <li>{x}</li>)}</ul>
-  </section>
-  <section>
-    <h2>{s.scenariosTitle}</h2>
-    <ul class="scen-list">
-      {SCENARIOS.slice(0, 4).map((sc) => (
-        <li class="card"><a href={href(lang, `/scenarios/${sc.slug}/`)}><h3 style="margin-top:0">{sc.title[lang]}</h3><p class="small muted" style="margin:0">{sc.summary[lang]}</p></a></li>
-      ))}
-    </ul>
-    <p><a href={href(lang, '/scenarios/')}>{zh ? '看全部案例' : 'All cases'}</a></p>
-  </section>
+  <div class="below">
+    <section>
+      <h2>{s.notModeled}</h2>
+      <ul>{s.notModeledList.map((x) => <li>{x}</li>)}</ul>
+    </section>
+    <section>
+      <h2>{s.scenariosTitle}</h2>
+      <ul class="scen-list">
+        {SCENARIOS.slice(0, 4).map((sc) => (
+          <li class="card"><a href={href(lang, `/scenarios/${sc.slug}/`)}><h3>{sc.title[lang]}</h3><p class="small muted" style="margin:0">{sc.summary[lang]}</p></a></li>
+        ))}
+      </ul>
+      <p><a href={href(lang, '/scenarios/')}>{zh ? '看全部 5 个案例' : 'All 5 cases'}</a></p>
+    </section>
+  </div>
 </Base>
