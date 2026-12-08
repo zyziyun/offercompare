@@ -118,8 +118,8 @@ test('sources page lists official sources for both countries', async ({ page }) 
 
 test('SEO basics: canonical, hreflang, OG image and JSON-LD', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://offercompare.vercel.app/');
-  await expect(page.locator('link[hreflang=en]')).toHaveAttribute('href', 'https://offercompare.vercel.app/en/');
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://huiguo-or-liumei.vercel.app/');
+  await expect(page.locator('link[hreflang=en]')).toHaveAttribute('href', 'https://huiguo-or-liumei.vercel.app/en/');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og\.png$/);
   expect(await page.locator('script[type="application/ld+json"]').count()).toBeGreaterThan(0);
 });

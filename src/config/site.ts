@@ -4,7 +4,7 @@
 export const SITE = {
   name: '回国还是留美',
   nameEn: 'China vs US Offer',
-  url: 'https://offercompare.vercel.app',
+  url: 'https://huiguo-or-liumei.vercel.app',
   author: 'Wendy',
   // Date of the last full check of every rate and base against its official source.
   dataChecked: '2026-12-08',

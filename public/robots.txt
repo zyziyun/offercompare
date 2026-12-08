@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://offercompare.vercel.app/sitemap-index.xml
+Sitemap: https://huiguo-or-liumei.vercel.app/sitemap-index.xml

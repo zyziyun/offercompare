@@ -2,7 +2,7 @@
 
 Compare a US job offer with a China job offer on one screen. It shows what you save in a year after tax, social insurance, rent and spending, and the exchange rate at which the two offers break even.
 
-Live: https://offercompare.vercel.app, with English at `/en/`.
+Live: https://huiguo-or-liumei.vercel.app, with English at `/en/`.
 
 ## What it models
 - **US, tax year 2026:**

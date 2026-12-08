@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://offercompare.vercel.app',
+  site: 'https://huiguo-or-liumei.vercel.app',
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
