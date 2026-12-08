@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, href, LANGS, TAG } from '../core/i18n';
+const en = t('en');
+---
+<Base lang="en" title={en.notFound.title} description={en.notFound.body} path="/404/" noindex>
+  <h1>{en.notFound.title}</h1>
+  <ul class="lang-pick">
+    {LANGS.map((l) => (
+      <li><a class="card" href={href(l, '/')} hreflang={TAG[l]} lang={TAG[l]}><span>{t(l).notFound.title} · {t(l).notFound.back}</span></a></li>
+    ))}
+  </ul>
+</Base>

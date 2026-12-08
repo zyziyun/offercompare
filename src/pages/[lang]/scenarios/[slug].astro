@@ -1,0 +1,9 @@
+---
+import V from '../../../views/Scenario.astro';
+import { LANGS, type Lang } from '../../../core/i18n';
+import { SCENARIOS } from '../../../core/data/scenarios';
+export const getStaticPaths = () => LANGS.flatMap((lang) => SCENARIOS.map((c) => ({ params: { lang, slug: c.slug }, props: { c } })));
+const lang = Astro.params.lang as Lang;
+const { c } = Astro.props;
+---
+<V lang={lang} c={c} />

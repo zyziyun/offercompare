@@ -1,0 +1,51 @@
+---
+// The x-default entry. Vercel redirects "/" by cookie and Accept-Language before this page is served
+// (see vercel.json). This page is the fallback for other hosts and for crawlers: it links all four
+// languages and, in a browser, picks one the same way.
+import '../styles/global.css';
+import { SITE } from '../core/config';
+import { t, href, LANGS, TAG, LANG_COOKIE, FALLBACK } from '../core/i18n';
+import { cssVars, tokens } from '../core/tokens';
+const en = t('en');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{en.root.title}</title>
+    <meta name="description" content={en.root.description} />
+    <link rel="canonical" href={`${SITE.url}/`} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={TAG[l]} href={new URL(href(l, '/'), SITE.url).toString()} />)}
+    <link rel="alternate" hreflang="x-default" href={`${SITE.url}/`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content={tokens.navy} />
+    <meta property="og:title" content={en.root.title} />
+    <meta property="og:description" content={en.root.description} />
+    <meta property="og:image" content={`${SITE.url}/og-en.png`} />
+    <style set:html={`:root{${cssVars()}}`}></style>
+    <script is:inline define:vars={{ langs: LANGS, cookie: LANG_COOKIE, fallback: FALLBACK }}>
+      (function () {
+        var m = document.cookie.match(new RegExp('(?:^|; )' + cookie + '=([a-z]+)'));
+        var pick = m && langs.indexOf(m[1]) >= 0 ? m[1] : null;
+        if (!pick) {
+          var prefs = navigator.languages || [navigator.language || ''];
+          for (var i = 0; i < prefs.length && !pick; i++) {
+            var base = String(prefs[i]).toLowerCase().split('-')[0];
+            if (langs.indexOf(base) >= 0) pick = base;
+          }
+        }
+        location.replace('/' + (pick || fallback) + '/' + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <main id="main" class="wrap">
+      <h1>{t('zh').siteName} · {en.siteName}</h1>
+      <p class="lede">{en.root.pick}</p>
+      <ul class="lang-pick">
+        {LANGS.map((l) => <li><a class="card" href={href(l, '/')} hreflang={TAG[l]} lang={TAG[l]}>{t(l).langName}</a></li>)}
+      </ul>
+    </main>
+  </body>
+</html>

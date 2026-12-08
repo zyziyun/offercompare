@@ -1,42 +1,42 @@
 ---
 import '../styles/global.css';
-import { SITE, ANALYTICS } from '../config/site';
-import { t, href, altPath, type Lang } from '../i18n/ui';
+import { SITE, ANALYTICS } from '../core/config';
+import { t, href, LANGS, TAG, OG_LOCALE, LANG_COOKIE, type Lang } from '../core/i18n';
+import { cssVars, tokens } from '../core/tokens';
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
-  /** Path without the /en prefix, e.g. "/scenarios/nyc-400k-vs-shanghai-1-5m/". */
+  /** Path without the locale prefix, e.g. "/scenarios/nyc-400k-vs-shanghai-1-5m/". */
   path: string;
   jsonLd?: object | object[];
   noindex?: boolean;
 }
 const { lang, title, description, path, jsonLd, noindex = false } = Astro.props;
 const s = t(lang);
-const canonical = new URL(href(lang, path), SITE.url).toString();
-const zhUrl = new URL(href('zh', path), SITE.url).toString();
-const enUrl = new URL(href('en', path), SITE.url).toString();
-const other = lang === 'zh' ? 'en' : 'zh';
+const abs = (l: Lang) => new URL(href(l, path), SITE.url).toString();
+const canonical = abs(lang);
+const xDefault = new URL(path === '/' ? '/' : href('en', path), SITE.url).toString();
 const fullTitle = path === '/' ? title : `${title} | ${s.siteName}`;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const og = new URL(lang === 'zh' ? '/og.png' : '/og-en.png', SITE.url).toString();
-const cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'page' : undefined;
+const og = new URL(`/og-${lang}.png`, SITE.url).toString();
+const cur = (p: string) => ((p === '/' ? path === '/' : path.startsWith(p)) ? 'page' : undefined);
 ---
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+<html lang={TAG[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    {!noindex && LANGS.map((l) => <link rel="alternate" hreflang={TAG[l]} href={abs(l)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#13263b" />
+    <meta name="theme-color" content={tokens.navy} />
+    <style set:html={`:root{${cssVars()}}`}></style>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={s.siteName} />
     <meta property="og:title" content={fullTitle} />
@@ -45,7 +45,8 @@ const cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'pa
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -61,12 +62,19 @@ const cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'pa
           <img src="/favicon.svg" alt="" width="28" height="28" />
           <span>{s.siteName}</span>
         </a>
-        <nav aria-label={lang === 'zh' ? '主导航' : 'Main'}>
+        <details class="langs" data-cookie={LANG_COOKIE}>
+          <summary><span class="sr">{s.langLabel}: </span>{s.langName}</summary>
+          <ul>
+            {LANGS.map((l) => (
+              <li><a href={href(l, noindex ? '/' : path)} hreflang={TAG[l]} lang={TAG[l]} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{t(l).langName}</a></li>
+            ))}
+          </ul>
+        </details>
+        <nav aria-label={s.siteName}>
           <a href={href(lang, '/')} aria-current={cur('/')}>{s.nav.calc}</a>
           <a href={href(lang, '/scenarios/')} aria-current={cur('/scenarios/')}>{s.nav.scenarios}</a>
           <a href={href(lang, '/sources/')} aria-current={cur('/sources/')}>{s.nav.sources}</a>
           <a href={href(lang, '/about/')} aria-current={cur('/about/')}>{s.nav.about}</a>
-          <a class="lang" href={altPath(lang, href(lang, path))} hreflang={other === 'zh' ? 'zh-CN' : 'en'} lang={other === 'zh' ? 'zh-CN' : 'en'}>{s.langSwitch}</a>
         </nav>
       </div>
     </header>
@@ -86,5 +94,18 @@ const cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'pa
         </p>
       </div>
     </footer>
+    <script>
+      // Remember the language a visitor picks, and carry the calculator state across.
+      const box = document.querySelector<HTMLDetailsElement>('details.langs');
+      box?.querySelectorAll<HTMLAnchorElement>('a[data-lang]').forEach((a) =>
+        a.addEventListener('click', () => {
+          document.cookie = `${box.dataset.cookie}=${a.dataset.lang}; path=/; max-age=31536000; samesite=lax`;
+          if (location.hash) a.href = a.href.split('#')[0] + location.hash;
+        }),
+      );
+      document.addEventListener('click', (e) => {
+        if (box?.open && !box.contains(e.target as Node)) box.open = false;
+      });
+    </script>
   </body>
 </html>

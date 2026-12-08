@@ -1,0 +1,7 @@
+---
+import V from '../../../views/Privacy.astro';
+import { LANGS, type Lang } from '../../../core/i18n';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+---
+<V lang={lang} />

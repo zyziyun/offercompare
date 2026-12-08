@@ -1,10 +1,11 @@
 ---
-import { t, href, type Lang } from '../i18n/ui';
-import { METROS } from '../data/us';
-import { CITIES } from '../data/cn';
-import { DEFAULT_SCENARIO } from '../data/defaults';
-import { COACHING, isPlaceholder } from '../config/site';
-import type { Scenario } from '../lib/compare';
+import { t, fill, type Lang } from '../core/i18n';
+import { METROS } from '../core/data/us';
+import { CITIES } from '../core/data/cn';
+import { FX } from '../core/data/fx';
+import { DEFAULT_SCENARIO } from '../core/data/defaults';
+import { COACHING, isPlaceholder } from '../core/config';
+import type { Scenario } from '../core/engine/compare';
 
 interface Props {
   lang: Lang;
@@ -12,107 +13,119 @@ interface Props {
 }
 const { lang, scenario = DEFAULT_SCENARIO } = Astro.props;
 const s = t(lang);
-const zh = lang === 'zh';
-const coachHref = isPlaceholder(COACHING.url) ? href(lang, '/about/#coaching') : COACHING.url;
 const v = scenario;
+const showCoach = COACHING.enabled && !isPlaceholder(COACHING.url);
+// The client only needs the calculator strings, not page prose.
+const { cases, about, privacyPage, sources, home, og, root, notFound, ...clientStrings } = s;
+type MoneyId = 'bonus' | 'rsu' | 'usRent' | 'usOther' | 'cnRent' | 'cnOther';
+const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', step: number) => [
+  { id: a, label: la, cur, step },
+  { id: b, label: lb, cur, step },
+];
 ---
-<form class="calc" id="calc" data-lang={lang} data-defaults={JSON.stringify(scenario)} data-strings={JSON.stringify(s)} novalidate onsubmit="return false">
+<form class="calc" id="calc" data-lang={lang} data-defaults={JSON.stringify(scenario)} data-strings={JSON.stringify(clientStrings)} novalidate onsubmit="return false">
   <section class="card side us" aria-labelledby="us-h">
     <h2 id="us-h"><span class="dot" aria-hidden="true"></span>{s.us}</h2>
     <div class="field">
       <label for="metro">{s.usState}</label>
       <select id="metro" name="metro">
-        {Object.entries(METROS).map(([id, m]) => <option value={id} selected={id === v.metro}>{zh ? m.zh : m.en}</option>)}
+        {Object.keys(METROS).map((id) => <option value={id} selected={id === v.metro}>{s.metros[id as keyof typeof s.metros]}</option>)}
       </select>
     </div>
     <div class="field">
       <span class="lbl" id="filing-l">{s.filing}</span>
       <div class="seg" role="radiogroup" aria-labelledby="filing-l">
         <label><input type="radio" name="filing" value="single" checked={v.filing === 'single'} />{s.single}</label>
-        <label><input type="radio" name="filing" value="mfj" checked={v.filing === 'mfj'} />{zh ? '已婚合报' : 'Married, joint'}</label>
+        <label><input type="radio" name="filing" value="mfj" checked={v.filing === 'mfj'} />{s.marriedShort}</label>
       </div>
-      <div class="hint">{zh ? '已婚合报时假设配偶没有收入' : 'Married assumes a spouse with no income'}</div>
+      <div class="hint">{s.marriedHint}</div>
     </div>
     <div class="field">
       <label for="base">{s.base}</label>
-      <div class="money"><span class="cur">$</span><input id="base" name="base" type="number" inputmode="decimal" min="0" step="1000" value={v.base} /></div>
+      <div class="money"><span class="cur">$</span><input id="base" name="base" type="number" inputmode="decimal" min="0" step="1000" value={v.base} aria-describedby="base-err" /></div>
+      <div class="err" id="base-err" aria-live="polite"></div>
     </div>
     <div class="row2">
-      <div class="field">
-        <label for="bonus">{s.bonus}</label>
-        <div class="money"><span class="cur">$</span><input id="bonus" name="bonus" type="number" inputmode="decimal" min="0" step="1000" value={v.bonus} /></div>
-      </div>
-      <div class="field">
-        <label for="rsu">{s.rsu}</label>
-        <div class="money"><span class="cur">$</span><input id="rsu" name="rsu" type="number" inputmode="decimal" min="0" step="1000" value={v.rsu} /></div>
-      </div>
+      {pair('bonus', 'rsu', s.bonus, s.rsu, '$', 1000).map((f) => (
+        <div class="field">
+          <label for={f.id}>{f.label}</label>
+          <div class="money"><span class="cur">{f.cur}</span><input id={f.id} name={f.id} type="number" inputmode="decimal" min="0" step={f.step} value={v[f.id]} aria-describedby={`${f.id}-err`} /></div>
+          <div class="err" id={`${f.id}-err`} aria-live="polite"></div>
+        </div>
+      ))}
     </div>
     <div class="row2">
       <div class="field">
         <label for="k401">{s.k401}</label>
-        <div class="money"><span class="cur">$</span><input id="k401" name="k401" type="number" inputmode="decimal" min="0" step="500" value={v.k401} /></div>
+        <div class="money"><span class="cur">$</span><input id="k401" name="k401" type="number" inputmode="decimal" min="0" step="500" value={v.k401} aria-describedby="k401-hint k401-err" /></div>
         <div class="hint" id="k401-hint"></div>
+        <div class="err" id="k401-err" aria-live="polite"></div>
       </div>
       <div class="field">
         <label for="k401Match">{s.k401Match}</label>
-        <div class="money"><span class="cur">$</span><input id="k401Match" name="k401Match" type="number" inputmode="decimal" min="0" step="500" value={v.k401Match} /></div>
+        <div class="money"><span class="cur">$</span><input id="k401Match" name="k401Match" type="number" inputmode="decimal" min="0" step="500" value={v.k401Match} aria-describedby="k401Match-err" /></div>
+        <div class="err" id="k401Match-err" aria-live="polite"></div>
       </div>
     </div>
     <div class="sub">{s.living}</div>
     <div class="row2">
-      <div class="field">
-        <label for="usRent">{s.rent}</label>
-        <div class="money"><span class="cur">$</span><input id="usRent" name="usRent" type="number" inputmode="decimal" min="0" step="50" value={v.usRent} /></div>
-      </div>
-      <div class="field">
-        <label for="usOther">{s.otherCost}</label>
-        <div class="money"><span class="cur">$</span><input id="usOther" name="usOther" type="number" inputmode="decimal" min="0" step="50" value={v.usOther} /></div>
-      </div>
+      {pair('usRent', 'usOther', s.rent, s.otherCost, '$', 50).map((f) => (
+        <div class="field">
+          <label for={f.id}>{f.label}</label>
+          <div class="money"><span class="cur">{f.cur}</span><input id={f.id} name={f.id} type="number" inputmode="decimal" min="0" step={f.step} value={v[f.id]} aria-describedby={`${f.id}-err`} /></div>
+          <div class="err" id={`${f.id}-err`} aria-live="polite"></div>
+        </div>
+      ))}
     </div>
     <details class="more">
-      <summary>{zh ? '更多：医疗保险等税前扣款' : 'More: pre-tax health premiums'}</summary>
+      <summary>{s.morePretax}</summary>
       <div class="field">
-        <label for="pretaxHealth">{s.health}, {s.perYear}</label>
-        <div class="money"><span class="cur">$</span><input id="pretaxHealth" name="pretaxHealth" type="number" inputmode="decimal" min="0" step="100" value={v.pretaxHealth} /></div>
-        <div class="hint">{zh ? '工资单上税前扣的保费，不交 FICA' : 'Section 125 deductions, also free of FICA'}</div>
+        <label for="pretaxHealth">{s.health}{s.punct.comma}{s.perYear}</label>
+        <div class="money"><span class="cur">$</span><input id="pretaxHealth" name="pretaxHealth" type="number" inputmode="decimal" min="0" step="100" value={v.pretaxHealth} aria-describedby="pretaxHealth-hint pretaxHealth-err" /></div>
+        <div class="hint" id="pretaxHealth-hint">{s.pretaxHint}</div>
+        <div class="err" id="pretaxHealth-err" aria-live="polite"></div>
       </div>
     </details>
-    <p class="hint small muted">{s.usDefaultsNote}</p>
+    <p class="hint">{s.usDefaultsNote}</p>
   </section>
 
   <section class="card side cn" aria-labelledby="cn-h">
     <h2 id="cn-h"><span class="dot" aria-hidden="true"></span>{s.cn}</h2>
     <div class="field">
       <label for="city">{s.city}</label>
-      <select id="city" name="city">
-        {Object.entries(CITIES).map(([id, c]) => <option value={id} selected={id === v.city}>{zh ? c.zh : c.en}</option>)}
+      <select id="city" name="city" aria-describedby="city-hint">
+        {Object.keys(CITIES).map((id) => <option value={id} selected={id === v.city}>{s.cities[id as keyof typeof s.cities]}</option>)}
       </select>
+      <div class="hint" id="city-hint"></div>
     </div>
     <div class="field">
       <label for="monthly">{s.monthly}</label>
-      <div class="money"><span class="cur">¥</span><input id="monthly" name="monthly" type="number" inputmode="decimal" min="0" step="1000" value={v.monthly} /></div>
+      <div class="money"><span class="cur">¥</span><input id="monthly" name="monthly" type="number" inputmode="decimal" min="0" step="1000" value={v.monthly} aria-describedby="monthly-err" /></div>
+      <div class="err" id="monthly-err" aria-live="polite"></div>
     </div>
     <div class="field">
       <label for="cnBonus">{s.cnBonus}</label>
-      <div class="money"><span class="cur">¥</span><input id="cnBonus" name="cnBonus" type="number" inputmode="decimal" min="0" step="1000" value={v.cnBonus} /></div>
+      <div class="money"><span class="cur">¥</span><input id="cnBonus" name="cnBonus" type="number" inputmode="decimal" min="0" step="1000" value={v.cnBonus} aria-describedby="bonus-months cnBonus-err" /></div>
       <div class="hint" id="bonus-months"></div>
+      <div class="err" id="cnBonus-err" aria-live="polite"></div>
     </div>
     <div class="field">
       <label for="equity">{s.equity}</label>
-      <div class="money"><span class="cur">¥</span><input id="equity" name="equity" type="number" inputmode="decimal" min="0" step="10000" value={v.equity} /></div>
+      <div class="money"><span class="cur">¥</span><input id="equity" name="equity" type="number" inputmode="decimal" min="0" step="10000" value={v.equity} aria-describedby="equity-err" /></div>
+      <div class="err" id="equity-err" aria-live="polite"></div>
     </div>
     <div class="field">
-      <span class="lbl" id="listed-l">{zh ? '股票来自' : 'Equity is from'}</span>
+      <span class="lbl" id="listed-l">{s.equityFrom}</span>
       <div class="seg" role="radiogroup" aria-labelledby="listed-l">
         <label><input type="radio" name="listed" value="1" checked={v.listed} />{s.listed}</label>
         <label><input type="radio" name="listed" value="0" checked={!v.listed} />{s.unlisted}</label>
       </div>
-      <div class="hint">{zh ? '比如字节跳动是未上市公司' : 'ByteDance, for example, is not listed'}</div>
+      <div class="hint">{s.equityFromHint}</div>
     </div>
     <div class="row2">
       <div class="field">
         <label for="socialBase">{s.socialBase}</label>
-        <select id="socialBase" name="socialBase">
+        <select id="socialBase" name="socialBase" aria-describedby="socialBase-hint">
           <option value="salary" selected={v.socialBase === 'salary'}>{s.baseSalary}</option>
           <option value="min" selected={v.socialBase === 'min'}>{s.baseMin}</option>
         </select>
@@ -122,20 +135,20 @@ const v = scenario;
         <select id="hfRate" name="hfRate"></select>
       </div>
     </div>
+    <p class="hint" id="socialBase-hint">{s.socialBaseHint}</p>
     <div class="field" id="hfSupp-f" hidden>
       <label for="hfSupp">{s.hfSupp}</label>
       <select id="hfSupp" name="hfSupp"></select>
     </div>
     <div class="sub">{s.living}</div>
     <div class="row2">
-      <div class="field">
-        <label for="cnRent">{s.rent}</label>
-        <div class="money"><span class="cur">¥</span><input id="cnRent" name="cnRent" type="number" inputmode="decimal" min="0" step="100" value={v.cnRent} /></div>
-      </div>
-      <div class="field">
-        <label for="cnOther">{s.otherCost}</label>
-        <div class="money"><span class="cur">¥</span><input id="cnOther" name="cnOther" type="number" inputmode="decimal" min="0" step="100" value={v.cnOther} /></div>
-      </div>
+      {pair('cnRent', 'cnOther', s.rent, s.otherCost, '¥', 100).map((f) => (
+        <div class="field">
+          <label for={f.id}>{f.label}</label>
+          <div class="money"><span class="cur">{f.cur}</span><input id={f.id} name={f.id} type="number" inputmode="decimal" min="0" step={f.step} value={v[f.id]} aria-describedby={`${f.id}-err`} /></div>
+          <div class="err" id={`${f.id}-err`} aria-live="polite"></div>
+        </div>
+      ))}
     </div>
     <details class="more">
       <summary>{s.special}</summary>
@@ -143,120 +156,128 @@ const v = scenario;
       <div class="row2">
         <div class="field">
           <label for="children">{s.children}</label>
-          <input id="children" name="children" type="number" inputmode="numeric" min="0" max="6" step="1" value={v.children} />
-          <div class="hint">{zh ? '每人每月 2,000' : '2,000 a month each'}</div>
+          <input id="children" name="children" type="number" inputmode="numeric" min="0" max="6" step="1" value={v.children} aria-describedby="children-hint" />
+          <div class="hint" id="children-hint">{s.childHint}</div>
         </div>
         <div class="field">
           <label for="elderly">{s.elderly}</label>
-          <div class="money"><span class="cur">¥</span><input id="elderly" name="elderly" type="number" inputmode="numeric" min="0" max="3000" step="100" value={v.elderly} /></div>
-          <div class="hint">{zh ? '独生子女 3,000，非独生分摊' : '3,000 if an only child, shared otherwise'}</div>
+          <div class="money"><span class="cur">¥</span><input id="elderly" name="elderly" type="number" inputmode="numeric" min="0" max="3000" step="100" value={v.elderly} aria-describedby="elderly-hint" /></div>
+          <div class="hint" id="elderly-hint">{s.elderlyHint}</div>
         </div>
       </div>
     </details>
-    <p class="hint small muted">{s.cnDefaultsNote}</p>
+    <p class="hint">{s.cnDefaultsNote}</p>
   </section>
 
-  <section class="card results" aria-labelledby="res-h" aria-live="polite">
+  <section class="card results" aria-labelledby="res-h">
     <h2 id="res-h">{s.resultTitle}</h2>
-    <div class="hero">
+    <p class="steady"><strong>{s.steadyTitle}{s.punct.stop}</strong>{s.punct.gap}{s.steady}</p>
+    <div class="hero" aria-live="polite">
       <div class="box us-box"><div class="k">{s.us}</div><div class="v num" id="us-saved">-</div><div class="alt num" id="us-saved-alt"></div></div>
       <div class="box cn-box"><div class="k">{s.cn}</div><div class="v num" id="cn-saved">-</div><div class="alt num" id="cn-saved-alt"></div></div>
     </div>
     <p class="hero-hint">{s.savedHint}</p>
-    <div class="verdict" id="verdict"></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
     <div class="be">
       <div><div class="k">{s.breakeven}</div><div class="be-hint">{s.breakevenHint}</div></div>
       <div class="v num" id="breakeven">-</div>
     </div>
     <div class="field fx">
       <label for="fx">{s.fx}</label>
-      <input id="fx" name="fx" type="number" inputmode="decimal" min="1" max="20" step="0.01" value={v.fx} />
-      <div class="hint" id="fx-hint"></div>
+      <input id="fx" name="fx" type="number" inputmode="decimal" min="1" max="20" step="0.01" value={v.fx} aria-describedby="fx-hint fx-err" />
+      <div class="hint" id="fx-hint">{s.marketFx} {FX.rate}{s.punct.comma}{fill(s.fxLabel, { date: FX.date, noon: FX.noon })}</div>
+      <div class="err" id="fx-err" aria-live="polite"></div>
     </div>
-    <details class="steady">
-      <summary><strong>{s.steadyTitle}</strong></summary>
-      <p>{s.steady}</p>
-    </details>
   </section>
 
   <section class="card breakdown" aria-labelledby="bd-h">
-    <h2 id="bd-h">{s.breakdown}, {s.perYear}</h2>
-    <div class="bd-grid">
-      <div class="tablewrap">
+    <h2 id="bd-h">{s.breakdown}{s.punct.comma}{s.perYear}</h2>
+    <div class="bars" id="bars" role="img"></div>
+    <div class="bd-cols">
+      <div class="bd-list us"><h3><span class="dot" aria-hidden="true"></span>{s.us}</h3><dl id="bd-us"></dl></div>
+      <div class="bd-list cn"><h3><span class="dot" aria-hidden="true"></span>{s.cn}</h3><dl id="bd-cn"></dl></div>
+      <div class="bd-sum">
+        <h3>{s.summaryH}</h3>
         <table class="bd" id="bd">
-          <thead><tr><th scope="col"><span class="sr">{zh ? '项目' : 'Item'}</span></th><th scope="col">{zh ? '美国 $' : 'US $'}</th><th scope="col">{zh ? '国内 ¥' : 'China ¥'}</th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr">{s.item}</span></th><th scope="col">{s.colUs}</th><th scope="col">{s.colCn}</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
-      <div>
-        <ul class="rules" id="rules"></ul>
-        <div class="actions">
-          <button type="button" id="share">{s.share}</button>
-          <button type="button" id="reset">{s.reset}</button>
-        </div>
-      </div>
     </div>
+    <ul class="rules" id="rules"></ul>
+    <div class="actions">
+      <button type="button" id="share">{s.share}</button>
+      <button type="button" id="reset">{s.reset}</button>
+    </div>
+    <p class="err" id="share-err" aria-live="polite"></p>
   </section>
 </form>
 
-<aside class="card coach" id="coach-cta">
-  <div>
-    <h2>{s.coachTitle}</h2>
-    <p>{s.coachBody}</p>
-  </div>
-  <a class="btn primary" href={coachHref} data-coach rel="noopener">{s.coachCta}</a>
-</aside>
+{showCoach && (
+  <aside class="card coach" id="coach-cta">
+    <div>
+      <h2>{s.coachTitle}</h2>
+      <p>{s.coachBody}</p>
+    </div>
+    <a class="btn primary" href={COACHING.url} data-coach rel="noopener">{s.coachCta}</a>
+  </aside>
+)}
 
 <script>
-  import { compare, type Scenario } from '../lib/compare';
-  import { CITIES } from '../data/cn';
-  import { FED, METROS } from '../data/us';
-  import { FX } from '../data/fx';
-  import { encodeScenario, decodeScenario } from '../lib/share';
+  import { compare, type Scenario } from '../core/engine/compare';
+  import { CITIES, type CityId } from '../core/data/cn';
+  import { FED, METROS, type MetroId } from '../core/data/us';
+  import { FX } from '../core/data/fx';
+  import { encodeScenario, decodeScenario } from '../core/engine/share';
+  import { fill, type Lang, type Messages } from '../core/i18n';
+  import { usd, cny, cnyShort, rate, percent, decimal } from '../core/format';
 
   const form = document.getElementById('calc') as HTMLFormElement;
-  const lang = form.dataset.lang as 'zh' | 'en';
-  const S = JSON.parse(form.dataset.strings!);
+  const lang = form.dataset.lang as Lang;
+  const S = JSON.parse(form.dataset.strings!) as Messages;
+  const P = S.punct;
   const defaults: Scenario = JSON.parse(form.dataset.defaults!);
   const $ = (id: string) => document.getElementById(id)!;
-  const locale = lang === 'zh' ? 'zh-CN' : 'en-US';
-  const fmt = (n: number, cur: '$' | '¥') => {
-    const sign = n < 0 ? '-' : '';
-    return `${sign}${cur}${Math.round(Math.abs(n)).toLocaleString(locale)}`;
-  };
-  const wan = (n: number) => (lang === 'zh' ? `${(n / 10000).toFixed(1)} 万` : fmt(n, '¥'));
   const plausible = (name: string, props?: Record<string, string>) => (window as any).plausible?.(name, props ? { props } : undefined);
+  const MONEY = ['base', 'bonus', 'rsu', 'k401', 'k401Match', 'pretaxHealth', 'usRent', 'usOther', 'monthly', 'cnBonus', 'equity', 'cnRent', 'cnOther'];
 
-  function fillHfOptions(cityId: string, rate?: number, supp?: number) {
-    const hf = CITIES[cityId as keyof typeof CITIES].housingFund;
+  function fillHfOptions(cityId: CityId, want: number, supp: number) {
+    const c = CITIES[cityId];
+    const hf = c.housingFund;
     const sel = $('hfRate') as HTMLSelectElement;
-    const want = rate ?? Number(sel.value || hf.defaultRate);
     sel.innerHTML = '';
     for (let r = Math.round(hf.rateMin * 100); r <= Math.round(hf.rateMax * 100); r++) {
-      const o = new Option(`${r}%`, String(r / 100));
-      if (Math.abs(r / 100 - want) < 1e-9) o.selected = true;
-      sel.add(o);
+      sel.add(new Option(`${r}%`, String(r / 100), false, Math.abs(r / 100 - want) < 1e-9));
     }
-    if (!sel.value || Number(sel.value) !== want) sel.value = String(hf.defaultRate);
-    const sf = $('hfSupp-f');
+    if (Math.abs(Number(sel.value) - want) > 1e-9) sel.value = String(hf.defaultRate);
+    $('hfSupp-f').hidden = hf.supplementalMax === 0;
     const ss = $('hfSupp') as HTMLSelectElement;
-    sf.hidden = hf.supplementalMax === 0;
     ss.innerHTML = '';
     for (let r = 0; r <= Math.round(hf.supplementalMax * 100); r++) {
-      const o = new Option(r === 0 ? (lang === 'zh' ? '无' : 'None') : `${r}%`, String(r / 100));
-      if (Math.abs(r / 100 - (supp ?? 0)) < 1e-9) o.selected = true;
-      ss.add(o);
+      ss.add(new Option(r === 0 ? S.none : `${r}%`, String(r / 100), false, Math.abs(r / 100 - supp) < 1e-9));
     }
+    $('city-hint').textContent = [fill(S.basePeriod, c.period), S.cityNotes[cityId]].filter(Boolean).join(' ');
   }
 
+  // Reads the form. A bad number is flagged on its field and counted as 0, never silently replaced.
   function read(): Scenario {
     const fd = new FormData(form);
     const n = (k: string) => {
-      const x = Number(fd.get(k));
-      return Number.isFinite(x) && x >= 0 ? x : 0;
+      const raw = String(fd.get(k) ?? '').trim();
+      const x = Number(raw);
+      const bad = raw !== '' && (!Number.isFinite(x) || x < 0);
+      if (MONEY.includes(k)) {
+        (form.elements.namedItem(k) as HTMLInputElement).setAttribute('aria-invalid', String(bad));
+        $(`${k}-err`).textContent = bad ? S.invalidNumber : '';
+      }
+      return bad || raw === '' ? 0 : x;
     };
+    const fxRaw = Number(fd.get('fx'));
+    const fxOk = fxRaw >= 1 && fxRaw <= 20;
+    $('fx').setAttribute('aria-invalid', String(!fxOk));
+    $('fx-err').textContent = fxOk ? '' : fill(S.fxInvalid, { fx: FX.rate });
     return {
-      metro: fd.get('metro') as Scenario['metro'],
+      metro: fd.get('metro') as MetroId,
       filing: fd.get('filing') as Scenario['filing'],
       base: n('base'),
       bonus: n('bonus'),
@@ -266,27 +287,27 @@ const v = scenario;
       pretaxHealth: n('pretaxHealth'),
       usRent: n('usRent'),
       usOther: n('usOther'),
-      city: fd.get('city') as Scenario['city'],
+      city: fd.get('city') as CityId,
       monthly: n('monthly'),
       cnBonus: n('cnBonus'),
       equity: n('equity'),
       listed: fd.get('listed') === '1',
       socialBase: fd.get('socialBase') as Scenario['socialBase'],
-      hfRate: n('hfRate'),
-      hfSupp: n('hfSupp'),
+      hfRate: Number(fd.get('hfRate')) || 0,
+      hfSupp: Number(fd.get('hfSupp')) || 0,
       rentDeduction: fd.get('rentDeduction') === 'on',
-      children: Math.min(6, Math.floor(n('children'))),
-      elderly: Math.min(3000, n('elderly')),
+      children: Math.min(6, Math.max(0, Math.floor(Number(fd.get('children')) || 0))),
+      elderly: Math.min(3000, Math.max(0, Number(fd.get('elderly')) || 0)),
       cnRent: n('cnRent'),
       cnOther: n('cnOther'),
-      fx: n('fx') || FX.rate,
+      fx: fxOk ? fxRaw : FX.rate,
     };
   }
 
   function write(sc: Scenario) {
-    const set = (k: string, v: string | number) => {
-      const el = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | RadioNodeList | null;
-      if (el) (el as any).value = String(v);
+    const set = (k: string, val: string | number) => {
+      const el = form.elements.namedItem(k) as any;
+      if (el) el.value = String(val);
     };
     for (const k of ['metro', 'base', 'bonus', 'rsu', 'k401', 'k401Match', 'pretaxHealth', 'usRent', 'usOther', 'city', 'monthly', 'cnBonus', 'equity', 'socialBase', 'children', 'elderly', 'cnRent', 'cnOther', 'fx'] as const) set(k, sc[k] as any);
     set('filing', sc.filing);
@@ -295,121 +316,139 @@ const v = scenario;
     fillHfOptions(sc.city, sc.hfRate, sc.hfSupp);
   }
 
+  const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
   function render(syncHash = true) {
     const sc = read();
     const r = compare(sc);
-    const us = r.us, cn = r.cn;
-    $('us-saved').textContent = fmt(us.saved, '$');
-    $('us-saved-alt').textContent = `≈ ${wan(r.usSavedCny)}${lang === 'zh' ? ' 人民币' : ''}`;
-    $('cn-saved').textContent = lang === 'zh' ? `${(cn.saved / 10000).toFixed(1)} 万` : fmt(cn.saved, '¥');
-    $('cn-saved-alt').textContent = `≈ ${fmt(cn.saved / sc.fx, '$')}`;
+    const us = r.us, cn = r.cn, U = us.tax, C = cn.tax;
+    $('us-saved').textContent = usd(us.saved, lang);
+    $('us-saved-alt').textContent = `≈ ${cnyShort(r.usSavedCny, lang)}${S.cnyAltSuffix}`;
+    $('cn-saved').textContent = cnyShort(cn.saved, lang);
+    $('cn-saved-alt').textContent = `≈ ${usd(cn.saved / sc.fx, lang)}`;
 
     const v = $('verdict');
     const diff = r.diffCny;
     const small = Math.abs(diff) < 0.03 * Math.max(Math.abs(r.usSavedCny), Math.abs(cn.saved), 1);
+    const custom = Math.abs(sc.fx - FX.rate) > 1e-9;
+    const lead = diff > 0 ? (custom ? S.usWinsCustom : S.usWins) : custom ? S.cnWinsCustom : S.cnWins;
     v.className = 'verdict' + (small ? ' neg' : '');
-    v.textContent = small ? S.tie : `${diff > 0 ? S.usWins : S.cnWins} ${wan(Math.abs(diff))}${lang === 'zh' ? ' 人民币' : ''} ≈ ${fmt(Math.abs(diff) / sc.fx, '$')}`;
+    v.textContent = small ? S.tie : `${fill(lead, { fx: decimal(sc.fx, lang, 2) })} ${cnyShort(Math.abs(diff), lang)}${S.cnyAltSuffix} ≈ ${usd(Math.abs(diff) / sc.fx, lang)}`;
 
     const be = $('breakeven');
-    if (r.breakeven === null || r.breakeven <= 0 || cn.saved <= 0) {
-      be.textContent = lang === 'zh' ? '无法计算' : 'n/a';
-      be.title = lang === 'zh' ? '有一边攒下的钱不是正数' : 'One side saves nothing';
-    } else {
-      be.textContent = `¥${r.breakeven.toFixed(2)}`;
-      be.title = '';
-    }
-    $('fx-hint').textContent = `${S.marketFx} ${FX.rate}, ${FX.label[lang]}`;
-    const maxK = FED.k401.deferralLimit;
-    $('k401-hint').textContent = lang === 'zh' ? `2026 上限 $${maxK.toLocaleString()}` : `2026 limit $${maxK.toLocaleString()}`;
-    const mo = sc.monthly > 0 ? sc.cnBonus / sc.monthly : 0;
-    $('bonus-months').textContent = sc.monthly > 0 && sc.cnBonus > 0 ? (lang === 'zh' ? `约 ${mo.toFixed(1)} 个月月薪` : `About ${mo.toFixed(1)} months of salary`) : '';
+    const ok = r.breakeven !== null && r.breakeven > 0 && cn.saved > 0;
+    be.textContent = ok ? rate(r.breakeven!, lang) : S.na;
+    be.title = ok ? '' : S.naTitle;
 
-    const U = us.tax, C = cn.tax;
-    const row = (label: string, u: number | null, c: number | null, cls = '') =>
-      `<tr class="${cls}"><td>${label}</td><td class="${u === null ? 'na' : ''}">${u === null ? fmt(0, '$') : fmt(u, '$')}</td><td class="${c === null ? 'na' : ''}">${c === null ? fmt(0, '¥') : fmt(c, '¥')}</td></tr>`;
+    const limit = FED.k401.deferralLimit;
+    $('k401-hint').textContent = fill(sc.k401 > limit ? S.k401Capped : S.k401Limit, { v: usd(limit, lang) });
+    const mo = sc.monthly > 0 ? sc.cnBonus / sc.monthly : 0;
+    $('bonus-months').textContent = sc.monthly > 0 && sc.cnBonus > 0 ? fill(S.bonusMonthsText, { n: decimal(mo, lang) }) : '';
+
+    // Where the money goes, as shares of gross pay. "Saved" here is cash left plus your own account contribution.
+    const usInc = U.federal + U.state + U.local;
+    const usPay = U.socialSecurity + U.medicare + U.statePayroll;
+    const cnInc = C.iit.total;
+    const cnPay = C.social.total;
+    const share = (x: number, g: number) => percent(g > 0 ? x / g : 0, lang);
+    const bar = (label: string, gross: string, total: number, parts: [string, number][]) => {
+      const tot = Math.max(total, 1);
+      const segs = parts.map(([cls, x]) => `<span class="${cls}" style="width:${Math.max(0, Math.min(100, (x / tot) * 100)).toFixed(2)}%"></span>`).join('');
+      return `<div class="bar-row"><div class="bar-k"><span>${esc(label)}</span><span>${esc(fill(S.barGross, { v: gross }))}</span></div><div class="bar">${segs}</div></div>`;
+    };
+    $('bars').setAttribute('aria-label', `${S.barsTitle}${P.stop}${P.gap}${S.us}${P.colon}${S.legendTax} ${share(usInc, U.gross)}${P.comma}${S.legendPayroll} ${share(usPay, U.gross)}${P.stop}${P.gap}${S.cn}${P.colon}${S.legendTax} ${share(cnInc, C.gross)}${P.comma}${S.legendPayroll} ${share(cnPay, C.gross)}${P.stop}`);
+    $('bars').innerHTML =
+      `<div class="bar-k">${esc(S.barsTitle)}</div>` +
+      bar(S.us, usd(U.gross, lang), U.gross, [['seg-tax', usInc], ['seg-payroll', usPay], ['seg-living', us.rent + us.other], ['seg-saved', Math.max(0, us.cashLeft + U.k401)]]) +
+      bar(S.cn, cnyShort(C.gross, lang), C.gross, [['seg-tax', cnInc], ['seg-payroll', cnPay], ['seg-living', cn.rent + cn.other], ['seg-saved', Math.max(0, cn.cashLeft + C.housingFund.employee)]]) +
+      `<ul class="legend">${[['seg-tax', S.legendTax], ['seg-payroll', S.legendPayroll], ['seg-living', S.legendLiving], ['seg-saved', S.legendSaved]].map(([c, l]) => `<li><i class="${c}"></i>${esc(l)}</li>`).join('')}</ul>`;
+
+    const line = (label: string, x: number, cls = '', f = usd) => `<div class="line ${cls}"><dt>${esc(label)}</dt><dd>${f(x, lang)}</dd></div>`;
     const neg = (x: number) => (x ? -x : 0);
-    const rows = [
-      row(S.gross, U.gross, C.gross),
-      row(S.federal, neg(U.federal), null, 'minus'),
-      row(S.ss, neg(U.socialSecurity), null, 'minus'),
-      row(S.medicare, neg(U.medicare), null, 'minus'),
-      U.state ? row(S.stateTax, neg(U.state), null, 'minus') : '',
-      U.local ? row(S.localTax, neg(U.local), null, 'minus') : '',
-      U.statePayroll ? row(S.statePayroll, neg(U.statePayroll), null, 'minus') : '',
-      U.pretaxHealth ? row(S.healthLine, neg(U.pretaxHealth), null, 'minus') : '',
-      row(S.k401Line, neg(U.k401), null, 'minus'),
-      row(S.social, null, neg(C.social.total), 'minus'),
-      row(S.hfEmployee, null, neg(C.housingFund.employee), 'minus'),
-      row(S.iitComp, null, neg(C.iit.comprehensive), 'minus'),
-      C.iit.bonus ? row(S.iitBonus, null, neg(C.iit.bonus), 'minus') : '',
-      C.iit.equity ? row(S.iitEquity, null, neg(C.iit.equity), 'minus') : '',
-      row(S.netCash, U.netCash, C.netCash, 'total'),
+    $('bd-us').innerHTML = [
+      line(S.gross, U.gross),
+      line(S.federal, neg(U.federal), 'minus'),
+      line(S.ss, neg(U.socialSecurity), 'minus'),
+      line(S.medicare, neg(U.medicare), 'minus'),
+      U.state ? line(S.stateTax, neg(U.state), 'minus') : '',
+      U.local ? line(S.localTax, neg(U.local), 'minus') : '',
+      U.statePayroll ? line(S.statePayroll, neg(U.statePayroll), 'minus') : '',
+      U.pretaxHealth ? line(S.healthLine, neg(U.pretaxHealth), 'minus') : '',
+      U.k401 ? line(S.k401Line, neg(U.k401), 'minus') : '',
+      line(S.netCash, U.netCash, 'total'),
+    ].join('');
+    $('bd-cn').innerHTML = [
+      line(S.gross, C.gross, '', cny),
+      line(S.social, neg(C.social.total), 'minus', cny),
+      C.housingFund.employee ? line(S.hfEmployee, neg(C.housingFund.employee), 'minus', cny) : '',
+      line(S.iitComp, neg(C.iit.comprehensive), 'minus', cny),
+      C.iit.bonus ? line(S.iitBonus, neg(C.iit.bonus), 'minus', cny) : '',
+      C.iit.equity ? line(S.iitEquity, neg(C.iit.equity), 'minus', cny) : '',
+      line(S.netCash, C.netCash, 'total', cny),
+    ].join('');
+    const row = (label: string, u: number, c: number, cls = '') => `<tr class="${cls}"><td>${esc(label)}</td><td>${usd(u, lang)}</td><td>${cny(c, lang)}</td></tr>`;
+    $('bd').querySelector('tbody')!.innerHTML = [
+      row(S.netCash, U.netCash, C.netCash),
       row(S.rentYear, neg(us.rent), neg(cn.rent), 'minus'),
       row(S.otherYear, neg(us.other), neg(cn.other), 'minus'),
       row(S.cashLeft, us.cashLeft, cn.cashLeft, 'total'),
       row(`+ ${S.locked}`, us.locked, cn.locked),
       row(S.savedTotal, us.saved, cn.saved, 'total'),
-    ];
-    $('bd').querySelector('tbody')!.innerHTML = rows.join('');
+    ].join('');
 
-    const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
     const rules: string[] = [];
-    rules.push(`${S.effective}: ${S.us} ${pct(us.effectiveRate)}, ${S.cn} ${pct(cn.effectiveRate)}`);
-    rules.push(U.federalDeduction.type === 'itemized' ? S.itemized : S.standard);
+    rules.push(esc(`${S.effective}${P.colon}${S.us} ${percent(us.effectiveRate, lang)}${P.comma}${S.cn} ${percent(cn.effectiveRate, lang)}`));
+    const fdd = U.federalDeduction;
+    rules.push(esc(fdd.type === 'itemized' ? (fdd.saltCapped ? `${S.itemized}${P.stop}${P.gap}${fill(S.saltCapped, { cap: usd(fdd.amount, lang) })}` : S.itemized) : S.standard));
     if (sc.cnBonus > 0) {
-      rules.push(`${S.bonusCompare}: ${S.bonusSeparate} ${fmt(C.iit.ifSeparate, '¥')}, ${S.bonusCombined} ${fmt(C.iit.ifCombined, '¥')}. ${S.bonusPicked}. ${S.bonusRule}.`);
+      rules.push(esc(`${S.bonusCompare}${P.colon}${S.bonusSeparate} ${cny(C.iit.ifSeparate, lang)}${P.comma}${S.bonusCombined} ${cny(C.iit.ifCombined, lang)}${P.stop}${P.gap}${S.bonusPicked}${P.stop}${P.gap}${S.bonusRule}${P.stop}`));
     }
-    if (sc.equity > 0) rules.push(sc.listed ? `${S.equityListedRule}.` : S.equityUnlistedRule);
-    rules.push(`${S.greenCard} <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit" rel="noopener">${S.irsFtc}</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion" rel="noopener">${S.irsFeie}</a>`);
+    if (sc.equity > 0) rules.push(esc(sc.listed ? `${S.equityListedRule}.` : S.equityUnlistedRule));
+    rules.push(`${esc(S.greenCard)} <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit" rel="noopener">${esc(S.irsFtc)}</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion" rel="noopener">${esc(S.irsFeie)}</a>`);
     $('rules').innerHTML = rules.map((x) => `<li>${x}</li>`).join('');
 
-    if (syncHash) {
-      const h = `#${encodeScenario(sc)}`;
-      history.replaceState(null, '', h);
-      // Carry the scenario across the language switch.
-      document.querySelectorAll<HTMLAnchorElement>('a.lang').forEach((a) => (a.href = a.href.split('#')[0] + h));
-    }
+    if (syncHash) history.replaceState(null, '', `#${encodeScenario(sc)}`);
     return { sc, r };
   }
 
   let timer: number | undefined;
   // Rent follows the city default until the user types their own number.
-  let lastMetro = defaults.metro as string;
-  let lastCity = defaults.city as string;
+  let lastMetro: MetroId = defaults.metro;
+  let lastCity: CityId = defaults.city;
   form.addEventListener('input', (e) => {
     const target = e.target as HTMLElement;
     if (target.id === 'city') {
-      const id = (target as HTMLSelectElement).value as keyof typeof CITIES;
+      const id = (target as HTMLSelectElement).value as CityId;
       fillHfOptions(id, CITIES[id].housingFund.defaultRate, 0);
       const rent = $('cnRent') as HTMLInputElement;
-      if (Number(rent.value) === CITIES[lastCity as keyof typeof CITIES].rentExample) rent.value = String(CITIES[id].rentExample);
+      if (Number(rent.value) === CITIES[lastCity].rentExample) rent.value = String(CITIES[id].rentExample);
       lastCity = id;
     }
     if (target.id === 'metro') {
-      const id = (target as HTMLSelectElement).value as keyof typeof METROS;
+      const id = (target as HTMLSelectElement).value as MetroId;
       const rent = $('usRent') as HTMLInputElement;
-      if (Number(rent.value) === METROS[lastMetro as keyof typeof METROS].rent) rent.value = String(METROS[id].rent);
+      if (Number(rent.value) === METROS[lastMetro].rent) rent.value = String(METROS[id].rent);
       lastMetro = id;
     }
     render();
     clearTimeout(timer);
     timer = window.setTimeout(() => {
-      const sc = read();
-      const r = compare(sc);
+      const { sc, r } = render(false);
       plausible('Compare', { metro: sc.metro, city: sc.city, winner: r.diffCny > 0 ? 'us' : 'cn' });
     }, 2500);
   });
   $('share').addEventListener('click', async () => {
     const btn = $('share');
+    render(true);
     try {
-      render(true);
       await navigator.clipboard.writeText(location.href);
       btn.textContent = S.copied;
+      $('share-err').textContent = '';
+      plausible('Copy Link');
+      setTimeout(() => (btn.textContent = S.share), 1600);
     } catch {
-      btn.textContent = location.href.length > 0 ? S.copied : S.share;
+      $('share-err').textContent = S.copyFailed;
     }
-    plausible('Copy Link');
-    setTimeout(() => (btn.textContent = S.share), 1600);
   });
   $('reset').addEventListener('click', () => {
     write(defaults);
@@ -417,7 +456,6 @@ const v = scenario;
     lastCity = defaults.city;
     render(false);
     history.replaceState(null, '', location.pathname);
-    document.querySelectorAll<HTMLAnchorElement>('a.lang').forEach((a) => (a.href = a.href.split('#')[0]));
   });
   document.querySelectorAll('[data-coach]').forEach((a) => a.addEventListener('click', () => plausible('Coaching Click')));
 

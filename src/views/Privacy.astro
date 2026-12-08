@@ -1,24 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ANALYTICS } from '../config/site';
-import type { Lang } from '../i18n/ui';
+import { ANALYTICS } from '../core/config';
+import { t, type Lang } from '../core/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const zh = lang === 'zh';
+const p = t(lang).privacyPage;
 ---
-<Base lang={lang} title={zh ? '隐私' : 'Privacy'} description={zh ? '这个计算器不收集你填的数字。' : 'This calculator does not collect the numbers you enter.'} path="/privacy/">
-  <h1>{zh ? '隐私' : 'Privacy'}</h1>
-  {zh ? (
-    <>
-      <p>你填的薪资和城市只在你自己的浏览器里计算，不会发到任何服务器。分享链接时，数字写在链接的 # 后面，这部分浏览器不会发给服务器，只有你把链接发给谁，谁才能看到。</p>
-      <p>{ANALYTICS.plausibleDomain ? '本站用 Plausible 统计访问量，它不用 cookie，不记录个人身份。统计里只有页面访问和几个按钮点击，以及你选的城市，不含任何金额。' : '本站目前没有开启任何访问统计。'}</p>
-      <p>没有账号，没有 cookie，没有广告追踪。</p>
-    </>
-  ) : (
-    <>
-      <p>The salaries and cities you enter are calculated in your own browser and never sent to a server. A share link keeps the numbers after the # sign, which browsers do not send to servers. Only people you send the link to can see them.</p>
-      <p>{ANALYTICS.plausibleDomain ? 'The site uses Plausible for visit counts. It sets no cookies and records no personal identity. The counts include page views, a few button clicks and the cities you pick, never any amounts.' : 'No analytics are turned on at the moment.'}</p>
-      <p>No accounts, no cookies, no ad tracking.</p>
-    </>
-  )}
+<Base lang={lang} title={p.title} description={p.description} path="/privacy/">
+  <div class="prose">
+    <h1>{p.title}</h1>
+    <p>{p.p1}</p>
+    <p>{ANALYTICS.plausibleDomain ? p.analyticsOn : p.analyticsOff}</p>
+    <p>{p.p3}</p>
+  </div>
 </Base>

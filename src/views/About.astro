@@ -1,39 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
-import { t, href, type Lang } from '../i18n/ui';
-import { COACHING, PAYPAL, SITE, isPlaceholder } from '../config/site';
+import { t, href, type Lang } from '../core/i18n';
+import { COACHING, PAYPAL, SITE, isPlaceholder } from '../core/config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
-const zh = lang === 'zh';
-const booking = !isPlaceholder(COACHING.url);
+const a = s.about;
+const booking = COACHING.enabled && !isPlaceholder(COACHING.url);
+const sourcesLink = `<a href="${href(lang, '/sources/')}">${a.sourcesLink}</a>`;
+const esc = (x: string) => x.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
 ---
-<Base lang={lang} title={zh ? '关于' : 'About'} description={zh ? '为什么做这个中美 offer 对比工具，怎么算的，以及一对一 offer 咨询。' : 'Why this China vs US offer calculator exists, how it calculates, and 1:1 offer reviews.'} path="/about/">
-  <h1>{zh ? '关于这个工具' : 'About this tool'}</h1>
-  {zh ? (
-    <>
-      <p>美卡论坛上「回国还是留美」的帖子每年都有，动辄几百楼。大部分楼层在争购买力，3:1 还是 1:10，很少有人先把两边到手的钱算清楚。这个工具只做一件事：把两份 offer 的税、社保、公积金、401(k) 和房租放在同一张表里，算出一年能攒下多少，以及两边打平时的汇率。</p>
-      <p>美国这边按 2026 税年算联邦税、FICA、加州、华盛顿州、纽约州和纽约市、德州。国内按北京、上海、深圳、杭州当前年度的社保和公积金基数，个税按年度汇算的口径算，年终奖两种算法都算，上市公司和未上市公司的股票分开处理。每个数字的出处都在<a href={href(lang, '/sources/')}>数据来源</a>页。</p>
-      <p>税务数字算错一点，信任就没了，所以先写测试再写界面。美国这边用 IRS、FTB、纽约税务局公布的数字做测试，再和 paycheckcity 的 2026 计算器逐项对过。国内这边用国家税务总局的算例和 shebao.org 的结果对过。测试代码在仓库里，任何人都可以跑。</p>
-    </>
-  ) : (
-    <>
-      <p>Every year uscardforum has a "move back to China or stay" thread that runs to hundreds of replies. Most of them argue about purchasing power, 3 to 1 or 10 to 1. Few start by working out the take-home on each side. This tool does that one job: it puts tax, social insurance, housing fund, 401(k) and rent for both offers in one table, and shows what you save in a year and the exchange rate at which the two are even.</p>
-      <p>The US side covers 2026 federal tax, FICA, California, Washington, New York State and City, and Texas. The China side uses the current social insurance and housing fund bases for Beijing, Shanghai, Shenzhen and Hangzhou, annual IIT settlement, both year-end bonus methods, and separate rules for listed and unlisted equity. Every number is listed on the <a href={href(lang, '/sources/')}>Sources</a> page.</p>
-      <p>A wrong tax number ends trust, so the tests came before the interface. The US side is tested against IRS, FTB and New York tax department figures and checked line by line against paycheckcity's 2026 calculators. The China side is checked against State Taxation Administration examples and shebao.org. The tests are in the repo for anyone to run.</p>
-    </>
-  )}
-  <h2 id="coaching">{zh ? '一对一 offer 咨询' : '1:1 offer review'}</h2>
-  <p>{s.coachBody}</p>
-  {booking ? (
-    <p><a class="btn primary" href={COACHING.url} data-coach rel="noopener">{s.coachCta}</a></p>
-  ) : (
-    <p class="note">{zh ? '预约页面正在准备，很快开放。' : 'The booking page is being set up and opens soon.'}</p>
-  )}
-  {PAYPAL.enabled && !isPlaceholder(PAYPAL.url) && <p><a href={PAYPAL.url} rel="noopener">{s.tip}</a></p>}
-  <h2>{zh ? '开源' : 'Open source'}</h2>
-  <p>{zh ? '代码、税率表和测试都在 GitHub 上：' : 'Code, rate tables and tests are on GitHub: '}<a href={SITE.repo} rel="noopener">{SITE.repo.replace('https://', '')}</a></p>
+<Base lang={lang} title={a.title} description={a.description} path="/about/">
+  <div class="prose">
+    <h1>{a.h1}</h1>
+    {a.paras.map((x) => <p set:html={esc(x).replace('{sources}', sourcesLink)} />)}
+    <h2 id="coaching">{a.coachingH}</h2>
+    <p>{s.coachBody}</p>
+    {booking ? (
+      <p><a class="btn primary" href={COACHING.url} data-coach rel="noopener">{s.coachCta}</a></p>
+    ) : (
+      <p class="note">{a.bookingSoon}</p>
+    )}
+    {PAYPAL.enabled && !isPlaceholder(PAYPAL.url) && <p><a class="standalone" href={PAYPAL.url} rel="noopener">{s.tip}</a></p>}
+    <h2>{a.openSourceH}</h2>
+    <p>{a.openSourceBody}<a href={SITE.repo} rel="noopener">{SITE.repo.replace('https://', '')}</a></p>
+  </div>
   <script>
     document.querySelectorAll('[data-coach]').forEach((a) => a.addEventListener('click', () => (window as any).plausible?.('Coaching Click')));
   </script>
