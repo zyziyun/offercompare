@@ -1,6 +1,6 @@
 import raw from './us_2026.json';
-import type { UsFederal, UsState, UsLocal, Filing, ByFiling } from '../lib/us';
-import type { Bracket } from '../lib/brackets';
+import type { UsFederal, UsState, UsLocal, Filing, ByFiling } from '../engine/us';
+import type { Bracket } from '../engine/brackets';
 
 // us_2026.json is the research file with a source URL and quote for every number.
 // This module only reshapes it for the engine.
@@ -43,7 +43,11 @@ export const STATES: Record<UsState['id'], UsState> = {
     exemptionPhaseout: {
       threshold: byF(ca.exemptionCreditPhaseout.agiThreshold),
       stepSize: ca.exemptionCreditPhaseout.stepSize.single,
-      perStep: ca.exemptionCreditPhaseout.reductionPerStep,
+      // Each personal credit loses $6 per step; a joint return has two personal credits.
+      perStep: {
+        single: ca.exemptionCreditPhaseout.reductionPerStep,
+        mfj: ca.exemptionCreditPhaseout.reductionPerStep * (ca.personalExemptionCredit.marriedJoint / ca.personalExemptionCredit.single),
+      },
     },
     surtax: { threshold: ca.behavioralHealthServicesTax.threshold, rate: ca.behavioralHealthServicesTax.rate },
     payroll: [{ name: 'CA SDI', rate: ca.sdi.employeeRate, deductible: true }],
@@ -83,13 +87,13 @@ export const LOCALS: Record<UsLocal['id'], UsLocal> = {
 // Rent defaults: HUD FY2027 Fair Market Rents, 1 bedroom, effective 2026-10-01.
 // https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY2027_FMR_Schedule.pdf
 export const METROS = {
-  sf: { state: 'CA', local: null, zh: '旧金山湾区北部 · 加州', en: 'San Francisco, CA', rent: 3003, fmrArea: 'San Francisco, CA HMFA' },
-  sj: { state: 'CA', local: null, zh: '南湾 圣何塞 · 加州', en: 'San Jose and South Bay, CA', rent: 2778, fmrArea: 'San Jose-Sunnyvale-Santa Clara, CA HMFA' },
-  la: { state: 'CA', local: null, zh: '洛杉矶 · 加州', en: 'Los Angeles, CA', rent: 2402, fmrArea: 'Los Angeles-Long Beach-Glendale, CA HMFA' },
-  sea: { state: 'WA', local: null, zh: '西雅图 · 华盛顿州', en: 'Seattle, WA', rent: 2180, fmrArea: 'Seattle-Bellevue, WA HMFA' },
-  nyc: { state: 'NY', local: 'NYC', zh: '纽约市 · 交州税和市税', en: 'New York City, NY', rent: 2729, fmrArea: 'New York, NY HMFA' },
-  aus: { state: 'TX', local: null, zh: '奥斯汀 · 德州', en: 'Austin, TX', rent: 1530, fmrArea: 'Austin-Round Rock-San Marcos, TX MSA' },
-} as const satisfies Record<string, { state: UsState['id']; local: UsLocal['id'] | null; zh: string; en: string; rent: number; fmrArea: string }>;
+  sf: { state: 'CA', local: null, rent: 3003, fmrArea: 'San Francisco, CA HMFA' },
+  sj: { state: 'CA', local: null, rent: 2778, fmrArea: 'San Jose-Sunnyvale-Santa Clara, CA HMFA' },
+  la: { state: 'CA', local: null, rent: 2402, fmrArea: 'Los Angeles-Long Beach-Glendale, CA HMFA' },
+  sea: { state: 'WA', local: null, rent: 2180, fmrArea: 'Seattle-Bellevue, WA HMFA' },
+  nyc: { state: 'NY', local: 'NYC', rent: 2729, fmrArea: 'New York, NY HMFA' },
+  aus: { state: 'TX', local: null, rent: 1530, fmrArea: 'Austin-Round Rock-San Marcos, TX MSA' },
+} as const satisfies Record<string, { state: UsState['id']; local: UsLocal['id'] | null; rent: number; fmrArea: string }>;
 
 export type MetroId = keyof typeof METROS;
 export type { Filing };

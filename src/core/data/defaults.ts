@@ -1,4 +1,4 @@
-import type { Scenario } from '../lib/compare';
+import type { Scenario } from '../engine/compare';
 import { METROS } from './us';
 import { CITIES } from './cn';
 import { FX } from './fx';

@@ -41,8 +41,8 @@ export interface UsState {
   standardDeduction: ByFiling<number>;
   /** CA personal exemption credit, subtracted from tax. */
   exemptionCredit: ByFiling<number>;
-  /** CA: the credit drops by `perStep` for each `stepSize` (or part) of AGI over the threshold. */
-  exemptionPhaseout?: { threshold: ByFiling<number>; stepSize: number; perStep: number };
+  /** CA: the credit drops by `perStep` (per filing status: one personal credit single, two joint) for each `stepSize` (or part) of AGI over the threshold. */
+  exemptionPhaseout?: { threshold: ByFiling<number>; stepSize: number; perStep: ByFiling<number> };
   /** CA Behavioral Health Services Tax: extra rate on taxable income above a threshold. */
   surtax?: { threshold: number; rate: number };
   nyRecapture?: ByFiling<NyRecapture>;
@@ -88,7 +88,7 @@ export interface UsInput {
 export interface UsResult {
   gross: number;
   federal: number;
-  federalDeduction: { type: 'standard' | 'itemized'; amount: number };
+  federalDeduction: { type: 'standard' | 'itemized'; amount: number; saltCapped: boolean };
   socialSecurity: number;
   medicare: number;
   state: number;
@@ -170,7 +170,7 @@ export function usCompute(fed: UsFederal, state: UsState, local: UsLocal | null,
     if (state.surtax) stateTax += Math.max(0, taxable - state.surtax.threshold) * state.surtax.rate;
     let credit = state.exemptionCredit[f];
     const po = state.exemptionPhaseout;
-    if (po && agi > po.threshold[f]) credit = Math.max(0, credit - po.perStep * Math.ceil((agi - po.threshold[f]) / po.stepSize));
+    if (po && agi > po.threshold[f]) credit = Math.max(0, credit - po.perStep[f] * Math.ceil((agi - po.threshold[f]) / po.stepSize));
     stateTax = Math.max(0, stateTax - credit);
     if (local) localTax = progressiveTax(taxable, local.brackets[f]);
   }
@@ -191,7 +191,7 @@ export function usCompute(fed: UsFederal, state: UsState, local: UsLocal | null,
   return {
     gross,
     federal,
-    federalDeduction: { type: useItemized ? 'itemized' : 'standard', amount: deduction },
+    federalDeduction: { type: useItemized ? 'itemized' : 'standard', amount: deduction, saltCapped: stateTax + localTax + sdi > saltCap },
     socialSecurity,
     medicare,
     state: stateTax,

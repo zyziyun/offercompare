@@ -75,6 +75,7 @@ export function compare(s: Scenario): Comparison {
   const city = CITIES[s.city];
   const cnInput: CnInput = {
     monthlySalary: s.monthly,
+    baseWage: s.monthly + s.cnBonus / 12,
     bonus: s.cnBonus,
     equity: s.equity,
     equityListed: s.listed,

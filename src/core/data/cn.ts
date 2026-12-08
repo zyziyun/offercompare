@@ -1,6 +1,6 @@
 import raw from './cn_2026.json';
-import type { CnCity, CnTaxTables } from '../lib/cn';
-import type { Bracket } from '../lib/brackets';
+import type { CnCity, CnTaxTables } from '../engine/cn';
+import type { Bracket } from '../engine/brackets';
 
 // cn_2026.json is the research file with an official source for every number.
 // This module only reshapes it for the engine.
@@ -22,7 +22,9 @@ export const CN_DEDUCTIONS = {
   rentTier1: v(sd.housing_rent_monthly.tier1_municipality_provincial_capital_planned_city),
 };
 
-type CityMeta = CnCity & { zh: string; en: string; rentExample: number; period: string; caveat?: { zh: string; en: string } };
+// Labels and notes for each city live in the locale files under cities and cityNotes.
+// period is the span the contribution bases apply to, as ISO months.
+type CityMeta = CnCity & { rentExample: number; period: { from: string; to: string }; derived?: boolean };
 
 const sameBase = (city: any, med = city.employee_rates.medical, fixed = 0): Pick<CnCity, 'pension' | 'medical' | 'unemployment'> => {
   const lower = v(city.social_insurance_base.lower);
@@ -50,29 +52,26 @@ const hz = c.hangzhou;
 // rentExample is an example a user should replace, not an official figure.
 export const CITIES = {
   bj: {
-    zh: '北京', en: 'Beijing', rentExample: 6_000, period: bj.social_insurance_year,
+    rentExample: 6_000, period: { from: '2026-07', to: '2027-06' },
     ...sameBase(bj, bj.employee_rates.medical, v(bj.employee_rates.medical_fixed_monthly_yuan)),
     housingFund: hf(bj.housing_fund, 0.12),
   },
   sh: {
-    zh: '上海', en: 'Shanghai', rentExample: 6_500, period: sh.social_insurance_year,
+    rentExample: 6_500, period: { from: '2026-07', to: '2027-06' },
     ...sameBase(sh),
     housingFund: hf(sh.housing_fund, 0.07, v(sh.housing_fund.supplementary.rate_max)),
   },
   sz: {
-    zh: '深圳', en: 'Shenzhen', rentExample: 5_000, period: '2026-07 至 2027-06',
+    rentExample: 5_000, period: { from: '2026-07', to: '2027-06' }, derived: true,
     pension: { lower: v(sz.pension.base_2026_07_onward.lower), upper: v(sz.pension.base_2026_07_onward.upper), rate: v(sz.pension.employee_rate) },
     medical: { lower: v(sz.medical.base_2026_calendar_year.lower), upper: v(sz.medical.base_2026_calendar_year.upper), rate: v(sz.medical.tier1.employee) },
-    // Unemployment base is the city rule applied by us, not a published 2026 figure. Flagged on the Sources page.
-    unemployment: { lower: 2520, upper: 48471, rate: v(sz.unemployment.employee_rate) },
+    // Unemployment uses the same derived base as the housing fund: the city rule applied by us, not a
+    // published 2026 figure. The calculator shows cityNotes.sz under the city picker.
+    unemployment: { lower: v(sz.housing_fund.base_lower), upper: v(sz.housing_fund.base_upper), rate: v(sz.unemployment.employee_rate) },
     housingFund: hf(sz.housing_fund, 0.12),
-    caveat: {
-      zh: '深圳的失业保险基数和公积金上限 48,471 是按官方规则推算的，官方没有直接公布这个数；医保按一档 2% 算，非深户选二档是 0.5%。',
-      en: 'Shenzhen’s unemployment base and the 48,471 housing fund cap are derived from the official rule, not published directly. Medical uses tier 1 at 2%; non-hukou staff on tier 2 pay 0.5%.',
-    },
   },
   hz: {
-    zh: '杭州', en: 'Hangzhou', rentExample: 4_000, period: '2026 自然年',
+    rentExample: 4_000, period: { from: '2026-01', to: '2026-12' },
     ...sameBase(hz),
     housingFund: hf(hz.housing_fund, 0.12),
   },

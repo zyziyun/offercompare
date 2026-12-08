@@ -10,7 +10,6 @@ export interface CnInsurance {
 }
 
 export interface CnCity {
-  id: string;
   pension: CnInsurance;
   medical: CnInsurance;
   unemployment: CnInsurance;
@@ -38,6 +37,9 @@ export type BaseChoice = 'salary' | 'min' | number;
 
 export interface CnInput {
   monthlySalary: number;
+  /** Monthly wage used for the social insurance and housing fund bases. The legal base is the
+   *  average monthly wage including bonuses, so callers pass salary plus bonus / 12. Defaults to monthlySalary. */
+  baseWage?: number;
   /** 全年一次性奖金 in RMB. */
   bonus: number;
   /** Equity income that vests or is exercised in the year, RMB. */
@@ -98,18 +100,19 @@ export function resolveBase(choice: BaseChoice, salary: number, lower: number, u
   return clamp(raw, lower, upper);
 }
 
-export function cnSocial(city: CnCity, input: Pick<CnInput, 'monthlySalary' | 'socialBase'>) {
+export function cnSocial(city: CnCity, input: Pick<CnInput, 'monthlySalary' | 'socialBase' | 'baseWage'>) {
+  const wage = input.baseWage ?? input.monthlySalary;
   const line = (ins: CnInsurance) =>
-    12 * (resolveBase(input.socialBase, input.monthlySalary, ins.lower, ins.upper) * ins.rate + (ins.fixedMonthly ?? 0));
+    12 * (resolveBase(input.socialBase, wage, ins.lower, ins.upper) * ins.rate + (ins.fixedMonthly ?? 0));
   const pension = line(city.pension);
   const medical = line(city.medical);
   const unemployment = line(city.unemployment);
   return { pension, medical, unemployment, total: pension + medical + unemployment };
 }
 
-export function cnHousingFund(city: CnCity, input: Pick<CnInput, 'monthlySalary' | 'hfBase' | 'hfRate' | 'hfSupplementalRate'>) {
+export function cnHousingFund(city: CnCity, input: Pick<CnInput, 'monthlySalary' | 'hfBase' | 'hfRate' | 'hfSupplementalRate' | 'baseWage'>) {
   const hf = city.housingFund;
-  const base = resolveBase(input.hfBase, input.monthlySalary, hf.lower, hf.upper);
+  const base = resolveBase(input.hfBase, input.baseWage ?? input.monthlySalary, hf.lower, hf.upper);
   const rate = clamp(input.hfRate, hf.rateMin, hf.rateMax) + clamp(input.hfSupplementalRate, 0, hf.supplementalMax);
   const employee = 12 * base * rate;
   return { employee, employer: employee };
