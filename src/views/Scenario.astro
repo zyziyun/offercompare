@@ -42,13 +42,15 @@ const listedTax = sc.listed || !listedAlt ? cnIIT.total : listedAlt.cn.tax.iit.t
   <p class="small"><a href={href(lang, '/scenarios/')}>{s.scenariosTitle}</a></p>
   <h1>{title}</h1>
   <p class="lede">{c.summary[lang]}</p>
-  <p class="note"><strong>{s.steadyTitle}.</strong> {s.steady}</p>
-
+  <div class="scen-grid">
+  <div class="scen-main">
+  <section class="card results" aria-label={s.resultTitle}>
+    <h2>{s.resultTitle}</h2>
   <div class="hero">
     <div class="box us-box"><div class="k">{zh ? metro.zh : metro.en} · {s.savedTotal}</div><div class="v num">{usd(r.us.saved)}</div><div class="alt num">≈ {cny(r.usSavedCny)}</div></div>
     <div class="box cn-box"><div class="k">{zh ? city.zh : city.en} · {s.savedTotal}</div><div class="v num">{cny(r.cn.saved)}</div><div class="alt num">≈ {usd(r.cn.saved / sc.fx)}</div></div>
   </div>
-  <p>
+  <p class="scen-be">
     {r.breakeven && r.breakeven > 0 && r.cn.saved > 0
       ? (zh ? `两边攒的钱在 1 美元兑 ${r.breakeven.toFixed(2)} 人民币时打平，市场汇率是 ${sc.fx}。` : `The two sides save the same at ¥${r.breakeven.toFixed(2)} per dollar. The market rate is ${sc.fx}.`)
       : ''}
@@ -57,13 +59,9 @@ const listedTax = sc.listed || !listedAlt ? cnIIT.total : listedAlt.cn.tax.iit.t
       : ` Total tax rate: US ${pct(r.us.effectiveRate)}, China ${pct(r.cn.effectiveRate)}, including payroll contributions but not 401(k) or housing fund.`}
   </p>
 
-  <h2>{zh ? '帖子里给的数字' : 'What the thread says'}</h2>
-  <ul>{c.given.map((g) => <li>{g[lang]}</li>)}</ul>
-  <p class="small muted">{s.thread}: <a href={c.thread.url} rel="noopener">{c.thread.title}</a> · {c.thread.date} · {c.thread.views.toLocaleString()} {zh ? '浏览' : 'views'}, {c.thread.posts} {zh ? '楼' : 'posts'}</p>
-
-  <h2>{zh ? '我们补的假设' : 'Our assumptions'}</h2>
-  <ul>{c.assumed.map((g) => <li>{s.assumption}: {g[lang]}</li>)}</ul>
-
+  <details class="steady"><summary><strong>{s.steadyTitle}</strong></summary><p>{s.steady}</p></details>
+  <p class="actions"><a class="btn primary light" href={calcHref} data-scenario={c.slug}>{s.openInCalc}</a></p>
+  </section>
   <h2>{s.breakdown}</h2>
   <div class="tablewrap card">
     <table class="bd">
@@ -82,6 +80,15 @@ const listedTax = sc.listed || !listedAlt ? cnIIT.total : listedAlt.cn.tax.iit.t
   </div>
   {sc.cnBonus > 0 && <p class="small muted">{s.bonusCompare}: {s.bonusSeparate} {cny(cnIIT.ifSeparate)}, {s.bonusCombined} {cny(cnIIT.ifCombined)}. {s.bonusPicked}.</p>}
 
+  </div>
+  <div class="scen-side">
+  <h2>{zh ? '帖子里给的数字' : 'What the thread says'}</h2>
+  <ul>{c.given.map((g) => <li>{g[lang]}</li>)}</ul>
+  <p class="small muted">{s.thread}: <a href={c.thread.url} rel="noopener">{c.thread.title}</a> · {c.thread.date} · {c.thread.views.toLocaleString()} {zh ? '浏览' : 'views'}, {c.thread.posts} {zh ? '楼' : 'posts'}</p>
+
+  <h2>{zh ? '我们补的假设' : 'Our assumptions'}</h2>
+  <ul>{c.assumed.map((g) => <li>{s.assumption}: {g[lang]}</li>)}</ul>
+
   {listedAlt && (
     <section>
       <h2>{zh ? '上市还是未上市，差在哪' : 'Listed or not: the difference'}</h2>
@@ -98,7 +105,8 @@ const listedTax = sc.listed || !listedAlt ? cnIIT.total : listedAlt.cn.tax.iit.t
     {matches.map(({ m, pay }) => <li>{zh ? METROS[m].zh : METROS[m].en}: <strong class="num">{pay === null ? (zh ? '超出范围' : 'out of range') : usd(Math.round(pay / 1000) * 1000)}</strong></li>)}
   </ul>
 
-  <p class="actions"><a class="btn primary" href={calcHref} data-scenario={c.slug}>{s.openInCalc}</a></p>
+  </div>
+  </div>
   <aside class="card coach">
     <div><h2>{s.coachTitle}</h2><p>{s.coachBody}</p></div>
     <a class="btn primary" href={coachHref} data-coach rel="noopener">{s.coachCta}</a>
