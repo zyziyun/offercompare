@@ -1,0 +1,31 @@
+name: Update data
+
+# Every Tuesday: refresh the exchange rate from Federal Reserve H.10, then run the tests,
+# which include tests/unit/freshness.test.ts. A red run means a table has expired.
+on:
+  schedule:
+    - cron: '0 15 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/update-fx.mjs
+      - run: npm test
+      - name: Commit the new rate
+        run: |
+          if git diff --quiet; then echo "no change"; exit 0; fi
+          git config user.name "offercompare-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -am "chore: update exchange rate from H.10"
+          git push
