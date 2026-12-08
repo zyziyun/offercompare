@@ -10,7 +10,9 @@
     { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": "(?i)^\\s*fr.*" }], "destination": "/fr/", "permanent": false },
     { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": "(?i)^\\s*es.*" }], "destination": "/es/", "permanent": false },
     { "source": "/", "has": [{ "type": "header", "key": "accept-language" }], "destination": "/en/", "permanent": false },
-    { "source": "/scenarios/:path*", "destination": "/zh/scenarios/:path*", "permanent": true },
+    { "source": "/scenarios/", "destination": "/zh/scenarios/", "permanent": true },
+    { "source": "/scenarios/:slug/", "destination": "/zh/scenarios/:slug/", "permanent": true },
+    { "source": "/scenarios/:slug", "destination": "/zh/scenarios/:slug/", "permanent": true },
     { "source": "/sources/", "destination": "/zh/sources/", "permanent": true },
     { "source": "/about/", "destination": "/zh/about/", "permanent": true },
     { "source": "/privacy/", "destination": "/zh/privacy/", "permanent": true }
