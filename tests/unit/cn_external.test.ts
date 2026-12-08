@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { cnCompute, cnSocial, cnHousingFund } from '../../src/lib/cn';
-import { CN_TABLES, CITIES } from '../../src/data/cn';
+import { cnCompute, cnSocial, cnHousingFund } from '../../src/core/engine/cn';
+import { CN_TABLES, CITIES } from '../../src/core/data/cn';
 
 // Captured from shebao.org/gongzi on 2026-12-08: monthly salary 40,000, bonus 120,000,
 // housing fund 12% each side, rent deduction 1,500 a month. See test_report.md.

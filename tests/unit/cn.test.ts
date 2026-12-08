@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { progressiveTax } from '../../src/lib/brackets';
-import { bonusSeparateTax, quickDeductions, cnCompute, cnSocial, cnHousingFund } from '../../src/lib/cn';
-import { CN_TABLES, CITIES } from '../../src/data/cn';
-import raw from '../../src/data/cn_2026.json';
+import { progressiveTax } from '../../src/core/engine/brackets';
+import { bonusSeparateTax, quickDeductions, cnCompute, cnSocial, cnHousingFund } from '../../src/core/engine/cn';
+import { CN_TABLES, CITIES } from '../../src/core/data/cn';
+import raw from '../../src/core/data/cn_2026.json';
 
 const ex = (id: string) => (raw.worked_examples as any[]).find((w) => w.id === id);
 // Annual 综合所得 tax given income and total deductions (incl. the 60,000 basic deduction).

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { usCompute } from '../../src/lib/us';
-import { progressiveTax } from '../../src/lib/brackets';
-import { FED, STATES } from '../../src/data/us';
+import { usCompute } from '../../src/core/engine/us';
+import { progressiveTax } from '../../src/core/engine/brackets';
+import { FED, STATES } from '../../src/core/data/us';
 
 // Captured from paycheckcity.com 2026 salary calculators on 2026-12-08, check date 12/08/2026,
 // pay frequency Annual, single, new W-4 with no adjustments. See test_report.md for the screenshots.

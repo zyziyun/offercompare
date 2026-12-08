@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { progressiveTax } from '../../src/lib/brackets';
-import { nyTax, nyTableTax, usCompute, payrollAmount } from '../../src/lib/us';
-import { FED, STATES, LOCALS } from '../../src/data/us';
+import { progressiveTax } from '../../src/core/engine/brackets';
+import { nyTax, nyTableTax, usCompute, payrollAmount } from '../../src/core/engine/us';
+import { FED, STATES, LOCALS } from '../../src/core/data/us';
 
-// Each expected value below is quoted from an official publication. See research/us_2026_notes.md.
+// Each expected value below is quoted from an official publication. See research/us_2026_notes.md and src/core/data/us_2026.json.
 const within = (got: number, want: number, tol = 0.01) => expect(Math.abs(got - want)).toBeLessThanOrEqual(tol);
 
 describe('federal brackets, Rev. Proc. 2025-32 tables 1 and 3', () => {
@@ -127,7 +127,7 @@ describe('SALT cap, IRC 164(b)(7)', () => {
   });
   it('cap floors at $10,000, so the standard deduction wins at 700,000', () => {
     const r = usCompute(FED, STATES.CA, null, { filing: 'single', base: 700_000, bonus: 0, rsu: 0, k401: 0, k401Match: 0, pretaxHealth: 0 });
-    expect(r.federalDeduction).toEqual({ type: 'standard', amount: 16_100 });
+    expect(r.federalDeduction).toMatchObject({ type: 'standard', amount: 16_100, saltCapped: true });
   });
   it('Texas always uses the standard deduction', () => {
     const r = usCompute(FED, STATES.TX, null, { filing: 'single', base: 400_000, bonus: 0, rsu: 0, k401: 0, k401Match: 0, pretaxHealth: 0 });
