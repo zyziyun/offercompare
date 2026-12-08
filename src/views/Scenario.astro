@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import type { ForumCase } from '../data/scenarios';
+import { compare, usPayToMatch } from '../lib/compare';
+import { encodeScenario } from '../lib/share';
+import { METROS } from '../data/us';
+import { CITIES } from '../data/cn';
+import { COACHING, isPlaceholder } from '../config/site';
+
+interface Props { lang: Lang; c: ForumCase }
+const { lang, c } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+const sc = c.scenario;
+const r = compare(sc);
+const usd = (n: number) => `${n < 0 ? '-' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-US')}`;
+const cny = (n: number) => (zh ? `${(n / 10000).toFixed(1)} 万元` : `${n < 0 ? '-' : ''}¥${Math.round(Math.abs(n)).toLocaleString('en-US')}`);
+const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+const matches = c.matchMetros.map((m) => ({ m, pay: usPayToMatch(sc, m) }));
+const listedAlt = c.showListedSwitch ? compare({ ...sc, listed: !sc.listed }) : null;
+const calcHref = `${href(lang, '/')}#${encodeScenario(sc)}`;
+const coachHref = isPlaceholder(COACHING.url) ? href(lang, '/about/#coaching') : COACHING.url;
+const metro = METROS[sc.metro];
+const city = CITIES[sc.city];
+const title = c.title[lang];
+const description = `${c.summary[lang]} ${zh ? '美国一年攒下' : 'US saves'} ${usd(r.us.saved)}${zh ? '，国内一年攒下' : ', China saves'} ${cny(r.cn.saved)}.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  inLanguage: zh ? 'zh-CN' : 'en',
+  author: { '@type': 'Person', name: 'Wendy' },
+  isBasedOn: c.thread.url,
+  dateModified: '2026-12-08',
+};
+const cnIIT = r.cn.tax.iit;
+const unlistedTax = sc.listed && listedAlt ? listedAlt.cn.tax.iit.total : cnIIT.total;
+const listedTax = sc.listed || !listedAlt ? cnIIT.total : listedAlt.cn.tax.iit.total;
+---
+<Base lang={lang} title={title} description={description} path={`/scenarios/${c.slug}/`} jsonLd={jsonLd}>
+  <p class="small"><a href={href(lang, '/scenarios/')}>{s.scenariosTitle}</a></p>
+  <h1>{title}</h1>
+  <p class="lede">{c.summary[lang]}</p>
+  <p class="note"><strong>{s.steadyTitle}.</strong> {s.steady}</p>
+
+  <div class="hero">
+    <div class="box us-box"><div class="k">{zh ? metro.zh : metro.en} · {s.savedTotal}</div><div class="v num">{usd(r.us.saved)}</div><div class="alt num">≈ {cny(r.usSavedCny)}</div></div>
+    <div class="box cn-box"><div class="k">{zh ? city.zh : city.en} · {s.savedTotal}</div><div class="v num">{cny(r.cn.saved)}</div><div class="alt num">≈ {usd(r.cn.saved / sc.fx)}</div></div>
+  </div>
+  <p>
+    {r.breakeven && r.breakeven > 0 && r.cn.saved > 0
+      ? (zh ? `两边攒的钱在 1 美元兑 ${r.breakeven.toFixed(2)} 人民币时打平，市场汇率是 ${sc.fx}。` : `The two sides save the same at ¥${r.breakeven.toFixed(2)} per dollar. The market rate is ${sc.fx}.`)
+      : ''}
+    {zh
+      ? `总税负率：美国 ${pct(r.us.effectiveRate)}，国内 ${pct(r.cn.effectiveRate)}，都含社保类缴费，不含 401(k) 和公积金。`
+      : ` Total tax rate: US ${pct(r.us.effectiveRate)}, China ${pct(r.cn.effectiveRate)}, including payroll contributions but not 401(k) or housing fund.`}
+  </p>
+
+  <h2>{zh ? '帖子里给的数字' : 'What the thread says'}</h2>
+  <ul>{c.given.map((g) => <li>{g[lang]}</li>)}</ul>
+  <p class="small muted">{s.thread}: <a href={c.thread.url} rel="noopener">{c.thread.title}</a> · {c.thread.date} · {c.thread.views.toLocaleString()} {zh ? '浏览' : 'views'}, {c.thread.posts} {zh ? '楼' : 'posts'}</p>
+
+  <h2>{zh ? '我们补的假设' : 'Our assumptions'}</h2>
+  <ul>{c.assumed.map((g) => <li>{s.assumption}: {g[lang]}</li>)}</ul>
+
+  <h2>{s.breakdown}</h2>
+  <div class="tablewrap card">
+    <table class="bd">
+      <thead><tr><th></th><th>{zh ? '美国 $' : 'US $'}</th><th>{zh ? '国内 ¥' : 'China ¥'}</th></tr></thead>
+      <tbody>
+        <tr><td>{s.gross}</td><td>{usd(r.us.tax.gross)}</td><td>{cny(r.cn.tax.gross)}</td></tr>
+        <tr class="minus"><td>{zh ? '所得税合计' : 'Income tax, all'}</td><td>{usd(-(r.us.tax.federal + r.us.tax.state + r.us.tax.local))}</td><td>{cny(-cnIIT.total)}</td></tr>
+        <tr class="minus"><td>{zh ? '社保类缴费' : 'Payroll contributions'}</td><td>{usd(-(r.us.tax.socialSecurity + r.us.tax.medicare + r.us.tax.statePayroll))}</td><td>{cny(-r.cn.tax.social.total)}</td></tr>
+        <tr class="minus"><td>{zh ? '401(k) 或个人公积金' : '401(k) or housing fund'}</td><td>{usd(-r.us.tax.k401)}</td><td>{cny(-r.cn.tax.housingFund.employee)}</td></tr>
+        <tr class="total"><td>{s.netCash}</td><td>{usd(r.us.tax.netCash)}</td><td>{cny(r.cn.tax.netCash)}</td></tr>
+        <tr class="minus"><td>{s.rentYear} + {s.otherYear}</td><td>{usd(-(r.us.rent + r.us.other))}</td><td>{cny(-(r.cn.rent + r.cn.other))}</td></tr>
+        <tr><td>+ {s.locked}</td><td>{usd(r.us.locked)}</td><td>{cny(r.cn.locked)}</td></tr>
+        <tr class="total"><td>{s.savedTotal}</td><td>{usd(r.us.saved)}</td><td>{cny(r.cn.saved)}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  {sc.cnBonus > 0 && <p class="small muted">{s.bonusCompare}: {s.bonusSeparate} {cny(cnIIT.ifSeparate)}, {s.bonusCombined} {cny(cnIIT.ifCombined)}. {s.bonusPicked}.</p>}
+
+  {listedAlt && (
+    <section>
+      <h2>{zh ? '上市还是未上市，差在哪' : 'Listed or not: the difference'}</h2>
+      <p>{zh
+        ? `按未上市算，期权收入并入工资，全年个税 ${cny(unlistedTax)}。如果公司已上市，股权激励可以单独计税，全年个税是 ${cny(listedTax)}。差额来自单独计税时，期权收入不和工资叠在一起找税率。`
+        : `Treated as unlisted, the option income is added to wages, and IIT for the year is ${cny(unlistedTax)}. If the company were listed, the equity would be taxed on its own, and IIT would be ${cny(listedTax)}. The gap comes from not stacking the option income on top of salary.`}</p>
+      <p class="small muted">{s.equityUnlistedRule}</p>
+    </section>
+  )}
+
+  <h2>{zh ? '在美国要拿多少才攒得一样多' : 'US pay needed to save the same'}</h2>
+  <p class="small muted">{zh ? '按市场汇率，房租用各城市 HUD 一居室默认值，其他设置不变。' : 'At the market rate, with each city’s HUD 1-bedroom rent and everything else unchanged.'}</p>
+  <ul>
+    {matches.map(({ m, pay }) => <li>{zh ? METROS[m].zh : METROS[m].en}: <strong class="num">{pay === null ? (zh ? '超出范围' : 'out of range') : usd(Math.round(pay / 1000) * 1000)}</strong></li>)}
+  </ul>
+
+  <p class="actions"><a class="btn primary" href={calcHref} data-scenario={c.slug}>{s.openInCalc}</a></p>
+  <aside class="card coach">
+    <div><h2>{s.coachTitle}</h2><p>{s.coachBody}</p></div>
+    <a class="btn primary" href={coachHref} data-coach rel="noopener">{s.coachCta}</a>
+  </aside>
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-scenario]').forEach((a) => a.addEventListener('click', () => (window as any).plausible?.('Scenario Open', { props: { slug: a.dataset.scenario } })));
+    document.querySelectorAll('[data-coach]').forEach((a) => a.addEventListener('click', () => (window as any).plausible?.('Coaching Click')));
+  </script>
+</Base>

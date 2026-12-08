@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n/ui';
+import { collectSources } from '../lib/sources';
+import us from '../data/us_2026.json';
+import cn from '../data/cn_2026.json';
+import { METROS } from '../data/us';
+import { FX } from '../data/fx';
+import { SITE } from '../config/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+const groups = [
+  { h: zh ? '国内：个税、五险一金' : 'China: IIT, social insurance, housing fund', file: 'research/cn_2026.json', rows: collectSources(cn) },
+  { h: zh ? '美国：联邦、FICA、州税' : 'US: federal, FICA, state', file: 'research/us_2026.json', rows: collectSources(us) },
+];
+---
+<Base lang={lang} title={s.sourcesTitle} description={zh ? '计算器用到的每个税率、扣除额、缴费基数的官方出处，带发布日期和生效日期。' : 'The official source for every rate, deduction and contribution base the calculator uses, with publication and effective dates.'} path="/sources/">
+  <h1>{s.sourcesTitle}</h1>
+  <p class="lede">{s.sourcesLead}</p>
+  <p class="small">{zh ? '原始数据' : 'Raw data'}: <a href={`${SITE.repo}/tree/main/research`} rel="noopener">GitHub research/</a> · {s.dataDate} {SITE.dataChecked}</p>
+  {groups.map((g) => (
+    <section>
+      <h2>{g.h}</h2>
+      <div class="tablewrap">
+        <table class="src">
+          <thead><tr><th>{zh ? '项目' : 'Item'}</th><th>{zh ? '出处' : 'Source'}</th><th>{zh ? '原文' : 'Quote'}</th></tr></thead>
+          <tbody>
+            {g.rows.map((r) => (
+              <tr>
+                <td><code>{r.path}</code></td>
+                <td>{r.sources.map((x) => (
+                  <div>
+                    {x.url ? <a href={x.url} rel="noopener">{x.title ?? x.url}</a> : x.title}
+                    {x.agency && <span class="muted"> · {x.agency}</span>}
+                    {(x.published || x.effective) && <div class="small muted">{x.published && `${zh ? '发布' : 'Published'} ${x.published}`}{x.published && x.effective && ' · '}{x.effective && `${zh ? '生效' : 'Effective'} ${x.effective}`}</div>}
+                  </div>
+                ))}</td>
+                <td class="small">{r.sources.map((x) => x.quote && <div>{x.quote}</div>)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+  <section>
+    <h2>{zh ? '房租和汇率' : 'Rent and exchange rate'}</h2>
+    <ul>
+      <li>{zh ? '美国房租默认值：' : 'US rent defaults: '}<a href="https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY2027_FMR_Schedule.pdf" rel="noopener">HUD FY2027 Fair Market Rents</a>{zh ? '，一居室，2026-10-01 生效。' : ', 1 bedroom, effective 2026-10-01.'}
+        <ul>{Object.values(METROS).map((m) => <li>{m.fmrArea}: ${m.rent.toLocaleString('en-US')}</li>)}</ul>
+      </li>
+      <li>{zh ? '国内房租和两边的其他开销：示例值，没有官方来源，请换成你自己的。' : 'China rent and both sides’ other spending: examples with no official source. Replace them with yours.'}</li>
+      <li>{zh ? '默认汇率：' : 'Default exchange rate: '}<a href={FX.source} rel="noopener">{FX.label[lang]}</a></li>
+    </ul>
+  </section>
+</Base>

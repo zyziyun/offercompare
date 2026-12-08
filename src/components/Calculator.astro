@@ -1,0 +1,392 @@
+---
+import { t, href, type Lang } from '../i18n/ui';
+import { METROS } from '../data/us';
+import { CITIES } from '../data/cn';
+import { DEFAULT_SCENARIO } from '../data/defaults';
+import { COACHING, isPlaceholder } from '../config/site';
+import type { Scenario } from '../lib/compare';
+
+interface Props {
+  lang: Lang;
+  scenario?: Scenario;
+}
+const { lang, scenario = DEFAULT_SCENARIO } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+const coachHref = isPlaceholder(COACHING.url) ? href(lang, '/about/#coaching') : COACHING.url;
+const v = scenario;
+---
+<form class="calc" id="calc" data-lang={lang} data-defaults={JSON.stringify(scenario)} data-strings={JSON.stringify(s)} novalidate onsubmit="return false">
+  <section class="card side us" aria-labelledby="us-h">
+    <h2 id="us-h"><span class="dot" aria-hidden="true"></span>{s.us}</h2>
+    <div class="field">
+      <label for="metro">{s.usState}</label>
+      <select id="metro" name="metro">
+        {Object.entries(METROS).map(([id, m]) => <option value={id} selected={id === v.metro}>{zh ? m.zh : m.en}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <span class="lbl" id="filing-l">{s.filing}</span>
+      <div class="seg" role="radiogroup" aria-labelledby="filing-l">
+        <label><input type="radio" name="filing" value="single" checked={v.filing === 'single'} />{s.single}</label>
+        <label><input type="radio" name="filing" value="mfj" checked={v.filing === 'mfj'} />{zh ? '已婚合报' : 'Married, joint'}</label>
+      </div>
+      <div class="hint">{zh ? '已婚合报时假设配偶没有收入' : 'Married assumes a spouse with no income'}</div>
+    </div>
+    <div class="field">
+      <label for="base">{s.base}</label>
+      <div class="money"><span class="cur">$</span><input id="base" name="base" type="number" inputmode="decimal" min="0" step="1000" value={v.base} /></div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="bonus">{s.bonus}</label>
+        <div class="money"><span class="cur">$</span><input id="bonus" name="bonus" type="number" inputmode="decimal" min="0" step="1000" value={v.bonus} /></div>
+      </div>
+      <div class="field">
+        <label for="rsu">{s.rsu}</label>
+        <div class="money"><span class="cur">$</span><input id="rsu" name="rsu" type="number" inputmode="decimal" min="0" step="1000" value={v.rsu} /></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="k401">{s.k401}</label>
+        <div class="money"><span class="cur">$</span><input id="k401" name="k401" type="number" inputmode="decimal" min="0" step="500" value={v.k401} /></div>
+        <div class="hint" id="k401-hint"></div>
+      </div>
+      <div class="field">
+        <label for="k401Match">{s.k401Match}</label>
+        <div class="money"><span class="cur">$</span><input id="k401Match" name="k401Match" type="number" inputmode="decimal" min="0" step="500" value={v.k401Match} /></div>
+      </div>
+    </div>
+    <div class="sub">{s.living}</div>
+    <div class="row2">
+      <div class="field">
+        <label for="usRent">{s.rent}</label>
+        <div class="money"><span class="cur">$</span><input id="usRent" name="usRent" type="number" inputmode="decimal" min="0" step="50" value={v.usRent} /></div>
+      </div>
+      <div class="field">
+        <label for="usOther">{s.otherCost}</label>
+        <div class="money"><span class="cur">$</span><input id="usOther" name="usOther" type="number" inputmode="decimal" min="0" step="50" value={v.usOther} /></div>
+      </div>
+    </div>
+    <details class="more">
+      <summary>{zh ? '更多：医疗保险等税前扣款' : 'More: pre-tax health premiums'}</summary>
+      <div class="field">
+        <label for="pretaxHealth">{s.health}, {s.perYear}</label>
+        <div class="money"><span class="cur">$</span><input id="pretaxHealth" name="pretaxHealth" type="number" inputmode="decimal" min="0" step="100" value={v.pretaxHealth} /></div>
+        <div class="hint">{zh ? '工资单上税前扣的保费，不交 FICA' : 'Section 125 deductions, also free of FICA'}</div>
+      </div>
+    </details>
+    <p class="hint small muted">{s.usDefaultsNote}</p>
+  </section>
+
+  <section class="card side cn" aria-labelledby="cn-h">
+    <h2 id="cn-h"><span class="dot" aria-hidden="true"></span>{s.cn}</h2>
+    <div class="field">
+      <label for="city">{s.city}</label>
+      <select id="city" name="city">
+        {Object.entries(CITIES).map(([id, c]) => <option value={id} selected={id === v.city}>{zh ? c.zh : c.en}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="monthly">{s.monthly}</label>
+      <div class="money"><span class="cur">¥</span><input id="monthly" name="monthly" type="number" inputmode="decimal" min="0" step="1000" value={v.monthly} /></div>
+    </div>
+    <div class="field">
+      <label for="cnBonus">{s.cnBonus}</label>
+      <div class="money"><span class="cur">¥</span><input id="cnBonus" name="cnBonus" type="number" inputmode="decimal" min="0" step="1000" value={v.cnBonus} /></div>
+      <div class="hint" id="bonus-months"></div>
+    </div>
+    <div class="field">
+      <label for="equity">{s.equity}</label>
+      <div class="money"><span class="cur">¥</span><input id="equity" name="equity" type="number" inputmode="decimal" min="0" step="10000" value={v.equity} /></div>
+    </div>
+    <div class="field">
+      <span class="lbl" id="listed-l">{zh ? '股票来自' : 'Equity is from'}</span>
+      <div class="seg" role="radiogroup" aria-labelledby="listed-l">
+        <label><input type="radio" name="listed" value="1" checked={v.listed} />{s.listed}</label>
+        <label><input type="radio" name="listed" value="0" checked={!v.listed} />{s.unlisted}</label>
+      </div>
+      <div class="hint">{zh ? '比如字节跳动是未上市公司' : 'ByteDance, for example, is not listed'}</div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="socialBase">{s.socialBase}</label>
+        <select id="socialBase" name="socialBase">
+          <option value="salary" selected={v.socialBase === 'salary'}>{s.baseSalary}</option>
+          <option value="min" selected={v.socialBase === 'min'}>{s.baseMin}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="hfRate">{s.hfRate}</label>
+        <select id="hfRate" name="hfRate"></select>
+      </div>
+    </div>
+    <div class="field" id="hfSupp-f" hidden>
+      <label for="hfSupp">{s.hfSupp}</label>
+      <select id="hfSupp" name="hfSupp"></select>
+    </div>
+    <div class="sub">{s.living}</div>
+    <div class="row2">
+      <div class="field">
+        <label for="cnRent">{s.rent}</label>
+        <div class="money"><span class="cur">¥</span><input id="cnRent" name="cnRent" type="number" inputmode="decimal" min="0" step="100" value={v.cnRent} /></div>
+      </div>
+      <div class="field">
+        <label for="cnOther">{s.otherCost}</label>
+        <div class="money"><span class="cur">¥</span><input id="cnOther" name="cnOther" type="number" inputmode="decimal" min="0" step="100" value={v.cnOther} /></div>
+      </div>
+    </div>
+    <details class="more">
+      <summary>{s.special}</summary>
+      <label class="check"><input type="checkbox" name="rentDeduction" checked={v.rentDeduction} />{s.rentDeduction}</label>
+      <div class="row2">
+        <div class="field">
+          <label for="children">{s.children}</label>
+          <input id="children" name="children" type="number" inputmode="numeric" min="0" max="6" step="1" value={v.children} />
+          <div class="hint">{zh ? '每人每月 2,000' : '2,000 a month each'}</div>
+        </div>
+        <div class="field">
+          <label for="elderly">{s.elderly}</label>
+          <div class="money"><span class="cur">¥</span><input id="elderly" name="elderly" type="number" inputmode="numeric" min="0" max="3000" step="100" value={v.elderly} /></div>
+          <div class="hint">{zh ? '独生子女 3,000，非独生分摊' : '3,000 if an only child, shared otherwise'}</div>
+        </div>
+      </div>
+    </details>
+    <p class="hint small muted">{s.cnDefaultsNote}</p>
+  </section>
+
+  <section class="card results" aria-labelledby="res-h" aria-live="polite">
+    <h2 id="res-h" style="margin-top:0">{s.resultTitle}</h2>
+    <p class="note" style="margin:0 0 10px"><strong>{s.steadyTitle}.</strong> {s.steady}</p>
+    <div class="field">
+      <label for="fx">{s.fx}</label>
+      <input id="fx" name="fx" type="number" inputmode="decimal" min="1" max="20" step="0.01" value={v.fx} />
+      <div class="hint" id="fx-hint"></div>
+    </div>
+    <div class="hero">
+      <div class="box us-box"><div class="k">{s.us} · {s.savedTotal}</div><div class="v num" id="us-saved">-</div><div class="alt num" id="us-saved-alt"></div></div>
+      <div class="box cn-box"><div class="k">{s.cn} · {s.savedTotal}</div><div class="v num" id="cn-saved">-</div><div class="alt num" id="cn-saved-alt"></div></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <div class="be">
+      <div><div class="k">{s.breakeven}</div><div class="small muted">{s.breakevenHint}</div></div>
+      <div class="v num" id="breakeven">-</div>
+    </div>
+    <table class="bd" id="bd">
+      <caption class="small muted" style="text-align:left;caption-side:top;padding-bottom:4px">{s.breakdown}, {s.perYear}</caption>
+      <thead><tr><th scope="col"></th><th scope="col">{zh ? '美国 $' : 'US $'}</th><th scope="col">{zh ? '国内 ¥' : 'China ¥'}</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <ul class="rules" id="rules"></ul>
+    <div class="actions">
+      <button type="button" id="share">{s.share}</button>
+      <button type="button" id="reset">{s.reset}</button>
+    </div>
+  </section>
+</form>
+
+<aside class="card coach" id="coach-cta">
+  <div>
+    <h2>{s.coachTitle}</h2>
+    <p>{s.coachBody}</p>
+  </div>
+  <a class="btn primary" href={coachHref} data-coach rel="noopener">{s.coachCta}</a>
+</aside>
+
+<script>
+  import { compare, type Scenario } from '../lib/compare';
+  import { CITIES } from '../data/cn';
+  import { FED } from '../data/us';
+  import { FX } from '../data/fx';
+  import { encodeScenario, decodeScenario } from '../lib/share';
+
+  const form = document.getElementById('calc') as HTMLFormElement;
+  const lang = form.dataset.lang as 'zh' | 'en';
+  const S = JSON.parse(form.dataset.strings!);
+  const defaults: Scenario = JSON.parse(form.dataset.defaults!);
+  const $ = (id: string) => document.getElementById(id)!;
+  const locale = lang === 'zh' ? 'zh-CN' : 'en-US';
+  const fmt = (n: number, cur: '$' | '¥') => {
+    const sign = n < 0 ? '-' : '';
+    return `${sign}${cur}${Math.round(Math.abs(n)).toLocaleString(locale)}`;
+  };
+  const wan = (n: number) => (lang === 'zh' ? `${(n / 10000).toFixed(1)} 万` : fmt(n, '¥'));
+  const plausible = (name: string, props?: Record<string, string>) => (window as any).plausible?.(name, props ? { props } : undefined);
+
+  function fillHfOptions(cityId: string, rate?: number, supp?: number) {
+    const hf = CITIES[cityId as keyof typeof CITIES].housingFund;
+    const sel = $('hfRate') as HTMLSelectElement;
+    const want = rate ?? Number(sel.value || hf.defaultRate);
+    sel.innerHTML = '';
+    for (let r = Math.round(hf.rateMin * 100); r <= Math.round(hf.rateMax * 100); r++) {
+      const o = new Option(`${r}%`, String(r / 100));
+      if (Math.abs(r / 100 - want) < 1e-9) o.selected = true;
+      sel.add(o);
+    }
+    if (!sel.value || Number(sel.value) !== want) sel.value = String(hf.defaultRate);
+    const sf = $('hfSupp-f');
+    const ss = $('hfSupp') as HTMLSelectElement;
+    sf.hidden = hf.supplementalMax === 0;
+    ss.innerHTML = '';
+    for (let r = 0; r <= Math.round(hf.supplementalMax * 100); r++) {
+      const o = new Option(r === 0 ? (lang === 'zh' ? '无' : 'None') : `${r}%`, String(r / 100));
+      if (Math.abs(r / 100 - (supp ?? 0)) < 1e-9) o.selected = true;
+      ss.add(o);
+    }
+  }
+
+  function read(): Scenario {
+    const fd = new FormData(form);
+    const n = (k: string) => {
+      const x = Number(fd.get(k));
+      return Number.isFinite(x) && x >= 0 ? x : 0;
+    };
+    return {
+      metro: fd.get('metro') as Scenario['metro'],
+      filing: fd.get('filing') as Scenario['filing'],
+      base: n('base'),
+      bonus: n('bonus'),
+      rsu: n('rsu'),
+      k401: n('k401'),
+      k401Match: n('k401Match'),
+      pretaxHealth: n('pretaxHealth'),
+      usRent: n('usRent'),
+      usOther: n('usOther'),
+      city: fd.get('city') as Scenario['city'],
+      monthly: n('monthly'),
+      cnBonus: n('cnBonus'),
+      equity: n('equity'),
+      listed: fd.get('listed') === '1',
+      socialBase: fd.get('socialBase') as Scenario['socialBase'],
+      hfRate: n('hfRate'),
+      hfSupp: n('hfSupp'),
+      rentDeduction: fd.get('rentDeduction') === 'on',
+      children: Math.min(6, Math.floor(n('children'))),
+      elderly: Math.min(3000, n('elderly')),
+      cnRent: n('cnRent'),
+      cnOther: n('cnOther'),
+      fx: n('fx') || FX.rate,
+    };
+  }
+
+  function write(sc: Scenario) {
+    const set = (k: string, v: string | number) => {
+      const el = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | RadioNodeList | null;
+      if (el) (el as any).value = String(v);
+    };
+    for (const k of ['metro', 'base', 'bonus', 'rsu', 'k401', 'k401Match', 'pretaxHealth', 'usRent', 'usOther', 'city', 'monthly', 'cnBonus', 'equity', 'socialBase', 'children', 'elderly', 'cnRent', 'cnOther', 'fx'] as const) set(k, sc[k] as any);
+    set('filing', sc.filing);
+    set('listed', sc.listed ? '1' : '0');
+    (form.elements.namedItem('rentDeduction') as HTMLInputElement).checked = sc.rentDeduction;
+    fillHfOptions(sc.city, sc.hfRate, sc.hfSupp);
+  }
+
+  function render() {
+    const sc = read();
+    const r = compare(sc);
+    const us = r.us, cn = r.cn;
+    $('us-saved').textContent = fmt(us.saved, '$');
+    $('us-saved-alt').textContent = `≈ ${wan(r.usSavedCny)}${lang === 'zh' ? ' 人民币' : ''}`;
+    $('cn-saved').textContent = lang === 'zh' ? `${(cn.saved / 10000).toFixed(1)} 万` : fmt(cn.saved, '¥');
+    $('cn-saved-alt').textContent = `≈ ${fmt(cn.saved / sc.fx, '$')}`;
+
+    const v = $('verdict');
+    const diff = r.diffCny;
+    const small = Math.abs(diff) < 0.03 * Math.max(Math.abs(r.usSavedCny), Math.abs(cn.saved), 1);
+    v.className = 'verdict' + (small ? ' neg' : '');
+    v.textContent = small ? S.tie : `${diff > 0 ? S.usWins : S.cnWins} ${wan(Math.abs(diff))}${lang === 'zh' ? ' 人民币' : ''} ≈ ${fmt(Math.abs(diff) / sc.fx, '$')}`;
+
+    const be = $('breakeven');
+    if (r.breakeven === null || r.breakeven <= 0 || cn.saved <= 0) {
+      be.textContent = lang === 'zh' ? '无法计算' : 'n/a';
+      be.title = lang === 'zh' ? '有一边攒下的钱不是正数' : 'One side saves nothing';
+    } else {
+      be.textContent = `¥${r.breakeven.toFixed(2)}`;
+      be.title = '';
+    }
+    $('fx-hint').textContent = `${S.marketFx} ${FX.rate}, ${FX.label[lang]}`;
+    const maxK = FED.k401.deferralLimit;
+    $('k401-hint').textContent = lang === 'zh' ? `2026 上限 $${maxK.toLocaleString()}` : `2026 limit $${maxK.toLocaleString()}`;
+    const mo = sc.monthly > 0 ? sc.cnBonus / sc.monthly : 0;
+    $('bonus-months').textContent = sc.monthly > 0 && sc.cnBonus > 0 ? (lang === 'zh' ? `约 ${mo.toFixed(1)} 个月月薪` : `About ${mo.toFixed(1)} months of salary`) : '';
+
+    const U = us.tax, C = cn.tax;
+    const row = (label: string, u: number | null, c: number | null, cls = '') =>
+      `<tr class="${cls}"><td>${label}</td><td class="${u === null ? 'na' : ''}">${u === null ? '·' : fmt(u, '$')}</td><td class="${c === null ? 'na' : ''}">${c === null ? '·' : fmt(c, '¥')}</td></tr>`;
+    const neg = (x: number) => (x ? -x : 0);
+    const rows = [
+      row(S.gross, U.gross, C.gross),
+      row(S.federal, neg(U.federal), null, 'minus'),
+      row(S.ss, neg(U.socialSecurity), null, 'minus'),
+      row(S.medicare, neg(U.medicare), null, 'minus'),
+      U.state ? row(S.stateTax, neg(U.state), null, 'minus') : '',
+      U.local ? row(S.localTax, neg(U.local), null, 'minus') : '',
+      U.statePayroll ? row(S.statePayroll, neg(U.statePayroll), null, 'minus') : '',
+      U.pretaxHealth ? row(S.healthLine, neg(U.pretaxHealth), null, 'minus') : '',
+      row(S.k401Line, neg(U.k401), null, 'minus'),
+      row(S.social, null, neg(C.social.total), 'minus'),
+      row(S.hfEmployee, null, neg(C.housingFund.employee), 'minus'),
+      row(S.iitComp, null, neg(C.iit.comprehensive), 'minus'),
+      C.iit.bonus ? row(S.iitBonus, null, neg(C.iit.bonus), 'minus') : '',
+      C.iit.equity ? row(S.iitEquity, null, neg(C.iit.equity), 'minus') : '',
+      row(S.netCash, U.netCash, C.netCash, 'total'),
+      row(S.rentYear, neg(us.rent), neg(cn.rent), 'minus'),
+      row(S.otherYear, neg(us.other), neg(cn.other), 'minus'),
+      row(S.cashLeft, us.cashLeft, cn.cashLeft, 'total'),
+      row(`+ ${S.locked}`, us.locked, cn.locked),
+      row(S.savedTotal, us.saved, cn.saved, 'total'),
+    ];
+    $('bd').querySelector('tbody')!.innerHTML = rows.join('');
+
+    const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+    const rules: string[] = [];
+    rules.push(`${S.effective}: ${S.us} ${pct(us.effectiveRate)}, ${S.cn} ${pct(cn.effectiveRate)}`);
+    rules.push(U.federalDeduction.type === 'itemized' ? S.itemized : S.standard);
+    if (sc.cnBonus > 0) {
+      rules.push(`${S.bonusCompare}: ${S.bonusSeparate} ${fmt(C.iit.ifSeparate, '¥')}, ${S.bonusCombined} ${fmt(C.iit.ifCombined, '¥')}. ${S.bonusPicked}. ${S.bonusRule}.`);
+    }
+    if (sc.equity > 0) rules.push(sc.listed ? `${S.equityListedRule}.` : S.equityUnlistedRule);
+    rules.push(`${S.greenCard} <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit" rel="noopener">${S.irsFtc}</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion" rel="noopener">${S.irsFeie}</a>`);
+    $('rules').innerHTML = rules.map((x) => `<li>${x}</li>`).join('');
+
+    history.replaceState(null, '', `#${encodeScenario(sc)}`);
+    return { sc, r };
+  }
+
+  let timer: number | undefined;
+  form.addEventListener('input', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.id === 'city') {
+      const hf = CITIES[(target as HTMLSelectElement).value as keyof typeof CITIES].housingFund;
+      fillHfOptions((target as HTMLSelectElement).value, hf.defaultRate, 0);
+    }
+    render();
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      const sc = read();
+      const r = compare(sc);
+      plausible('Compare', { metro: sc.metro, city: sc.city, winner: r.diffCny > 0 ? 'us' : 'cn' });
+    }, 2500);
+  });
+  $('share').addEventListener('click', async () => {
+    const btn = $('share');
+    try {
+      await navigator.clipboard.writeText(location.href);
+      btn.textContent = S.copied;
+    } catch {
+      btn.textContent = location.href.length > 0 ? S.copied : S.share;
+    }
+    plausible('Copy Link');
+    setTimeout(() => (btn.textContent = S.share), 1600);
+  });
+  $('reset').addEventListener('click', () => {
+    write(defaults);
+    render();
+  });
+  document.querySelectorAll('[data-coach]').forEach((a) => a.addEventListener('click', () => plausible('Coaching Click')));
+
+  const fromHash = decodeScenario(location.hash.slice(1));
+  write(fromHash ? { ...defaults, ...fromHash } : defaults);
+  render();
+</script>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { SCENARIOS } from '../data/scenarios';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+---
+<Base lang={lang} title={s.scenariosTitle} description={zh ? '美卡论坛上回国还是留美的真实帖子，逐个用计算器算到手、房租和一年攒下的钱。' : 'Real move-back-or-stay threads from uscardforum, each run through the calculator: take-home, rent and yearly savings.'} path="/scenarios/">
+  <h1>{s.scenariosTitle}</h1>
+  <p class="lede">{s.scenariosLead}</p>
+  <ul class="scen-list">
+    {SCENARIOS.map((c) => (
+      <li class="card">
+        <a href={href(lang, `/scenarios/${c.slug}/`)}>
+          <h2>{c.title[lang]}</h2>
+          <p class="small muted">{c.summary[lang]}</p>
+          <span class="pill">uscardforum #{c.thread.id}</span><span class="pill">{c.thread.views.toLocaleString()} {zh ? '浏览' : 'views'}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

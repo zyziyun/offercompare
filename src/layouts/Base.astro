@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import { SITE, ANALYTICS } from '../config/site';
+import { t, href, altPath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path without the /en prefix, e.g. "/scenarios/nyc-400k-vs-shanghai-1-5m/". */
+  path: string;
+  jsonLd?: object | object[];
+  noindex?: boolean;
+}
+const { lang, title, description, path, jsonLd, noindex = false } = Astro.props;
+const s = t(lang);
+const canonical = new URL(href(lang, path), SITE.url).toString();
+const zhUrl = new URL(href('zh', path), SITE.url).toString();
+const enUrl = new URL(href('en', path), SITE.url).toString();
+const other = lang === 'zh' ? 'en' : 'zh';
+const fullTitle = path === '/' ? title : `${title} | ${s.siteName}`;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const og = new URL(lang === 'zh' ? '/og.png' : '/og-en.png', SITE.url).toString();
+const cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? 'page' : undefined;
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#13263b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={s.siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+    {ANALYTICS.plausibleDomain && <script defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.scriptSrc}></script>}
+  </head>
+  <body>
+    <a class="skip" href="#main">{s.skip}</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={href(lang, '/')}>
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span>{s.siteName}</span>
+        </a>
+        <nav aria-label={lang === 'zh' ? '主导航' : 'Main'}>
+          <a href={href(lang, '/')} aria-current={cur('/')}>{s.nav.calc}</a>
+          <a href={href(lang, '/scenarios/')} aria-current={cur('/scenarios/')}>{s.nav.scenarios}</a>
+          <a href={href(lang, '/sources/')} aria-current={cur('/sources/')}>{s.nav.sources}</a>
+          <a href={href(lang, '/about/')} aria-current={cur('/about/')}>{s.nav.about}</a>
+          <a class="lang" href={altPath(lang, href(lang, path))} hreflang={other === 'zh' ? 'zh-CN' : 'en'} lang={other === 'zh' ? 'zh-CN' : 'en'}>{s.langSwitch}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong>{s.disclaimer}</strong></p>
+        <p>{s.footerNote}</p>
+        <p>{s.dataDate}: <time datetime={SITE.dataChecked}>{SITE.dataChecked}</time></p>
+        <p class="footer-links">
+          <a href={href(lang, '/sources/')}>{s.nav.sources}</a>
+          <a href={href(lang, '/about/')}>{s.nav.about}</a>
+          <a href={href(lang, '/privacy/')}>{s.privacy}</a>
+          <a href={SITE.repo} rel="noopener">{s.openSource}</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

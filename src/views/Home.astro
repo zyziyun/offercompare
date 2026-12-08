@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from '../components/Calculator.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { SITE } from '../config/site';
+import { SCENARIOS } from '../data/scenarios';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+const title = zh ? '回国还是留美：中美 offer 到手对比，算上房租和公积金' : 'China vs US offer: take-home after rent, side by side';
+const description = zh
+  ? '把美国 offer 和国内 offer 放在一起算：联邦税、州税、FICA、RSU、401(k)，对比北京上海深圳杭州的五险一金、年终奖和股权激励个税，再减掉房租，看一年能攒下多少。'
+  : 'Compare a US offer and a China offer on one screen: federal and state tax, FICA, RSUs and 401(k) against Beijing, Shanghai, Shenzhen or Hangzhou social insurance, housing fund, bonus and equity tax, then rent. See what you keep each year.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: zh ? SITE.name : SITE.nameEn,
+  url: new URL(href(lang, '/'), SITE.url).toString(),
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  inLanguage: zh ? 'zh-CN' : 'en',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description,
+};
+---
+<Base lang={lang} title={title} description={description} path="/" jsonLd={jsonLd}>
+  <h1>{zh ? '回国还是留美，一年到底能攒下多少' : 'China or the US: what do you actually keep each year?'}</h1>
+  <p class="lede">{zh
+    ? '税前数字没法直接比。这里把两边的税、社保、公积金、401(k) 和房租都算进去，最后看一年攒下的钱，以及两边打平时的汇率。'
+    : 'Pre-tax numbers do not compare. This adds up tax, social insurance, housing fund, 401(k) and rent on both sides, then shows what you save in a year and the exchange rate at which the two offers break even.'}</p>
+  <Calculator lang={lang} />
+  <section>
+    <h2>{s.notModeled}</h2>
+    <ul>{s.notModeledList.map((x) => <li>{x}</li>)}</ul>
+  </section>
+  <section>
+    <h2>{s.scenariosTitle}</h2>
+    <ul class="scen-list">
+      {SCENARIOS.slice(0, 4).map((sc) => (
+        <li class="card"><a href={href(lang, `/scenarios/${sc.slug}/`)}><h3 style="margin-top:0">{sc.title[lang]}</h3><p class="small muted" style="margin:0">{sc.summary[lang]}</p></a></li>
+      ))}
+    </ul>
+    <p><a href={href(lang, '/scenarios/')}>{zh ? '看全部案例' : 'All cases'}</a></p>
+  </section>
+</Base>
