@@ -3,7 +3,7 @@ import { cnCompute, cnSocial, cnHousingFund } from '../../src/core/engine/cn';
 import { CN_TABLES, CITIES } from '../../src/core/data/cn';
 
 // Captured from shebao.org/gongzi on 2026-12-08: monthly salary 40,000, bonus 120,000,
-// housing fund 12% each side, rent deduction 1,500 a month. See test_report.md.
+// housing fund 12% each side, rent deduction 1,500 a month. test_report.md in the product records lists the inputs and values.
 const input = {
   monthlySalary: 40_000, bonus: 120_000, equity: 0, equityListed: true,
   socialBase: 'salary' as const, hfBase: 'salary' as const, hfRate: 0.12, hfSupplementalRate: 0,

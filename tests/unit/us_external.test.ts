@@ -4,7 +4,7 @@ import { progressiveTax } from '../../src/core/engine/brackets';
 import { FED, STATES } from '../../src/core/data/us';
 
 // Captured from paycheckcity.com 2026 salary calculators on 2026-12-08, check date 12/08/2026,
-// pay frequency Annual, single, new W-4 with no adjustments. See test_report.md for the screenshots.
+// pay frequency Annual, single, new W-4 with no adjustments. test_report.md in the product records lists the inputs and values.
 const pct = (a: number, b: number) => Math.abs(a - b) / b;
 const single = (base: number) => ({ filing: 'single' as const, base, bonus: 0, rsu: 0, k401: 0, k401Match: 0, pretaxHealth: 0 });
 
