@@ -78,7 +78,7 @@ const neg = (x: number) => (x ? -x : 0);
       <p class="muted">{s.thread}{s.punct.colon}<a href={c.thread.url} rel="noopener" lang="zh-CN">{c.thread.title}</a> · {c.thread.date} · {integer(c.thread.views, lang)} {s.views}{s.punct.comma}{c.thread.posts} {s.posts}</p>
 
       <h2>{s.assumedH}</h2>
-      <ul>{k.assumed.map((g) => <li>{s.assumption}{s.punct.colon}{g}</li>)}</ul>
+      <ul>{k.assumed.map((g) => <li>{g}</li>)}</ul>
 
       {listedAlt && (
         <section>

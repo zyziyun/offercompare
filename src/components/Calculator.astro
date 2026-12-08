@@ -179,7 +179,7 @@ const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', s
     <p class="hero-hint">{s.savedHint}</p>
     <div class="verdict" id="verdict" aria-live="polite"></div>
     <div class="be">
-      <div><div class="k">{s.breakeven}</div><div class="be-hint">{s.breakevenHint}</div></div>
+      <div><div class="k">{s.breakeven}</div><div class="be-hint" id="be-hint">{s.breakevenHint}</div></div>
       <div class="v num" id="breakeven">-</div>
     </div>
     <div class="field fx">
@@ -226,7 +226,7 @@ const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', s
 <script>
   import { compare, type Scenario } from '../core/engine/compare';
   import { CITIES, type CityId } from '../core/data/cn';
-  import { FED, METROS, type MetroId } from '../core/data/us';
+  import { FED, METROS, US_YEAR, type MetroId } from '../core/data/us';
   import { FX } from '../core/data/fx';
   import { encodeScenario, decodeScenario } from '../core/engine/share';
   import { fill, type Lang, type Messages } from '../core/i18n';
@@ -256,7 +256,9 @@ const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', s
     for (let r = 0; r <= Math.round(hf.supplementalMax * 100); r++) {
       ss.add(new Option(r === 0 ? S.none : `${r}%`, String(r / 100), false, Math.abs(r / 100 - supp) < 1e-9));
     }
-    $('city-hint').textContent = [fill(S.basePeriod, c.period), S.cityNotes[cityId]].filter(Boolean).join(' ');
+    // After a base period ends the city keeps it until new bases are published; say so instead of showing a stale range.
+    const expired = new Date().toISOString().slice(0, 7) > c.period.to;
+    $('city-hint').textContent = [fill(expired ? S.basePeriodLatest : S.basePeriod, c.period), S.cityNotes[cityId]].filter(Boolean).join(' ');
   }
 
   // Reads the form. A bad number is flagged on its field and counted as 0, never silently replaced.
@@ -332,13 +334,14 @@ const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', s
     const small = Math.abs(diff) < 0.03 * Math.max(Math.abs(r.usSavedCny), Math.abs(cn.saved), 1);
     const custom = Math.abs(sc.fx - FX.rate) > 1e-9;
     const lead = diff > 0 ? (custom ? S.usWinsCustom : S.usWins) : custom ? S.cnWinsCustom : S.cnWins;
-    v.className = 'verdict' + (small ? ' neg' : '');
-    v.textContent = small ? S.tie : `${fill(lead, { fx: decimal(sc.fx, lang, 2) })} ${cnyShort(Math.abs(diff), lang)}${S.cnyAltSuffix} ≈ ${usd(Math.abs(diff) / sc.fx, lang)}`;
+    const empty = U.gross <= 0 && C.gross <= 0;
+    v.className = 'verdict' + (small || empty ? ' neg' : '');
+    v.textContent = empty ? S.enterOffer : small ? S.tie : `${fill(lead, { fx: decimal(sc.fx, lang, 2) })} ${cnyShort(Math.abs(diff), lang)}${S.cnyAltSuffix} ≈ ${usd(Math.abs(diff) / sc.fx, lang)}`;
 
     const be = $('breakeven');
     const ok = r.breakeven !== null && r.breakeven > 0 && cn.saved > 0;
     be.textContent = ok ? rate(r.breakeven!, lang) : S.na;
-    be.title = ok ? '' : S.naTitle;
+    $('be-hint').textContent = ok ? S.breakevenHint : `${S.breakevenHint} ${S.naTitle}${P.stop}`;
 
     const limit = FED.k401.deferralLimit;
     $('k401-hint').textContent = fill(sc.k401 > limit ? S.k401Capped : S.k401Limit, { v: usd(limit, lang) });
@@ -400,6 +403,7 @@ const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', s
     const rules: string[] = [];
     rules.push(esc(`${S.effective}${P.colon}${S.us} ${percent(us.effectiveRate, lang)}${P.comma}${S.cn} ${percent(cn.effectiveRate, lang)}`));
     const fdd = U.federalDeduction;
+    rules.push(esc(fill(S.usTables, { y: String(US_YEAR) })));
     rules.push(esc(fdd.type === 'itemized' ? (fdd.saltCapped ? `${S.itemized}${P.stop}${P.gap}${fill(S.saltCapped, { cap: usd(fdd.amount, lang) })}` : S.itemized) : S.standard));
     if (sc.cnBonus > 0) {
       rules.push(esc(`${S.bonusCompare}${P.colon}${S.bonusSeparate} ${cny(C.iit.ifSeparate, lang)}${P.comma}${S.bonusCombined} ${cny(C.iit.ifCombined, lang)}${P.stop}${P.gap}${S.bonusPicked}${P.stop}${P.gap}${S.bonusRule}${P.stop}`));
