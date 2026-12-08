@@ -34,8 +34,8 @@ export const tokens = {
   /** Segments of the where-the-money-goes bar. */
   barTax: gray.gray12,
   barPayroll: gray.gray9,
-  barLiving: amber.amber9,
-  barSaved: green.green9,
+  barLiving: amber.amber11,
+  barSaved: green.green10,
 } as const;
 
 export type TokenName = keyof typeof tokens;
@@ -68,6 +68,8 @@ export const contrastPairs: [TokenName, TokenName, number][] = [
   ['focusOnNavy', 'navy', 3],
   ['barTax', 'surface', 3],
   ['barPayroll', 'surface', 3],
+  ['barLiving', 'surface', 3],
+  ['barSaved', 'surface', 3],
 ];
 
 const lum = (hex: string) => {

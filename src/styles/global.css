@@ -135,7 +135,7 @@ details.more summary { cursor: pointer; font-weight: 650; min-height: 48px; disp
 .seg-payroll { background: var(--bar-payroll); }
 .seg-living { background: var(--bar-living); }
 .seg-saved { background: var(--bar-saved); }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--muted); }
 .legend li { display: inline-flex; align-items: center; gap: 8px; }
 .legend i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
 
@@ -186,13 +186,14 @@ button:hover, .btn:hover { border-color: var(--ink); color: var(--ink); }
 .pill { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--surface-2); color: var(--muted); margin: 10px 6px 0 0; }
 .tablewrap { overflow-x: auto; }
 table.src { width: 100%; border-collapse: collapse; background: var(--surface); }
+table.src td:first-child { width: 38%; }
 table.src th, table.src td { border: 1px solid var(--line); padding: 10px 12px; vertical-align: top; text-align: left; }
 table.src th { background: var(--surface-2); }
-table.src td a { display: inline-block; padding: 6px 0; }
+table.src td a { display: inline-flex; align-items: center; min-height: 48px; }
 .prose { max-width: 72ch; }
 
 /* Scenario page: answer and breakdown on the left, the thread and assumptions on the right. */
-.scen-grid { display: grid; gap: 28px; grid-template-columns: 1fr; margin-top: 8px; }
+.scen-grid { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
 @media (min-width: 1100px) { .scen-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } .scen-side > :first-child { margin-top: 0; } }
 .scen-main > h2 { margin-top: 28px; }
 .scen-be { color: var(--on-navy-muted); margin: 0 0 12px; }
@@ -204,6 +205,23 @@ table.src td a { display: inline-block; padding: 6px 0; }
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 22px 0 30px; }
 .site-footer p { margin: 6px 0; }
 .footer-links { display: flex; gap: 4px 20px; flex-wrap: wrap; }
-.footer-links a { min-height: 48px; display: inline-flex; align-items: center; }
+.footer-links a { min-height: 48px; min-width: 48px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; }
 
 @media print { .site-header, .site-footer, .coach, .actions { display: none; } }
+
+/* Inline links keep their line height but get a 48px tall hit area. */
+main p a, main li a, footer p a { padding-block: 12px; }
+body { overflow-wrap: break-word; }
+
+/* Sources: the table becomes one card per row on narrow screens. */
+.src-paths { margin: 0; padding-left: 1.1em; font-weight: 600; }
+.src-paths li + li { margin-top: 4px; }
+@media (max-width: 759px) {
+  table.src, table.src tbody, table.src tr, table.src td { display: block; width: 100%; box-sizing: border-box; }
+  table.src thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.src tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; background: var(--surface); }
+  table.src td { border: 0; border-top: 1px solid var(--line); }
+  table.src td:first-child { border-top: 0; width: 100%; }
+  table.src td[data-k]::before { content: attr(data-k); display: block; color: var(--muted); font-weight: 600; }
+}
+table.src details.q summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; color: var(--brand); font-weight: 600; }

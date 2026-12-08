@@ -354,14 +354,15 @@ const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', s
     const bar = (label: string, gross: string, total: number, parts: [string, number][]) => {
       const tot = Math.max(total, 1);
       const segs = parts.map(([cls, x]) => `<span class="${cls}" style="width:${Math.max(0, Math.min(100, (x / tot) * 100)).toFixed(2)}%"></span>`).join('');
-      return `<div class="bar-row"><div class="bar-k"><span>${esc(label)}</span><span>${esc(fill(S.barGross, { v: gross }))}</span></div><div class="bar">${segs}</div></div>`;
+      const names: Record<string, string> = { 'seg-tax': S.legendTax, 'seg-payroll': S.legendPayroll, 'seg-living': S.legendLiving, 'seg-saved': S.legendSaved };
+      const vals = parts.map(([cls, x]) => `<li><i class="${cls}"></i>${esc(names[cls])} <strong class="num">${share(Math.max(0, x), total)}</strong></li>`).join('');
+      return `<div class="bar-row"><div class="bar-k"><span>${esc(label)}</span><span>${esc(fill(S.barGross, { v: gross }))}</span></div><div class="bar">${segs}</div><ul class="legend">${vals}</ul></div>`;
     };
     $('bars').setAttribute('aria-label', `${S.barsTitle}${P.stop}${P.gap}${S.us}${P.colon}${S.legendTax} ${share(usInc, U.gross)}${P.comma}${S.legendPayroll} ${share(usPay, U.gross)}${P.stop}${P.gap}${S.cn}${P.colon}${S.legendTax} ${share(cnInc, C.gross)}${P.comma}${S.legendPayroll} ${share(cnPay, C.gross)}${P.stop}`);
     $('bars').innerHTML =
       `<div class="bar-k">${esc(S.barsTitle)}</div>` +
       bar(S.us, usd(U.gross, lang), U.gross, [['seg-tax', usInc], ['seg-payroll', usPay], ['seg-living', us.rent + us.other], ['seg-saved', Math.max(0, us.cashLeft + U.k401)]]) +
-      bar(S.cn, cnyShort(C.gross, lang), C.gross, [['seg-tax', cnInc], ['seg-payroll', cnPay], ['seg-living', cn.rent + cn.other], ['seg-saved', Math.max(0, cn.cashLeft + C.housingFund.employee)]]) +
-      `<ul class="legend">${[['seg-tax', S.legendTax], ['seg-payroll', S.legendPayroll], ['seg-living', S.legendLiving], ['seg-saved', S.legendSaved]].map(([c, l]) => `<li><i class="${c}"></i>${esc(l)}</li>`).join('')}</ul>`;
+      bar(S.cn, cnyShort(C.gross, lang), C.gross, [['seg-tax', cnInc], ['seg-payroll', cnPay], ['seg-living', cn.rent + cn.other], ['seg-saved', Math.max(0, cn.cashLeft + C.housingFund.employee)]]);
 
     const line = (label: string, x: number, cls = '', f = usd) => `<div class="line ${cls}"><dt>${esc(label)}</dt><dd>${f(x, lang)}</dd></div>`;
     const neg = (x: number) => (x ? -x : 0);

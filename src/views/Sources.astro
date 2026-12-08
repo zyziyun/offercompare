@@ -13,10 +13,24 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const p = s.sources;
+// One row per official source, listing every number it backs, so a notice that sets ten numbers shows once.
+type Row = ReturnType<typeof collectSources>[number];
+const bySource = (rows: Row[]) => {
+  const out = new Map<string, { paths: string[]; sources: Row['sources']; quotes: string[] }>();
+  for (const r of rows) {
+    const key = r.sources.map((x) => x.url ?? x.title).join('|');
+    const e = out.get(key) ?? { paths: [], sources: r.sources, quotes: [] };
+    e.paths.push(r.path);
+    for (const x of r.sources) if (x.quote && !e.quotes.includes(x.quote)) e.quotes.push(x.quote);
+    out.set(key, e);
+  }
+  return [...out.values()];
+};
 const groups = [
-  { h: p.cnGroup, rows: collectSources(cn) },
-  { h: p.usGroup, rows: collectSources(us) },
+  { h: p.cnGroup, rows: bySource(collectSources(cn)) },
+  { h: p.usGroup, rows: bySource(collectSources(us)) },
 ];
+const pretty = (path: string) => path.replace(/^cities\./, '').split('.').map((x) => x.replace(/_/g, ' ')).join(' › ');
 ---
 <Base lang={lang} title={p.title} description={p.description} path="/sources/">
   <h1>{p.title}</h1>
@@ -27,19 +41,19 @@ const groups = [
       <h2>{g.h}</h2>
       <div class="tablewrap">
         <table class="src">
-          <thead><tr><th>{p.colItem}</th><th>{p.colSource}</th><th>{p.colQuote}</th></tr></thead>
+          <thead><tr><th>{p.colItem}</th><th>{p.colSource}</th></tr></thead>
           <tbody>
             {g.rows.map((r) => (
               <tr>
-                <td><code>{r.path}</code></td>
-                <td>{r.sources.map((x) => (
+                <td><ul class="src-paths">{r.paths.map((x) => <li>{pretty(x)}</li>)}</ul></td>
+                <td data-k={p.colSource}>{r.sources.map((x) => (
                   <div>
                     {x.url ? <a href={x.url} rel="noopener">{x.title ?? x.url}</a> : x.title}
                     {x.agency && <span class="muted"> · {x.agency}</span>}
                     {(x.published || x.effective) && <div class="muted">{x.published && `${p.published} ${x.published}`}{x.published && x.effective && ' · '}{x.effective && `${p.effective} ${x.effective}`}</div>}
                   </div>
-                ))}</td>
-                <td>{r.sources.map((x) => x.quote && <div lang={/[一-鿿]/.test(x.quote) ? 'zh-CN' : 'en'}>{x.quote}</div>)}</td>
+                ))}
+                {r.quotes.length > 0 && <details class="q"><summary>{p.colQuote}</summary>{r.quotes.map((q) => <p lang={/[一-鿿]/.test(q) ? 'zh-CN' : 'en'}>{q}</p>)}</details>}</td>
               </tr>
             ))}
           </tbody>

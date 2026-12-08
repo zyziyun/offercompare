@@ -236,11 +236,15 @@ test('readability: no visible text under the size bar, and every control and sta
 
 test('no sideways scroll on a phone', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile');
-  for (const l of LANGS) {
-    await page.goto(`/${l}/`);
+  await page.setViewportSize({ width: 375, height: 800 });
+  const paths = ['/', '/scenarios/', '/scenarios/nyc-400k-vs-shanghai-1-5m/', '/scenarios/bay-area-senior-vs-pre-ipo-options/', '/sources/', '/about/'];
+  for (const l of LANGS) for (const p of paths) {
+    await page.goto(`/${l}${p}`);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(over, l).toBeLessThanOrEqual(0);
+    expect(over, `${l}${p}`).toBeLessThanOrEqual(0);
   }
+  await page.goto('/en/sources/');
+  expect(await page.evaluate(() => document.documentElement.scrollHeight), 'sources height').toBeLessThan(30000);
 });
 
 test('404 page', async ({ page }) => {
