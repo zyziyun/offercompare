@@ -59,11 +59,12 @@ main { padding-bottom: 64px; min-height: 60vh; }
 .calc { display: grid; gap: 20px; grid-template-columns: 1fr; grid-template-areas: 'res' 'us' 'cn' 'bd'; margin-top: 8px; }
 .side.us { grid-area: us; }
 .side.cn { grid-area: cn; }
-.results { grid-area: res; }
+.res-slot { grid-area: res; }
 .breakdown { grid-area: bd; }
 @media (min-width: 1100px) {
   .calc { grid-template-columns: minmax(0, 1fr) minmax(400px, 1fr) minmax(0, 1fr); grid-template-areas: 'us res cn' 'bd bd bd'; align-items: start; }
-  .results { position: sticky; top: 16px; }
+  .res-slot { align-self: stretch; }
+  .res-slot > .results { position: sticky; top: 16px; }
 }
 .card.side { border-left: 6px solid var(--us); }
 .card.side.cn { border-left-color: var(--cn); }

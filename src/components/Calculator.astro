@@ -170,6 +170,7 @@ const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', s
     <p class="hint">{s.cnDefaultsNote}</p>
   </section>
 
+  <div class="res-slot">
   <section class="card results" aria-labelledby="res-h">
     <h2 id="res-h">{s.resultTitle}</h2>
     <p class="steady"><strong>{s.steadyTitle}{s.punct.stop}</strong>{s.punct.gap}{s.steady}</p>
@@ -190,6 +191,7 @@ const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', s
       <div class="err" id="fx-err" aria-live="polite"></div>
     </div>
   </section>
+  </div>
 
   <section class="card breakdown" id="breakdown" aria-labelledby="bd-h">
     <h2 id="bd-h">{s.breakdown}{s.punct.comma}{s.perYear}</h2>
