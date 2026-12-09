@@ -109,6 +109,9 @@ export const fr: Messages = {
   coachTitle: 'Deux offres et toujours pas de réponse ?',
   coachBody: 'Je suis Wendy. J’accompagne des étudiants et ingénieurs chinois dans leur recherche d’emploi aux États-Unis et dans la décision de rentrer en Chine. En séance individuelle, nous passons en revue les deux offres : niveau, actions, visa et évolution de carrière.',
   coachCta: 'Réserver une séance',
+  xHead: 'Un tableur de moins à 2 h du matin.',
+  xBody: 'Je fais ce genre de petits outils gratuits sur mon temps libre. Suivez-moi sur X pour voir le prochain.',
+  xClose: 'Fermer',
   tip: 'Utile ? Offrez-moi un café',
   notModeled: 'Non pris en compte',
   notModeledList: [

@@ -109,6 +109,9 @@ export const es: Messages = {
   coachTitle: '¿Dos ofertas y ninguna respuesta clara?',
   coachBody: 'Soy Wendy. Acompaño a estudiantes e ingenieros chinos en su búsqueda de empleo en EE. UU. y en la decisión de volver a China. En una sesión individual revisamos las dos ofertas: nivel, acciones, visa y trayectoria profesional.',
   coachCta: 'Reservar una sesión',
+  xHead: 'Una hoja de cálculo menos a las 2 de la madrugada.',
+  xBody: 'Hago herramientas gratis como esta en mis ratos libres. Sígueme en X y verás la próxima.',
+  xClose: 'Cerrar',
   tip: '¿Te sirvió? Invítame un café',
   notModeled: 'Lo que no se incluye en el cálculo',
   notModeledList: [

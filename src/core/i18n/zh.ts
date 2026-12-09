@@ -110,6 +110,9 @@ export const zh = {
   coachTitle: '拿着两个 offer 拿不准？',
   coachBody: '我是 Wendy，长期带中国学生和工程师做美国求职和回国决策。一对一过一遍你的两份 offer，包括职级、股票、签证和职业路径。',
   coachCta: '预约一对一',
+  xHead: '省下一个熬夜算表的晚上。',
+  xBody: '这种免费小工具都是我业余做的，在 X 上关注我，下一个出来第一时间看到。',
+  xClose: '关闭',
   tip: '觉得有用，请我喝杯咖啡',
   notModeled: '没算进去的',
   notModeledList: [

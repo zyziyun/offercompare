@@ -109,6 +109,9 @@ export const en: Messages = {
   coachTitle: 'Two offers and no clear answer?',
   coachBody: 'I am Wendy. I coach Chinese students and engineers through US job searches and the move-back decision. In a 1:1 we go through both offers, including level, equity, visa and career path.',
   coachCta: 'Book a 1:1',
+  xHead: 'One less 2am spreadsheet.',
+  xBody: 'I build small free tools like this one on the side. Follow me on X to catch the next one.',
+  xClose: 'Close',
   tip: 'Found it useful? Buy me a coffee',
   notModeled: 'Not modeled',
   notModeledList: [

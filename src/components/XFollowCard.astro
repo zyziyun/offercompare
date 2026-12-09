@@ -1,0 +1,71 @@
+---
+// Follow-on-X card. Hidden on first paint; shown inline after real use: the visitor
+// changed an input (calc page) or scrolled past the anchor, and at least MIN_MS on the page.
+// Spec: ~/Desktop/indie-launchpad/02_tradeoff/x_follow_card.md
+import { t, type Lang } from '../core/i18n';
+interface Props { lang: Lang; anchor: string; onInput?: boolean }
+const { lang, anchor, onInput = false } = Astro.props;
+const s = t(lang);
+const HANDLE = 'Wendy_YunZi';
+---
+<aside class="xcard" id="xcard" hidden data-anchor={anchor} data-on-input={onInput ? '1' : undefined} aria-labelledby="xcard-h">
+  <button type="button" class="xcard-close" data-xclose aria-label={s.xClose}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+  </button>
+  <div class="xcard-who">
+    <img src="/x_avatar_160.jpg" width="56" height="56" alt="" decoding="async" />
+    <div><div class="xcard-name">@{HANDLE}</div><div class="xcard-bio" lang="en">Software engineer, for now</div></div>
+  </div>
+  <h2 id="xcard-h">{s.xHead}</h2>
+  <p>{s.xBody}</p>
+  <a class="btn xcard-follow" href={`https://x.com/${HANDLE}`} target="_blank" rel="noopener" data-xfollow lang="en">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.5 22H3.4l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z" /></svg>
+    Follow @{HANDLE}
+  </a>
+</aside>
+
+<script>
+  const KEY = 'xcard:dismissed';
+  const MIN_MS = 4000;
+  const card = document.getElementById('xcard');
+  const dismissed = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
+  if (card && !dismissed()) {
+    const t0 = performance.now();
+    let armed = false;
+    let shown = false;
+    const show = () => {
+      if (shown || dismissed()) return;
+      shown = true;
+      card.hidden = false;
+      requestAnimationFrame(() => card.classList.add('in'));
+      (window as any).plausible?.('X Card Shown');
+    };
+    const arm = () => {
+      if (armed) return;
+      armed = true;
+      const wait = Math.max(0, MIN_MS - (performance.now() - t0));
+      setTimeout(show, wait);
+    };
+    const close = () => {
+      try { localStorage.setItem(KEY, '1'); } catch {}
+      card.hidden = true;
+      card.classList.remove('in');
+    };
+    card.querySelector('[data-xclose]')!.addEventListener('click', close);
+    card.querySelector('[data-xfollow]')!.addEventListener('click', () => { (window as any).plausible?.('X Follow Click'); close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && shown && !card.hidden) close(); });
+    // Trigger 1: scrolled past the end of the main result.
+    const anchor = document.querySelector(card.dataset.anchor!);
+    if (anchor) {
+      const io = new IntersectionObserver((entries) => {
+        for (const en of entries) if (en.boundingClientRect.bottom <= (window.innerHeight || 0) && en.isIntersecting && window.scrollY > 0) { io.disconnect(); arm(); }
+      }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+      io.observe(anchor);
+      // Long anchors can end below the fold at every threshold; check the bottom edge on scroll too.
+      const onScroll = () => { if (window.scrollY > 0 && anchor.getBoundingClientRect().bottom <= window.innerHeight) { window.removeEventListener('scroll', onScroll); arm(); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+    // Trigger 2: the visitor changed an input on the calculator.
+    if (card.dataset.onInput) document.getElementById('calc')?.addEventListener('input', arm, { once: true });
+  }
+</script>

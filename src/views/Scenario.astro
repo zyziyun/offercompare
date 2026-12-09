@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import XFollowCard from '../components/XFollowCard.astro';
 import { t, href, fill, TAG, type Lang } from '../core/i18n';
 import type { ForumCase } from '../core/data/scenarios';
 import { compare, usPayToMatch } from '../core/engine/compare';
@@ -54,7 +55,7 @@ const neg = (x: number) => (x ? -x : 0);
       </section>
 
       <h2>{s.breakdown}</h2>
-      <div class="tablewrap card">
+      <div class="tablewrap card" id="scen-bd">
         <table class="bd">
           <thead><tr><th scope="col"><span class="sr">{s.item}</span></th><th scope="col">{s.colUs}</th><th scope="col">{s.colCn}</th></tr></thead>
           <tbody>
@@ -70,6 +71,7 @@ const neg = (x: number) => (x ? -x : 0);
         </table>
       </div>
       {sc.cnBonus > 0 && <p class="muted">{s.bonusCompare}{s.punct.colon}{s.bonusSeparate} {cny(cnIIT.ifSeparate, lang)}{s.punct.comma}{s.bonusCombined} {cny(cnIIT.ifCombined, lang)}{s.punct.stop}{s.punct.gap}{s.bonusPicked}{s.punct.stop}</p>}
+      <XFollowCard lang={lang} anchor="#scen-bd" />
     </div>
 
     <div class="scen-side">

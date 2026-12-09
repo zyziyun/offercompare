@@ -225,3 +225,19 @@ body { overflow-wrap: break-word; }
   table.src td[data-k]::before { content: attr(data-k); display: block; color: var(--muted); font-weight: 600; }
 }
 table.src details.q summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; color: var(--brand); font-weight: 600; }
+
+/* Follow-on-X card: inline after the result, never floating over content. */
+.xcard { position: relative; margin-top: 28px; max-width: 560px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 20px; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+.xcard.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .xcard { transition: none; transform: none; } }
+.xcard-who { display: flex; gap: 12px; align-items: center; padding-right: 44px; }
+.xcard-who img { width: 56px; height: 56px; border-radius: 50%; flex: none; }
+.xcard-name { font-weight: 700; color: var(--ink); }
+.xcard-bio { color: var(--muted); }
+.xcard h2 { margin: 14px 0 6px; font-size: 1.2rem; }
+.xcard p { margin: 0 0 14px; color: var(--ink); }
+.xcard-follow { gap: 8px; background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.xcard-follow:hover { background: var(--navy); color: var(--surface); border-color: var(--navy); }
+.xcard-close { position: absolute; top: 8px; right: 8px; min-height: 48px; width: 48px; padding: 0; border: none; background: transparent; color: var(--muted); }
+.xcard-close:hover { color: var(--ink); }
+@media (max-width: 520px) { .xcard { padding: 18px 16px 18px; } .xcard-who { gap: 10px; padding-right: 36px; } .xcard-who img { width: 48px; height: 48px; } .xcard-close { top: 4px; right: 4px; } }

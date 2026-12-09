@@ -1,4 +1,5 @@
 ---
+import XFollowCard from './XFollowCard.astro';
 import { t, fill, type Lang } from '../core/i18n';
 import { METROS } from '../core/data/us';
 import { CITIES } from '../core/data/cn';
@@ -190,7 +191,7 @@ const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', s
     </div>
   </section>
 
-  <section class="card breakdown" aria-labelledby="bd-h">
+  <section class="card breakdown" id="breakdown" aria-labelledby="bd-h">
     <h2 id="bd-h">{s.breakdown}{s.punct.comma}{s.perYear}</h2>
     <div class="bars" id="bars" role="img"></div>
     <div class="bd-cols">
@@ -212,6 +213,8 @@ const pair = (a: MoneyId, b: MoneyId, la: string, lb: string, cur: '$' | '¥', s
     <p class="err" id="share-err" aria-live="polite"></p>
   </section>
 </form>
+
+<XFollowCard lang={lang} anchor="#breakdown" onInput />
 
 {showCoach && (
   <aside class="card coach" id="coach-cta">
