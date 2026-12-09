@@ -253,3 +253,49 @@ test('404 page', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Page not found');
   await expect(page.locator('.lang-pick a')).toHaveCount(4);
 });
+
+test.describe('follow-on-X card', () => {
+  test('hidden on load, shown after the visitor changes an input, links to the X profile', async ({ page }) => {
+    await page.goto('/zh/');
+    await page.waitForTimeout(1500);
+    await expect(page.locator('#xcard')).toBeHidden();
+    await page.fill('#base', '300000');
+    await expect(page.locator('#xcard')).toBeVisible({ timeout: 8000 });
+    const a = page.locator('#xcard [data-xfollow]');
+    await expect(a).toHaveAttribute('href', 'https://x.com/Wendy_YunZi');
+    await expect(a).toHaveAttribute('target', '_blank');
+    await expect(a).toHaveAttribute('rel', /noopener/);
+    await expect(a).toContainText('Follow @Wendy_YunZi');
+  });
+
+  test('scenario page shows it after scrolling past the breakdown', async ({ page }) => {
+    await page.goto('/en/scenarios/nyc-400k-vs-shanghai-1-5m/');
+    await expect(page.locator('#xcard')).toBeHidden();
+    await page.locator('#scen-bd').scrollIntoViewIfNeeded();
+    await page.mouse.wheel(0, 400);
+    await expect(page.locator('#xcard')).toBeVisible({ timeout: 8000 });
+    await expect(page.locator('#xcard h2')).toHaveText('One less 2am spreadsheet.');
+  });
+
+  test('dismissing it keeps it hidden after reload, and Esc closes it', async ({ page }) => {
+    await page.goto('/zh/');
+    await page.fill('#base', '300000');
+    await expect(page.locator('#xcard')).toBeVisible({ timeout: 8000 });
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#xcard')).toBeHidden();
+    expect(await page.evaluate(() => localStorage.getItem('xcard:dismissed'))).toBe('1');
+    await page.reload();
+    await page.fill('#base', '310000');
+    await page.waitForTimeout(5000);
+    await expect(page.locator('#xcard')).toBeHidden();
+  });
+
+  test('the close button dismisses it', async ({ page }) => {
+    await page.goto('/fr/');
+    await page.fill('#base', '300000');
+    await expect(page.locator('#xcard')).toBeVisible({ timeout: 8000 });
+    await page.locator('#xcard [data-xclose]').click();
+    await expect(page.locator('#xcard')).toBeHidden();
+    expect(await page.evaluate(() => localStorage.getItem('xcard:dismissed'))).toBe('1');
+  });
+});
